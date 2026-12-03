@@ -1,8 +1,25 @@
+require("./image-test-config");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { collectImages, checkProfile } = require("./check-images");
+
+test("development server denies local secrets and reports while continuing to serve public assets", async t => {
+    const { server } = require("../server");
+    await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+    t.after(() => new Promise(resolve => server.close(resolve)));
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    for (const pathname of ["/.env", "/.env.example", "/.env.test.tmp", "/.git/config", "/reports/image-export-report.json"]) {
+        const response = await fetch(origin + pathname, { headers: { Connection: "close" } });
+        // Check status without reading any real secret file into test output.
+        await response.body.cancel();
+        assert.equal(response.status, 403, pathname);
+    }
+    const response = await fetch(origin + "/index.html", { headers: { Connection: "close" } });
+    await response.body.cancel();
+    assert.equal(response.status, 200);
+});
 
 test("network-change recovery retries only affected URLs and retains exhausted attempt history", async () => {
     const counts = new Map();
@@ -71,7 +88,7 @@ test("inconclusive images get isolated confirmation without rechecking successfu
         return context;
     } };
     const images = ["good", "recover", "denied", "missing"].map(id => ({ file: "CYOAs/test.json", id, url: `https://fixtures.test/${id}` }));
-    const results = await checkProfile(wrapped, images, { baseURL: "https://intrisym.github.io/icyoa-template/",
+    const results = await checkProfile(wrapped, images, { baseURL: "https://example.github.io/cyoa/",
         confirmationDelays: [1, 1], onRetry: () => {}, onRecovery: result => recovered.push(result) });
     assert.equal(contexts, 3);
     assert.equal(closed.length, 3);
@@ -79,7 +96,7 @@ test("inconclusive images get isolated confirmation without rechecking successfu
     assert.equal(requests.filter(request => request.name === "/missing").length, 2);
     assert.deepEqual(requests.filter(request => request.index === 1).map(request => request.name), ["/denied", "/denied", "/recover", "/recover"]);
     assert.deepEqual(requests.filter(request => request.index === 2).map(request => request.name), ["/denied", "/denied"]);
-    assert(requests.every(request => request.referer === "https://intrisym.github.io/"));
+    assert(requests.every(request => request.referer === "https://example.github.io/"));
     assert.equal(results.length, 2);
     const denied = results.find(result => result.url.endsWith("/denied"));
     assert.equal(denied.classification, "inconclusive");
@@ -258,7 +275,7 @@ test("visual editor flags loaded and typed blocked URLs in header and option fie
                 if (request.action === "verify") manuallyConfirmed = true;
                 return route.fulfill({ json: { edits: [], failures: [],
                     unresolved: manuallyConfirmed ? [] : [{ file: "old.json", id: "oldBalance", label: "Balance", url: "https://images.test/blocked.png",
-                        verificationRequired: true, pageUrl: "https://intrisym.github.io/icyoa-template/?cyoa=old.json" }],
+                        verificationRequired: true, pageUrl: "https://example.github.io/cyoa/?cyoa=old.json" }],
                     manualVerifications: manuallyConfirmed ? [{ file: "old.json", id: "oldBalance", expiresAt: "2026-12-03T12:00:00Z" }] : []
                 } });
             }
@@ -380,7 +397,7 @@ test("visual editor flags loaded and typed blocked URLs in header and option fie
     await page.waitForSelector("#imageManualVerification:not([hidden])");
     assert.equal(await page.locator("#imageRepairChoice").isVisible(), false);
     assert.equal(await page.locator("#imageMaintenanceFields").isVisible(), false);
-    assert.equal(await page.locator("#imageVerificationPage").getAttribute("href"), "https://intrisym.github.io/icyoa-template/?cyoa=old.json");
+    assert.equal(await page.locator("#imageVerificationPage").getAttribute("href"), "https://example.github.io/cyoa/?cyoa=old.json");
     const beforeConfirmation = maintenanceRequests.length;
     await page.locator("#confirmImageVerificationBtn").click();
     assert.equal(maintenanceRequests.length, beforeConfirmation);
@@ -442,7 +459,7 @@ test("Chromium decodes images, catches blocking/404/HTML/timeouts, deduplicates 
         await browserContext.route("https://images.test/**", async route => {
             const referrer = route.request().headers().referer;
             productionRequests.push(referrer);
-            if (route.request().url().endsWith("/referrer.png") && referrer === "https://intrisym.github.io/") {
+            if (route.request().url().endsWith("/referrer.png") && referrer === "https://example.github.io/") {
                 return route.fulfill({ status: 403 });
             }
             await route.fulfill({ contentType: "image/png", body: png });
@@ -456,10 +473,10 @@ test("Chromium decodes images, catches blocking/404/HTML/timeouts, deduplicates 
         { file: "CYOAs/test.json", location: "missing relative image", url: "missing-image-fixture.png" },
         { file: "CYOAs/test.json", location: "invalid URL", url: "https://" },
         referrerImage
-    ], { baseURL: "https://intrisym.github.io/icyoa-template/", confirmationDelays: [] });
-    assert.deepEqual(productionRequests, ["http://localhost:8000/", "https://intrisym.github.io/", "https://intrisym.github.io/", "https://intrisym.github.io/"]);
+    ], { baseURL: "https://example.github.io/cyoa/", confirmationDelays: [] });
+    assert.deepEqual(productionRequests, ["http://localhost:8000/", "https://example.github.io/", "https://example.github.io/", "https://example.github.io/"]);
     assert.equal(productionFailures.length, 3);
-    assert(productionFailures.some(failure => failure.error === "HTTP 404" && failure.url.endsWith("/icyoa-template/missing-image-fixture.png")));
+    assert(productionFailures.some(failure => failure.error === "HTTP 404" && failure.url.endsWith("/cyoa/missing-image-fixture.png")));
     assert(productionFailures.some(failure => failure.error === "Invalid image URL" && failure.references[0].location === "invalid URL"));
     assert(productionFailures.some(failure => failure.error === "HTTP 403" && failure.references[0] === referrerImage));
 });

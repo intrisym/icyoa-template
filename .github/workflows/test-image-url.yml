@@ -11,9 +11,8 @@ on:
         required: true
         type: string
       production_url:
-        description: "Player directory URL used for the production-origin test"
-        required: true
-        default: "https://intrisym.github.io/icyoa-template/"
+        description: "Optional production URL override; otherwise use the repository variable"
+        required: false
         type: string
 
 permissions:
@@ -24,11 +23,15 @@ jobs:
     name: Check supplied image URL
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      IMAGE_CHECK_PRODUCTION_URL: ${{ inputs.production_url || vars.IMAGE_CHECK_PRODUCTION_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate production URL configuration
+        run: node -e 'require("./imageVerification").productionURL(); console.log("Production URL configured.")'
       - name: Install dependencies
         run: npm ci
       - name: Install Chromium
@@ -37,7 +40,6 @@ jobs:
         env:
           IMAGE_TEST_URL: ${{ inputs.image_url }}
           IMAGE_TEST_URL_FILE: .github/image-url-to-test.txt
-          IMAGE_CHECK_PRODUCTION_URL: ${{ inputs.production_url }}
         run: npm run test:image-url
       - name: Upload URL test report
         if: always()

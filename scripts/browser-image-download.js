@@ -1,8 +1,6 @@
 const http = require('node:http');
 const net = require('node:net');
-const { publicURL, downloadImage, imageType } = require('./rehost-images');
-
-const MAX_BYTES = 20 * 1024 * 1024;
+const { publicURL, downloadImage, imageType, MAX_BYTES } = require('./rehost-images');
 
 async function readBrowserStream(session, handle, { maxBytes = MAX_BYTES, deadline = Date.now() + 30000 } = {}) {
     const chunks = [];

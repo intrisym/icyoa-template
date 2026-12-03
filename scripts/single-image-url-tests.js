@@ -1,3 +1,4 @@
+require("./image-test-config");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { validateImageUrl, testImageUrl, renderUrlSummary } = require("./test-image-url");
@@ -18,7 +19,7 @@ test("tests only the supplied URL under both origins and requests actual remote 
     assert.equal(calls.length, 2);
     assert(calls.every(call => call.images.length === 1 && call.options.serveLocalAssets === false));
     assert.equal(calls[0].options.baseURL, "http://localhost:8000/");
-    assert.equal(calls[1].options.baseURL, "https://intrisym.github.io/icyoa-template/");
+    assert.equal(calls[1].options.baseURL, "https://example.github.io/cyoa/");
 });
 
 test("inconclusive responses stay inconclusive and confirmed failures cannot pass", async () => {
