@@ -399,7 +399,17 @@
                 "cost": {
                   "CP": 100,
                   "RP": -1
-                }
+                },
+                "costBySelection": [
+                  {
+                    "CP": 0,
+                    "RP": -1
+                  },
+                  {
+                    "CP": 100,
+                    "RP": -1
+                  }
+                ]
               }
             ]
           }
@@ -478,181 +488,6 @@
                 "cost": {
                   "CP": 0
                 }
-              }
-            ]
-          },
-          {
-            "id": "perksAbilitiesGeneralPerksAbilitiesNatureAffinityFire",
-            "label": "Nature Affinity: Fire",
-            "description": "Gain Fire Release as a chakra nature affinity. The first basic nature affinity you select is free; additional basic natures normally cost 50 CP. Free with Rinnegan.",
-            "image": "https://cdn.imgchest.com/files/50d437e496f0.webp",
-            "costOptions": [
-              {
-                "cost": {
-                  "CP": 0
-                }
-              }
-            ],
-            "modifiedCosts": [
-              {
-                "idsAny": [
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWater",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWind",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityLightning",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityEarth"
-                ],
-                "minSelected": 1,
-                "cost": {
-                  "CP": 50
-                },
-                "priority": 1
-              },
-              {
-                "id": "kekkeiGenkaiRinneganRinnegan",
-                "cost": {
-                  "CP": 0
-                },
-                "priority": 2
-              }
-            ]
-          },
-          {
-            "id": "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWater",
-            "label": "Nature Affinity: Water",
-            "description": "Gain Water Release as a chakra nature affinity. The first basic nature affinity you select is free; additional basic natures normally cost 50 CP. Free with Rinnegan.",
-            "image": "https://cdn.imgchest.com/files/5c8b4f89d411.webp",
-            "costOptions": [
-              {
-                "cost": {
-                  "CP": 0
-                }
-              }
-            ],
-            "modifiedCosts": [
-              {
-                "idsAny": [
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityFire",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWind",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityLightning",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityEarth"
-                ],
-                "minSelected": 1,
-                "cost": {
-                  "CP": 50
-                },
-                "priority": 1
-              },
-              {
-                "id": "kekkeiGenkaiRinneganRinnegan",
-                "cost": {
-                  "CP": 0
-                },
-                "priority": 2
-              }
-            ]
-          },
-          {
-            "id": "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWind",
-            "label": "Nature Affinity: Wind",
-            "description": "Gain Wind Release as a chakra nature affinity. The first basic nature affinity you select is free; additional basic natures normally cost 50 CP. Free with Rinnegan.",
-            "image": "https://cdn.imgchest.com/files/2c5701799ce8.webp",
-            "costOptions": [
-              {
-                "cost": {
-                  "CP": 0
-                }
-              }
-            ],
-            "modifiedCosts": [
-              {
-                "idsAny": [
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityFire",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWater",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityLightning",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityEarth"
-                ],
-                "minSelected": 1,
-                "cost": {
-                  "CP": 50
-                },
-                "priority": 1
-              },
-              {
-                "id": "kekkeiGenkaiRinneganRinnegan",
-                "cost": {
-                  "CP": 0
-                },
-                "priority": 2
-              }
-            ]
-          },
-          {
-            "id": "perksAbilitiesGeneralPerksAbilitiesNatureAffinityLightning",
-            "label": "Nature Affinity: Lightning",
-            "description": "Gain Lightning Release as a chakra nature affinity. The first basic nature affinity you select is free; additional basic natures normally cost 50 CP. Free with Rinnegan.",
-            "image": "https://cdn.imgchest.com/files/54944163a37a.webp",
-            "costOptions": [
-              {
-                "cost": {
-                  "CP": 0
-                }
-              }
-            ],
-            "modifiedCosts": [
-              {
-                "idsAny": [
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityFire",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWater",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWind",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityEarth"
-                ],
-                "minSelected": 1,
-                "cost": {
-                  "CP": 50
-                },
-                "priority": 1
-              },
-              {
-                "id": "kekkeiGenkaiRinneganRinnegan",
-                "cost": {
-                  "CP": 0
-                },
-                "priority": 2
-              }
-            ]
-          },
-          {
-            "id": "perksAbilitiesGeneralPerksAbilitiesNatureAffinityEarth",
-            "label": "Nature Affinity: Earth",
-            "description": "Gain Earth Release as a chakra nature affinity. The first basic nature affinity you select is free; additional basic natures normally cost 50 CP. Free with Rinnegan.",
-            "image": "https://cdn.imgchest.com/files/d1c7b5f83f6f.webp",
-            "costOptions": [
-              {
-                "cost": {
-                  "CP": 0
-                }
-              }
-            ],
-            "modifiedCosts": [
-              {
-                "idsAny": [
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityFire",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWater",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWind",
-                  "perksAbilitiesGeneralPerksAbilitiesNatureAffinityLightning"
-                ],
-                "minSelected": 1,
-                "cost": {
-                  "CP": 50
-                },
-                "priority": 1
-              },
-              {
-                "id": "kekkeiGenkaiRinneganRinnegan",
-                "cost": {
-                  "CP": 0
-                },
-                "priority": 2
               }
             ]
           },
@@ -1016,7 +851,131 @@
           }
         ],
         "columnsPerRow": 2,
-        "subcategories": []
+        "subcategories": [
+          {
+            "type": "storyBlock",
+            "name": "Basic Nature Affinities",
+            "text": "Your first basic nature affinity is free. Additional basic affinities cost 50 CP each. Rinnegan makes all five basic affinities free.",
+            "discountFirstN": 1,
+            "discountAmount": {
+              "CP": 50
+            },
+            "options": [
+              {
+                "id": "perksAbilitiesGeneralPerksAbilitiesNatureAffinityFire",
+                "label": "Nature Affinity: Fire",
+                "description": "Gain Fire Release as a chakra nature affinity. The first basic nature affinity you select is free; additional basic natures normally cost 50 CP. Free with Rinnegan.",
+                "image": "https://cdn.imgchest.com/files/50d437e496f0.webp",
+                "costOptions": [
+                  {
+                    "cost": {
+                      "CP": 50
+                    }
+                  }
+                ],
+                "modifiedCosts": [
+                  {
+                    "id": "kekkeiGenkaiRinneganRinnegan",
+                    "cost": {
+                      "CP": 0
+                    },
+                    "priority": 2
+                  }
+                ]
+              },
+              {
+                "id": "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWater",
+                "label": "Nature Affinity: Water",
+                "description": "Gain Water Release as a chakra nature affinity. The first basic nature affinity you select is free; additional basic natures normally cost 50 CP. Free with Rinnegan.",
+                "image": "https://cdn.imgchest.com/files/5c8b4f89d411.webp",
+                "costOptions": [
+                  {
+                    "cost": {
+                      "CP": 50
+                    }
+                  }
+                ],
+                "modifiedCosts": [
+                  {
+                    "id": "kekkeiGenkaiRinneganRinnegan",
+                    "cost": {
+                      "CP": 0
+                    },
+                    "priority": 2
+                  }
+                ]
+              },
+              {
+                "id": "perksAbilitiesGeneralPerksAbilitiesNatureAffinityWind",
+                "label": "Nature Affinity: Wind",
+                "description": "Gain Wind Release as a chakra nature affinity. The first basic nature affinity you select is free; additional basic natures normally cost 50 CP. Free with Rinnegan.",
+                "image": "https://cdn.imgchest.com/files/2c5701799ce8.webp",
+                "costOptions": [
+                  {
+                    "cost": {
+                      "CP": 50
+                    }
+                  }
+                ],
+                "modifiedCosts": [
+                  {
+                    "id": "kekkeiGenkaiRinneganRinnegan",
+                    "cost": {
+                      "CP": 0
+                    },
+                    "priority": 2
+                  }
+                ]
+              },
+              {
+                "id": "perksAbilitiesGeneralPerksAbilitiesNatureAffinityLightning",
+                "label": "Nature Affinity: Lightning",
+                "description": "Gain Lightning Release as a chakra nature affinity. The first basic nature affinity you select is free; additional basic natures normally cost 50 CP. Free with Rinnegan.",
+                "image": "https://cdn.imgchest.com/files/54944163a37a.webp",
+                "costOptions": [
+                  {
+                    "cost": {
+                      "CP": 50
+                    }
+                  }
+                ],
+                "modifiedCosts": [
+                  {
+                    "id": "kekkeiGenkaiRinneganRinnegan",
+                    "cost": {
+                      "CP": 0
+                    },
+                    "priority": 2
+                  }
+                ]
+              },
+              {
+                "id": "perksAbilitiesGeneralPerksAbilitiesNatureAffinityEarth",
+                "label": "Nature Affinity: Earth",
+                "description": "Gain Earth Release as a chakra nature affinity. The first basic nature affinity you select is free; additional basic natures normally cost 50 CP. Free with Rinnegan.",
+                "image": "https://cdn.imgchest.com/files/d1c7b5f83f6f.webp",
+                "costOptions": [
+                  {
+                    "cost": {
+                      "CP": 50
+                    }
+                  }
+                ],
+                "modifiedCosts": [
+                  {
+                    "id": "kekkeiGenkaiRinneganRinnegan",
+                    "cost": {
+                      "CP": 0
+                    },
+                    "priority": 2
+                  }
+                ]
+              }
+            ],
+            "columnsPerRow": 2,
+            "subcategories": []
+          }
+        ]
       },
       {
         "type": "storyBlock",
@@ -1041,7 +1000,8 @@
                 "id": "jinchRikiTailedBeastsJBiTheTenTails",
                 "cost": {
                   "CP": 0
-                }
+                },
+                "priority": 3
               },
               {
                 "ids": [
@@ -2906,7 +2866,7 @@
       {
         "type": "storyBlock",
         "name": "Exchange",
-        "text": "Taking the Eternal Mangekyō Sharingan grants a 600 SCP stipend usable only for Susanoo customization. You may supplement it by converting CP into SCP at a 1:2 ratio.",
+        "text": "Mangekyō Sharingan grants 600 SCP. Eternal Mangekyō Sharingan unlocks the Susanoo section, where you can spend those points or convert CP to SCP at a 1:2 ratio.",
         "options": [
           {
             "id": "susanooExchangeConvertCpToScp",
@@ -3091,9 +3051,6 @@
                   "SCP": 100
                 }
               }
-            ],
-            "conflictsWith": [
-              "susanooDevelopmentRibcage"
             ]
           },
           {
@@ -3803,14 +3760,6 @@
         "type": "storyBlock",
         "name": "The Dark Beasts",
         "text": "Demons and other malign entities that rival the might of the Tailed Beasts—plus one colossal construct.\n\nPseudo-Jinchūriki [VARIABLE]\nAmalgamation. Freak. Unnatural. Monster. If you take this path you siphon up to half of the chakra of the Tailed Beast of your choice without housing the Beast itself. Their own strength remains undiminished as their chakra regenerates naturally. Your borrowed chakra refills on its own, albeit far slower than having the Beast sealed inside you. The price is half that of the corresponding Tailed Beast, and the Ten-Tails is off-limits.\n\nThe other Dark Beasts listed below can be sealed or contracted like their canon counterparts, granting you their unique demonic powers.",
-        "mergeDefaultCostOptions": true,
-        "costOptions": [
-          {
-            "cost": {
-              "TB": -1
-            }
-          }
-        ],
         "options": [
           {
             "id": "jinchRikiTheDarkBeastsPseudoOneTailShukaku",
@@ -3962,7 +3911,8 @@
             "costOptions": [
               {
                 "cost": {
-                  "JP": 400
+                  "JP": 400,
+                  "TB": -1
                 }
               }
             ]
@@ -3976,7 +3926,8 @@
             "costOptions": [
               {
                 "cost": {
-                  "JP": 400
+                  "JP": 400,
+                  "TB": -1
                 }
               }
             ]
@@ -3990,7 +3941,8 @@
             "costOptions": [
               {
                 "cost": {
-                  "JP": 400
+                  "JP": 400,
+                  "TB": -1
                 }
               }
             ]
@@ -4004,7 +3956,8 @@
             "costOptions": [
               {
                 "cost": {
-                  "JP": 400
+                  "JP": 400,
+                  "TB": -1
                 }
               }
             ]
@@ -4018,7 +3971,8 @@
             "costOptions": [
               {
                 "cost": {
-                  "JP": 600
+                  "JP": 600,
+                  "TB": -1
                 }
               }
             ]
@@ -4032,7 +3986,8 @@
             "costOptions": [
               {
                 "cost": {
-                  "JP": 600
+                  "JP": 600,
+                  "TB": -1
                 }
               }
             ]
@@ -4046,7 +4001,8 @@
             "costOptions": [
               {
                 "cost": {
-                  "JP": 600
+                  "JP": 600,
+                  "TB": -1
                 }
               }
             ]
@@ -4060,7 +4016,8 @@
             "costOptions": [
               {
                 "cost": {
-                  "JP": 600
+                  "JP": 600,
+                  "TB": -1
                 }
               }
             ]
@@ -4074,7 +4031,8 @@
             "costOptions": [
               {
                 "cost": {
-                  "JP": 600
+                  "JP": 600,
+                  "TB": -1
                 }
               }
             ]
@@ -4096,7 +4054,7 @@
           {
             "id": "immortalityImmortalityPointsExchangeConvertCpToPp",
             "label": "Convert CP to PP",
-            "description": "Exchange CP for PP at a 1:2 ratio to fund additional bloodline purchases.",
+            "description": "Exchange CP for PP at a 1:2 ratio to fund immortality purchases.",
             "maxSelections": 20,
             "image": "https://cdn.imgchest.com/files/be7ec7bcf35b.webp",
             "costOptions": [
@@ -5148,7 +5106,7 @@
           {
             "id": "itemsEquipmentTheJumperClanTheJumperClan",
             "label": "The Jumper Clan",
-            "description": "For 200 CP, your clan can have up to ten people in it, each of them having 300 CP worth of perks such as Tsunade’s Strength, items such as the Aburame Clan’s insects, or to convert into PP to purchase Kekkai Genkai as signature clan traits (these have to be abilities that you also have and are the same for every member). Each member also has one chakra nature that you also have, and together, the clan has enough influence to have a representative in lower-level meetings of the local government.",
+            "description": "For 200 IP, your clan can have up to ten people in it, each of them having 300 CP worth of perks such as Tsunade’s Strength, items such as the Aburame Clan’s insects, or to convert into BLP to purchase Kekkei Genkai as signature clan traits (these have to be abilities that you also have and are the same for every member). Each member also has one chakra nature that you also have, and together, the clan has enough influence to have a representative in lower-level meetings of the local government.",
             "maxSelections": 1,
             "image": "https://cdn.imgchest.com/files/e43b54b90324.webp",
             "cost": {
@@ -5158,7 +5116,7 @@
           {
             "id": "itemsEquipmentTheJumperClanTheJumperClan1",
             "label": "The Jumper Clan",
-            "description": "For 400 CP, the clan numbers up to thirty people, each with 300 CP worth of signature clan traits and up to two of your chakra natures and one purchase of the Specialist perk (one that you have). Now, your clan has major influence over the lower levels of government and has a representative in the higher levels.",
+            "description": "For 400 IP, the clan numbers up to thirty people, each with 300 CP worth of signature clan traits and up to two of your chakra natures and one purchase of the Specialist perk (one that you have). Now, your clan has major influence over the lower levels of government and has a representative in the higher levels.",
             "maxSelections": 1,
             "image": "https://cdn.imgchest.com/files/b53427949a34.webp",
             "cost": {
@@ -5177,7 +5135,7 @@
           {
             "id": "itemsEquipmentGodTreeSeedlingGodTreeSeedling",
             "label": "God Tree Seedling",
-            "description": "Use the + button to buy seedlings. The first costs 1,000 IP, and the IP price doubles with each additional purchase (2,000 IP, 4,000 IP, 8,000 IP, and so on).",
+            "description": "Use the + button to buy seedlings. The first costs 1,000 IP, and the IP price doubles with each additional purchase (2,000 IP, 4,000 IP, 8,000 IP, and so on). Jūbi Jinchūriki and Ōtsutsuki 2 each qualify for a 50% discount on every purchase.",
             "maxSelections": 20,
             "image": "https://cdn.imgchest.com/files/5e6fc96337ba.webp",
             "costOptions": [
@@ -5248,19 +5206,23 @@
                   }
                 ]
               }
+            ],
+            "modifiedCosts": [
+              {
+                "idsAny": [
+                  "jinchRikiTailedBeastsJBiTheTenTails",
+                  "startingOptionsRaceTsutsuki2"
+                ],
+                "minSelected": 1,
+                "costPercent": {
+                  "IP": -50
+                }
+              }
             ]
           }
         ],
         "columnsPerRow": 1,
-        "subcategories": [],
-        "modifiedCosts": [
-          {
-            "id": "jinchRikiTailedBeastsJBiTheTenTails",
-            "cost": {
-              "CP": 500
-            }
-          }
-        ]
+        "subcategories": []
       }
     ],
     "discountMode": "half",
@@ -6756,7 +6718,7 @@
     "seriesId": "naruto.json",
     "status": "published",
     "version": "1.1",
-    "sourceFile": "naruto_draft_b9832b94-238e-4b02-888a-2be20abfa8a5.json",
+    "sourceFile": "naruto.json",
     "publishedAt": "2026-12-03T03:56:50.193Z",
     "releaseNotes": ""
   }

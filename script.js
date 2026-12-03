@@ -5923,7 +5923,6 @@ function renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDi
     desc.style.textAlign = getOptionComponentAlignment(opt, "descriptionAlignment", optionDescriptionAlignment, optionDescriptionAlignmentExplicit);
     setMultilineText(desc, opt.description || "");
 
-    const baseCost = mergeCostMaps(originalCost, getPointAllocationCost(opt));
     const discountContexts = [];
     if (isDiscountableSubcat && opt.disableSubcategoryDiscount !== true) {
         discountContexts.push({
@@ -5946,87 +5945,110 @@ function renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDi
         });
     }
 
-    discountContexts.forEach(discountContext => {
-        const {
-            value: eligibleCost
-        } = getDiscountEligibleCost(baseCost, discountContext.entity);
-        if (eligibleCost === null || eligibleCost <= 0 || eligibleCost > discountContext.eligible) {
-            return;
-        }
+    const discountControls = document.createElement("div");
+    const refreshDiscountControls = () => {
+        discountControls.replaceChildren();
+        if (!discountContexts.length) return;
+        const baseCost = mergeCostMaps(
+            getOptionBaseCostByChoice(opt, getInitialCostOptionIndex(opt, displaySelectionNumber), { selectionNumber: displaySelectionNumber }),
+            getPointAllocationCost(opt)
+        );
+        discountContexts.forEach(discountContext => {
+            const {
+                value: eligibleCost
+            } = getDiscountEligibleCost(baseCost, discountContext.entity);
+            const eligible = eligibleCost !== null && eligibleCost > 0 && eligibleCost <= discountContext.eligible;
+            const discountMap = discountContext.map;
+            const assignedCount = discountMap[opt.id] || 0;
+            const purchased = selectedOptions[opt.id] || 0;
+            if (!eligible && assignedCount <= purchased) return;
 
-        const discountMap = discountContext.map;
-        const assignedCount = discountMap[opt.id] || 0;
-        const totalAssigned = getDiscountTotalCount(discountMap);
-        const discountLimit = discountContext.limit || 0;
-        const alreadySelected = selectedOptions[opt.id] > 0;
-        const totalOthers = totalAssigned - assignedCount;
-        const availableSlots = Math.max(0, discountLimit - totalOthers);
-        const contextLabel = discountContext.level === 'subcategory' ? 'subcategory' : 'category';
-        const discountLabel = discountContext.mode === 'free' ? 'Free slots' : 'Discount slots';
+            const totalAssigned = getDiscountTotalCount(discountMap);
+            const discountLimit = discountContext.limit || 0;
+            const alreadySelected = purchased > 0;
+            const totalOthers = totalAssigned - assignedCount;
+            const availableSlots = Math.max(0, discountLimit - totalOthers);
+            const contextLabel = discountContext.level === 'subcategory' ? 'subcategory' : 'category';
+            const discountLabel = discountContext.mode === 'free' ? 'Free slots' : 'Discount slots';
 
-        if (assignedCount > 0) {
-            const remaining = Math.max(0, assignedCount - (selectedOptions[opt.id] || 0));
-            const remainingText = remaining > 0 ? ` (remaining ${remaining})` : '';
-            requirements.innerHTML += `${discountLabel} assigned (${contextLabel}): ${assignedCount}${remainingText}<br>`;
-        }
-
-        const discountBtn = document.createElement("button");
-        discountBtn.className = "discount-toggle";
-        if (assignedCount > 0) {
-            discountBtn.textContent = discountContext.mode === 'free'
-                ? `Discount Applied (${assignedCount}) – Free (${contextLabel})`
-                : `Discount Applied (${assignedCount}) (${contextLabel})`;
-        } else {
-            discountBtn.textContent = discountContext.mode === 'free'
-                ? `Apply Free Slot (${contextLabel})`
-                : `Apply Discount (${contextLabel})`;
-        }
-
-        const canIncrease = availableSlots > assignedCount;
-        discountBtn.disabled = alreadySelected || (assignedCount === 0 && !canIncrease);
-        if (alreadySelected) {
-            discountBtn.title = `Remove and re-select this item to change ${contextLabel} discount status.`;
-        } else if (assignedCount === 0 && !canIncrease) {
-            const limitLabel = discountContext.mode === 'free' ? 'Free slot' : 'Discount';
-            discountBtn.title = `${limitLabel} limit reached at the ${contextLabel} level. Remove an existing selection to free a slot (limit ${discountLimit}).`;
-        } else {
-            discountBtn.title = discountContext.mode === 'free'
-                ? `Assign or remove a free ${contextLabel} slot for this item.`
-                : `Cycle the number of ${contextLabel} discount slots applied to this item.`;
-        }
-
-        discountBtn.onclick = () => {
-            if (selectedOptions[opt.id] > 0) return;
-
-            const current = discountMap[opt.id] || 0;
-            const freshTotal = getDiscountTotalCount(discountMap) - current;
-            const maxAllowed = Math.max(0, discountLimit - freshTotal);
-
-            if (maxAllowed === 0 && current === 0) {
-                const limitLabel = discountContext.mode === 'free' ? 'Free slot' : 'Discount';
-                alert(`${limitLabel} limit reached at the ${contextLabel} level. Remove an existing selection to free a slot (limit ${discountLimit}).`);
-                return;
+            if (assignedCount > 0) {
+                const remaining = assignedCount - purchased;
+                const remainingText = remaining > 0 ? ` (remaining ${remaining})` : '';
+                discountControls.append(`${discountLabel} assigned (${contextLabel}): ${assignedCount}${remainingText}`, document.createElement("br"));
             }
 
-            let next = current + 1;
-            if (next > maxAllowed) {
-                next = 0;
-            }
-
-            if (next > 0) {
-                discountMap[opt.id] = next;
-                discountContexts.forEach(otherContext => {
-                    if (otherContext !== discountContext && otherContext.map[opt.id]) {
-                        delete otherContext.map[opt.id];
-                    }
-                });
+            const discountBtn = document.createElement("button");
+            discountBtn.className = "discount-toggle";
+            if (!eligible) {
+                discountBtn.textContent = `Clear Unused Discount (${contextLabel})`;
+            } else if (assignedCount > 0) {
+                discountBtn.textContent = discountContext.mode === 'free'
+                    ? `Discount Applied (${assignedCount}) – Free (${contextLabel})`
+                    : `Discount Applied (${assignedCount}) (${contextLabel})`;
             } else {
-                delete discountMap[opt.id];
+                discountBtn.textContent = discountContext.mode === 'free'
+                    ? `Apply Free Slot (${contextLabel})`
+                    : `Apply Discount (${contextLabel})`;
             }
-            renderAccordion();
-        };
-        requirements.appendChild(discountBtn);
-    });
+
+            const canIncrease = availableSlots > assignedCount;
+            discountBtn.disabled = eligible && (alreadySelected || (assignedCount === 0 && !canIncrease));
+            if (!eligible) {
+                discountBtn.title = "The current price is ineligible. Clear unused slots without changing any past purchases.";
+            } else if (alreadySelected) {
+                discountBtn.title = `Remove and re-select this item to change ${contextLabel} discount status.`;
+            } else if (assignedCount === 0 && !canIncrease) {
+                const limitLabel = discountContext.mode === 'free' ? 'Free slot' : 'Discount';
+                discountBtn.title = `${limitLabel} limit reached at the ${contextLabel} level. Remove an existing selection to free a slot (limit ${discountLimit}).`;
+            } else {
+                discountBtn.title = discountContext.mode === 'free'
+                    ? `Assign or remove a free ${contextLabel} slot for this item.`
+                    : `Cycle the number of ${contextLabel} discount slots applied to this item.`;
+            }
+
+            discountBtn.onclick = () => {
+                if (!eligible) {
+                    if (purchased > 0) discountMap[opt.id] = purchased;
+                    else delete discountMap[opt.id];
+                    renderAccordion();
+                    return;
+                }
+                if (selectedOptions[opt.id] > 0) return;
+
+                const current = discountMap[opt.id] || 0;
+                const freshTotal = getDiscountTotalCount(discountMap) - current;
+                const maxAllowed = Math.max(0, discountLimit - freshTotal);
+
+                if (maxAllowed === 0 && current === 0) {
+                    const limitLabel = discountContext.mode === 'free' ? 'Free slot' : 'Discount';
+                    alert(`${limitLabel} limit reached at the ${contextLabel} level. Remove an existing selection to free a slot (limit ${discountLimit}).`);
+                    return;
+                }
+
+                let next = current + 1;
+                if (next > maxAllowed) {
+                    next = 0;
+                }
+
+                if (next > 0) {
+                    discountMap[opt.id] = next;
+                    discountContexts.forEach(otherContext => {
+                        if (otherContext !== discountContext && otherContext.map[opt.id]) {
+                            delete otherContext.map[opt.id];
+                        }
+                    });
+                } else {
+                    delete discountMap[opt.id];
+                }
+                renderAccordion();
+            };
+            discountControls.appendChild(discountBtn);
+        });
+    };
+    if (discountContexts.length) {
+        requirements.appendChild(discountControls);
+        refreshDiscountControls();
+    }
 
     const optionGrantContexts = getActiveOptionGrantContexts(opt.id);
     optionGrantContexts.forEach(ctx => {
@@ -6041,7 +6063,7 @@ function renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDi
             const remaining = Math.max(0, assignedCount - alreadySelected);
             const remainingText = remaining > 0 ? ` (remaining ${remaining})` : "";
             const slotText = ctx.mode === 'free' ? "Free slots" : "Discount slots";
-            requirements.innerHTML += `${slotText} assigned by ${providerLabel}: ${assignedCount}${remainingText}<br>`;
+            requirements.append(`${slotText} assigned by ${providerLabel}: ${assignedCount}${remainingText}`, document.createElement("br"));
         }
 
         const btn = document.createElement("button");
@@ -6101,7 +6123,7 @@ function renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDi
             renderSelectionButton(opt, contentWrapper);
         }
         if (opt.pointAllocation) {
-            renderPointAllocationControl(opt, contentWrapper);
+            renderPointAllocationControl(opt, contentWrapper, refreshDiscountControls);
         }
         if (selectedOptions[opt.id] && normalizeSliderModifiers(opt).some(effect => effect.selectable)) {
             renderSliderModifierControls(opt, contentWrapper);
@@ -6381,7 +6403,7 @@ function renderSelectionButton(opt, contentWrapper) {
     contentWrapper.appendChild(controls);
 }
 
-function renderPointAllocationControl(opt, contentWrapper) {
+function renderPointAllocationControl(opt, contentWrapper, onAllocationChange) {
     const config = normalizePointAllocationConfig(opt);
     if (!config) return;
 
@@ -6454,6 +6476,7 @@ function renderPointAllocationControl(opt, contentWrapper) {
 
             pointAllocationSelections[opt.id] = normalizePointAllocationValues(opt, current);
             updateDisplayedAllocation();
+            onAllocationChange?.();
         });
 
         row.appendChild(label);

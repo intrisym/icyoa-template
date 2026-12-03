@@ -1,5 +1,5 @@
 require("./image-test-config");
-const { test } = require('node:test');
+const { beforeEach, test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
@@ -9,6 +9,15 @@ const { parseArgs, selectSources, exportImages } = require('./export-images');
 const SOURCE = 'https://images.example/art.jpg';
 const NEW = 'https://cdn.imgchest.com/files/replacement.jpg';
 const BYTES = Buffer.from([255, 216, 255, 1]);
+beforeEach(t => {
+    const inherited = process.env.IMGCHEST_POST_ID;
+    delete process.env.IMGCHEST_POST_ID;
+    t.after(() => {
+        if (inherited === undefined) delete process.env.IMGCHEST_POST_ID;
+        else process.env.IMGCHEST_POST_ID = inherited;
+    });
+});
+
 async function fixture(t) {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'image-export-'));
     t.after(() => fs.rm(root, { recursive: true, force: true }));
@@ -378,6 +387,22 @@ test('unknown upload outcomes require explicit review before resending on a late
     assert.equal(report.unresolved[0].stage, 'previous-upload-review');
     assert.equal(report.unresolved[0].requiresReview, true);
     await exportImages(parseArgs(['--all', '--apply', '--retry-uncertain']), f.dependencies);
+    assert.equal(f.counters.uploads, 1);
+});
+test('a scoped export preserves an ambiguous upload outside the selection', async t => {
+    const f = await fixture(t);
+    const reportFile = path.join(f.root, 'reports/image-export-report.json');
+    await fs.mkdir(path.dirname(reportFile));
+    const uncertain = { source: SOURCE, requiresReview: true, stage: 'imgchest-upload', error: 'Upload timeout' };
+    await fs.writeFile(reportFile, JSON.stringify({ kind: 'local-image-export', unresolved: [uncertain] }));
+    const other = 'https://other.example/image.jpg';
+    await fs.writeFile(path.join(f.root, 'CYOAs/other.json'), JSON.stringify([{type: 'headerImage', url: other}]));
+
+    const scoped = await exportImages(parseArgs(['--host', 'other.example', '--apply']), f.dependencies);
+    assert.equal(scoped.unresolved.length, 0);
+    assert.deepEqual(JSON.parse(await fs.readFile(reportFile, 'utf8')).unresolved, [uncertain]);
+    const resume = await exportImages(parseArgs(['--all', '--apply']), f.dependencies);
+    assert.equal(resume.unresolved[0].stage, 'previous-upload-review');
     assert.equal(f.counters.uploads, 1);
 });
 test('an hourly 429 cooldown resumes the same upload batch and applies replacements once', async t => {

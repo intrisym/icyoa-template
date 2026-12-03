@@ -156,7 +156,7 @@ function createVersionStore(directory) {
                     seriesId: release.seriesId,
                     status: "published",
                     version,
-                    sourceFile: filename,
+                    sourceFile: release.sourceFile || null,
                     publishedAt: new Date().toISOString(),
                     releaseNotes
                 }), true);

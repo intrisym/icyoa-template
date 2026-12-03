@@ -132,7 +132,7 @@ The **Image loading** job's GitHub Actions summary lists affected **CYOAs, optio
 
 ### Local configuration
 
-Copy `.env.example` to `.env` and set only the values you need. Exported environment variables override `.env`. Local values are read by the server and command-line tools, without being injected into frontend JavaScript.
+Copy `.env.example` to `.env` and set only the values you need. Exported environment variables override `.env`, including variables exported with an empty value. Local values are read by the server and command-line tools, without being injected into frontend JavaScript.
 
 | Variable | Purpose | Default |
 | --- | --- | --- |

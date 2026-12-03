@@ -171,6 +171,12 @@ async function exportImages(options, { root = path.resolve(__dirname, '..'), tok
         const destination = await readLocalEnv(root);
         const selectedPost = options.post || process.env.IMGCHEST_POST_ID || destination.values.IMGCHEST_POST_ID
             || previous?.postId || input?.postId || completed.findLast(entry => entry.postId)?.postId;
+        const reviewEntries = new Map([
+            ...(previous?.pending || []), ...(input?.pending || []),
+            ...(previous?.unresolved || []), ...(input?.unresolved || [])
+        ]
+            .filter(entry => entry.source && entry.requiresReview)
+            .map(entry => [canonical(entry.source), entry]));
         const report = { kind: 'local-image-export', schemaVersion: 1, postId: selectedPost ? parsePostId(selectedPost) : null,
             uploads: [...(previous?.uploads || [])], unresolved: [], pending: [], changes: [] };
         const saveDestination = async postId => {
@@ -188,7 +194,10 @@ async function exportImages(options, { root = path.resolve(__dirname, '..'), tok
             } finally { await fs.rm(temporary, { force: true }); }
         };
         await saveDestination(report.postId);
-        save = () => saveJson(output, report);
+        save = () => saveJson(output, {
+            ...report,
+            unresolved: [...reviewEntries.values(), ...report.unresolved.filter(entry => !entry.requiresReview)]
+        });
         request ||= createImgChestRequest({ signal, onWait: log,
             loadState: () => readReport(quotaFile), saveState: state => saveJson(quotaFile, state) });
         const replacements = new Map();
@@ -204,8 +213,18 @@ async function exportImages(options, { root = path.resolve(__dirname, '..'), tok
         let stopped;
         let batch = [];
         const fail = (item, error, stage) => {
-            report.unresolved.push({ ...item, stage, requiresReview: Boolean(error.uploadUncertain), references: sources.find(source => source.source === item.source)?.references || [], error: error.message });
+            const entry = { ...item, stage, requiresReview: Boolean(error.uploadUncertain), references: sources.find(source => source.source === item.source)?.references || [], error: error.message };
+            report.unresolved.push(entry);
+            if (entry.requiresReview) reviewEntries.set(item.source, entry);
             log(`UNRESOLVED [${stage}] ${item.source}: ${error.message}`);
+        };
+        const markPending = index => {
+            report.pending.push(...sources.slice(index).map(item => ({
+                ...item,
+                stage: 'not-attempted',
+                reason: 'A previous ImgChest upload failed; these sources were not processed.',
+                ...(reviewEntries.has(item.source) ? { requiresReview: true } : {})
+            })));
         };
         async function flush() {
             signal?.throwIfAborted();
@@ -236,7 +255,7 @@ async function exportImages(options, { root = path.resolve(__dirname, '..'), tok
         for (const [index, item] of sources.entries()) {
             signal?.throwIfAborted();
             if (stopped) {
-                report.pending.push(...sources.slice(index).map(item => ({ ...item, stage: 'not-attempted', reason: 'A previous ImgChest upload failed; these sources were not processed.' })));
+                markPending(index);
                 break;
             }
             let stage = 'cached-verification';
@@ -254,9 +273,7 @@ async function exportImages(options, { root = path.resolve(__dirname, '..'), tok
                     continue;
                 }
                 if (stopped) throw stopped;
-                const uncertain = [...(previous?.unresolved || []), ...(input?.unresolved || [])]
-                    .find(entry => entry.source === item.source && entry.requiresReview);
-                if (uncertain && !options.retryUncertain) {
+                if (reviewEntries.has(item.source) && !options.retryUncertain) {
                     stage = 'previous-upload-review';
                     const error = new Error('An earlier ImgChest upload may have succeeded before its response failed. Check the destination chest; use --retry-uncertain only if you accept resending it.');
                     error.uploadUncertain = true;
@@ -292,7 +309,7 @@ async function exportImages(options, { root = path.resolve(__dirname, '..'), tok
                 if (batch.length === 20) await flush();
             } catch (error) {
                 if (stopped) {
-                    report.pending.push(...sources.slice(index).map(item => ({ ...item, stage: 'not-attempted', reason: 'A previous ImgChest upload failed; these sources were not processed.' })));
+                    markPending(index);
                     break;
                 }
                 fail(item, error, stage); await save();
@@ -301,6 +318,7 @@ async function exportImages(options, { root = path.resolve(__dirname, '..'), tok
         await flush();
         signal?.throwIfAborted();
         report.changes = await applyReplacements(root, replacements);
+        for (const source of replacements.keys()) reviewEntries.delete(source);
         await save();
         log(`Updated ${report.changes.length} image reference(s); ${report.unresolved.length} unresolved; ${report.pending.length} not attempted. Report: ${output}`);
         return report;
