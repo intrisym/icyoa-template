@@ -6754,9 +6754,10 @@
   {
     "type": "publication",
     "seriesId": "naruto.json",
-    "status": "draft",
-    "sourceFile": "naruto.json",
-    "baseVersion": "1.0",
-    "createdAt": "2026-12-02T20:19:23.945Z"
+    "status": "published",
+    "version": "1.1",
+    "sourceFile": "naruto_draft_b9832b94-238e-4b02-888a-2be20abfa8a5.json",
+    "publishedAt": "2026-12-03T03:56:50.193Z",
+    "releaseNotes": ""
   }
 ]
