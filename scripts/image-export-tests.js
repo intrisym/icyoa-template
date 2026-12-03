@@ -1,4 +1,5 @@
-const { test } = require('node:test');
+require("./image-test-config");
+const { beforeEach, test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
@@ -8,6 +9,15 @@ const { parseArgs, selectSources, exportImages } = require('./export-images');
 const SOURCE = 'https://images.example/art.jpg';
 const NEW = 'https://cdn.imgchest.com/files/replacement.jpg';
 const BYTES = Buffer.from([255, 216, 255, 1]);
+beforeEach(t => {
+    const inherited = process.env.IMGCHEST_POST_ID;
+    delete process.env.IMGCHEST_POST_ID;
+    t.after(() => {
+        if (inherited === undefined) delete process.env.IMGCHEST_POST_ID;
+        else process.env.IMGCHEST_POST_ID = inherited;
+    });
+});
+
 async function fixture(t) {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'image-export-'));
     t.after(() => fs.rm(root, { recursive: true, force: true }));
@@ -32,17 +42,151 @@ async function fixture(t) {
 test('CLI supports report, host and file selection and rejects unknown/missing flags', () => {
     assert.equal(parseArgs(['--host', 'EXAMPLE.com', '--apply']).hosts[0], 'example.com');
     assert.equal(parseArgs(['--no-browser']).browser, false);
+    assert.equal(parseArgs(['--post', 'https://imgchest.com/p/shared']).post, 'shared');
+    assert.deepEqual(parseArgs(['--exclude-host', 'PINIMG.COM', '--exclude-host', 'Pinterest.com.']).excludeHosts, ['pinimg.com', 'pinterest.com']);
     assert.throws(() => parseArgs(['--host']), /Missing/);
     assert.throws(() => parseArgs(['--host', 'https://example.com']), /hostname/);
     assert.throws(() => parseArgs(['--unknown']), /Unknown/);
+    assert.throws(() => parseArgs(['--exclude-host']), /Missing/);
+    assert.throws(() => parseArgs(['--exclude-host', 'https://pinimg.com']), /hostname/);
 });
-test('preview performs no downloads, uploads or CYOA writes', async t => {
+test('bulk selection preserves existing ImgChest and repository images and excludes only matching host boundaries', () => {
+    const urls = [SOURCE, NEW, 'https://CDN.IMGCHEST.COM./files/image.jpg?download=1', 'images/local.png',
+        'https://i.pinimg.com/a.jpg', 'https://pinterest.com/a.jpg', 'https://cdn.pinterest.com/a.jpg',
+        'https://notpinimg.com/a.jpg', 'https://pinimg.com.example.org/a.jpg'];
+    const docs = [{ filename: 'story.json', file: 'CYOAs/story.json', data: [{ options: urls.map((image, index) => ({ id: String(index), image })) }] }];
+    const options = parseArgs(['--all', '--exclude-host', 'pinimg.com', '--exclude-host', 'pinterest.com']);
+    assert.deepEqual(selectSources(docs, options).map(item => item.source), [SOURCE, 'https://notpinimg.com/a.jpg', 'https://pinimg.com.example.org/a.jpg']);
+});
+test('apply migrates other hosts without uploading or rewriting excluded Pinterest or existing ImgChest images', async t => {
     const f = await fixture(t);
-    const result = await exportImages(parseArgs(['--host', 'images.example']), { ...f.dependencies, token: null });
+    const data = await f.read('v1.json');
+    data[1].options.push({ id: 'pinterest', image: 'https://i.pinimg.com/originals/art.jpg' }, { id: 'imgchest', image: NEW });
+    await fs.writeFile(path.join(f.root, 'CYOAs/v1.json'), JSON.stringify(data));
+    await exportImages(parseArgs(['--all', '--exclude-host', 'pinimg.com', '--apply']), f.dependencies);
+    assert.deepEqual(f.counters, { downloads: 1, uploads: 1 });
+    const actual = await f.read('v1.json');
+    assert.equal(actual[1].options.at(-2).image, 'https://i.pinimg.com/originals/art.jpg');
+    assert.equal(actual[1].options.at(-1).image, NEW);
+});
+test('preview logs only deduplicated URLs without downloads, uploads or CYOA writes', async t => {
+    const f = await fixture(t);
+    const output = [];
+    const result = await exportImages(parseArgs(['--host', 'images.example']), { ...f.dependencies, token: null, log: line => output.push(line) });
     assert.equal(result.sources.length, 1);
     assert.equal(result.sources[0].references.length, 4);
+    assert.deepEqual(output, [SOURCE]);
     assert.deepEqual(f.counters, { downloads: 0, uploads: 0 });
     assert.deepEqual(await f.read('v1.json'), f.data);
+});
+test('one chest is reused across batches and resumed exports', async t => {
+    const f = await fixture(t);
+    const data = [{ options: Array.from({ length: 21 }, (_, index) => ({ id: String(index), image: `https://images.example/${index}.jpg` })) }];
+    await fs.writeFile(path.join(f.root, 'CYOAs/v1.json'), JSON.stringify(data));
+    const targets = [];
+    const dependencies = { ...f.dependencies,
+        download: async source => ({ bytes: Buffer.from([255, 216, 255, Number(source.match(/\/(\d+)\.jpg$/)?.[1] || 100)]) }),
+        upload: async (images, _token, _request, { postId }) => {
+            targets.push(postId);
+            return images.map((image, index) => ({ source: image.source, url: `https://cdn.imgchest.com/files/new${targets.length}_${index}.jpg`, postId: postId || 'shared' }));
+        }
+    };
+    const first = await exportImages(parseArgs(['--all', '--apply']), dependencies);
+    assert.deepEqual(targets, [null, 'shared']);
+    assert.equal(first.postId, 'shared');
+    const current = await f.read('v1.json');
+    current[0].options.push({ id: 'extra', image: 'https://images.example/22.jpg' });
+    await fs.writeFile(path.join(f.root, 'CYOAs/v1.json'), JSON.stringify(current));
+    await exportImages(parseArgs(['--all', '--apply']), dependencies);
+    assert.deepEqual(targets, [null, 'shared', 'shared']);
+});
+test('legacy caches select their most recent chest and explicit post selection overrides that default', async t => {
+    const f = await fixture(t);
+    await fs.mkdir(path.join(f.root, 'reports'));
+    await fs.writeFile(path.join(f.root, 'reports/image-export-report.json'), JSON.stringify({ kind: 'local-image-export', uploads: [
+        { source: 'https://old.test/a.jpg', url: NEW, postId: 'old' }, { source: 'https://old.test/b.jpg', url: NEW, postId: 'latest' }
+    ] }));
+    const targets = [];
+    const dependencies = { ...f.dependencies, upload: async (images, _token, _request, { postId }) => {
+        targets.push(postId); return images.map(image => ({ source: image.source, url: NEW, postId }));
+    }, verify: async () => ({ status: 'inconclusive' }) };
+    await exportImages(parseArgs(['--all', '--apply']), dependencies);
+    assert.deepEqual(targets, ['latest']);
+    // A confirmed broken replacement permits another upload, into the explicitly selected post.
+    await exportImages(parseArgs(['--all', '--apply', '--post', 'chosen']), { ...dependencies, verify: async () => ({ status: 'broken' }) });
+    assert.deepEqual(targets, ['latest', 'chosen']);
+});
+test('local destination survives cache removal and different output reports without leaking across checkouts', async t => {
+    const f = await fixture(t);
+    await fs.mkdir(path.join(f.root, 'reports'));
+    await fs.writeFile(path.join(f.root, '.env'), 'IMGCHEST_POST_ID=mychest\n');
+    const targets = [];
+    const dependencies = { ...f.dependencies, upload: async (images, _token, _request, { postId }) => {
+        targets.push(postId); return images.map(image => ({ source: image.source, url: NEW, postId: postId || 'newchest' }));
+    }, verify: async () => ({ status: 'inconclusive' }) };
+    await exportImages(parseArgs(['--all', '--apply']), dependencies);
+    await fs.unlink(path.join(f.root, 'reports/image-export-report.json'));
+    await exportImages(parseArgs(['--all', '--apply', '--output', 'reports/another-report.json']), dependencies);
+    assert.deepEqual(targets, ['mychest', 'mychest']);
+    const other = await fixture(t);
+    let target;
+    await exportImages(parseArgs(['--all', '--apply']), { ...other.dependencies, upload: async (images, _token, _request, { postId }) => {
+        target = postId; return images.map(image => ({ source: image.source, url: NEW, postId: 'otherchest' }));
+    } });
+    assert.equal(target, null);
+    assert.equal(require('node:util').parseEnv(await fs.readFile(path.join(other.root, '.env'), 'utf8')).IMGCHEST_POST_ID, 'otherchest');
+});
+test('output cannot overwrite destination settings, and malformed settings release the exporter lock', async t => {
+    const f = await fixture(t);
+    await assert.rejects(exportImages(parseArgs(['--all', '--apply', '--output', '.env']), f.dependencies), /cannot overwrite/);
+    await fs.mkdir(path.join(f.root, 'reports'));
+    await fs.writeFile(path.join(f.root, '.env'), 'IMGCHEST_POST_ID=invalid/id\n');
+    await assert.rejects(exportImages(parseArgs(['--all', '--apply']), f.dependencies), /post ID/);
+    assert.equal(f.counters.uploads, 0);
+    await assert.rejects(fs.stat(path.join(f.root, '.image-export.lock')), { code: 'ENOENT' });
+});
+test('.env supplies a local token and preserves unrelated settings, comments and multiline values', async t => {
+    const f = await fixture(t);
+    const original = '# Keep this comment\nIMGCHEST_API_TOKEN="fake-local-token"\nOTHER="line one\nIMGCHEST_POST_ID=inside-multiline\nline three"\n';
+    await fs.writeFile(path.join(f.root, '.env'), original);
+    const inheritedToken = process.env.IMGCHEST_API_TOKEN;
+    const inheritedPost = process.env.IMGCHEST_POST_ID;
+    delete process.env.IMGCHEST_API_TOKEN; delete process.env.IMGCHEST_POST_ID;
+    t.after(() => {
+        if (inheritedToken === undefined) delete process.env.IMGCHEST_API_TOKEN; else process.env.IMGCHEST_API_TOKEN = inheritedToken;
+        if (inheritedPost === undefined) delete process.env.IMGCHEST_POST_ID; else process.env.IMGCHEST_POST_ID = inheritedPost;
+    });
+    await exportImages(parseArgs(['--all', '--apply', '--post', 'selected']), { ...f.dependencies, token: undefined,
+        upload: async (images, token, _request, { postId }) => {
+            assert.equal(token, 'fake-local-token'); assert.equal(postId, 'selected');
+            return images.map(image => ({ source: image.source, url: NEW, postId }));
+        }
+    });
+    const actual = await fs.readFile(path.join(f.root, '.env'), 'utf8');
+    assert(actual.startsWith(original));
+    const values = require('node:util').parseEnv(actual);
+    assert.equal(values.OTHER, 'line one\nIMGCHEST_POST_ID=inside-multiline\nline three');
+    assert.equal(values.IMGCHEST_API_TOKEN, 'fake-local-token');
+    assert.equal(values.IMGCHEST_POST_ID, 'selected');
+    assert.equal(process.env.IMGCHEST_API_TOKEN, undefined);
+    assert.equal((await fs.stat(path.join(f.root, '.env'))).mode & 0o777, 0o600);
+});
+test('exported environment settings override .env values', async t => {
+    const f = await fixture(t);
+    await fs.writeFile(path.join(f.root, '.env'), 'IMGCHEST_API_TOKEN=file-token\nIMGCHEST_POST_ID=filepost\n');
+    const previousToken = process.env.IMGCHEST_API_TOKEN;
+    const previousPost = process.env.IMGCHEST_POST_ID;
+    process.env.IMGCHEST_API_TOKEN = 'exported-token'; process.env.IMGCHEST_POST_ID = 'exportedpost';
+    t.after(() => {
+        if (previousToken === undefined) delete process.env.IMGCHEST_API_TOKEN; else process.env.IMGCHEST_API_TOKEN = previousToken;
+        if (previousPost === undefined) delete process.env.IMGCHEST_POST_ID; else process.env.IMGCHEST_POST_ID = previousPost;
+    });
+    await exportImages(parseArgs(['--all', '--apply']), { ...f.dependencies, token: undefined,
+        upload: async (images, token, _request, { postId }) => {
+            assert.equal(token, 'exported-token'); assert.equal(postId, 'exportedpost');
+            return images.map(image => ({ source: image.source, url: NEW, postId }));
+        }
+    });
 });
 test('local file mappings upload saved bytes without requesting the blocked source and update all versions', async t => {
     const f = await fixture(t);
@@ -199,6 +343,109 @@ test('HTTP 429 leaves original URLs untouched and writes an actionable report', 
     assert.equal(report.changes.length, 0);
     assert.match(report.unresolved[0].error, /429/);
     assert.deepEqual(await f.read('v1.json'), f.data);
+    await assert.rejects(fs.stat(path.join(f.root, '.image-export.lock')), { code: 'ENOENT' });
+});
+test('an upload failure reports only its failed batch and leaves later images pending, not falsely failed', async t => {
+    const f = await fixture(t);
+    const data = [{ name: 'Choices', options: Array.from({ length: 25 }, (_, index) => ({ id: String(index), image: `https://images.example/${index}.jpg` })) }];
+    await fs.writeFile(path.join(f.root, 'CYOAs/v1.json'), JSON.stringify(data));
+    let downloads = 0;
+    const report = await exportImages(parseArgs(['--file', 'v1.json', '--apply']), { ...f.dependencies,
+        download: async () => ({ bytes: Buffer.from([255, 216, 255, downloads++]) }),
+        upload: async () => { throw new Error('The operation was aborted due to timeout'); }
+    });
+    assert.equal(downloads, 20);
+    assert.equal(report.unresolved.length, 20);
+    assert(report.unresolved.every(entry => entry.stage === 'imgchest-upload'));
+    assert.equal(report.pending.length, 5);
+    assert(report.pending.every(entry => entry.stage === 'not-attempted'));
+    assert.equal(require('./export-images').reportSources(report).size, 25);
+});
+test('large images are uploaded in smaller byte-bounded batches', async t => {
+    const f = await fixture(t);
+    await fs.writeFile(path.join(f.root, 'CYOAs/v1.json'), JSON.stringify([{ options: Array.from({ length: 4 }, (_, index) => ({ id: String(index), image: `https://images.example/${index}.jpg` })) }]));
+    const sizes = [];
+    await exportImages(parseArgs(['--file', 'v1.json', '--apply']), { ...f.dependencies,
+        download: async source => {
+            const bytes = Buffer.alloc(12_000_000, Number(source.match(/\/(\d+)\.jpg$/)[1]));
+            bytes.set([255, 216, 255]); return { bytes };
+        },
+        upload: async images => {
+            sizes.push(images.reduce((sum, image) => sum + image.bytes.length, 0));
+            return images.map(image => ({ source: image.source, url: NEW, postId: 'post' }));
+        }
+    });
+    assert.deepEqual(sizes, [36_000_000, 12_000_000]);
+});
+test('unknown upload outcomes require explicit review before resending on a later run', async t => {
+    const f = await fixture(t);
+    await fs.mkdir(path.join(f.root, 'reports'));
+    await fs.writeFile(path.join(f.root, 'reports/image-export-report.json'), JSON.stringify({ kind: 'local-image-export', uploads: [],
+        unresolved: [{ source: SOURCE, requiresReview: true, stage: 'imgchest-upload', error: 'Upload timeout' }] }));
+    const report = await exportImages(parseArgs(['--all', '--apply']), f.dependencies);
+    assert.equal(f.counters.downloads, 0);
+    assert.equal(report.unresolved[0].stage, 'previous-upload-review');
+    assert.equal(report.unresolved[0].requiresReview, true);
+    await exportImages(parseArgs(['--all', '--apply', '--retry-uncertain']), f.dependencies);
+    assert.equal(f.counters.uploads, 1);
+});
+test('a scoped export preserves an ambiguous upload outside the selection', async t => {
+    const f = await fixture(t);
+    const reportFile = path.join(f.root, 'reports/image-export-report.json');
+    await fs.mkdir(path.dirname(reportFile));
+    const uncertain = { source: SOURCE, requiresReview: true, stage: 'imgchest-upload', error: 'Upload timeout' };
+    await fs.writeFile(reportFile, JSON.stringify({ kind: 'local-image-export', unresolved: [uncertain] }));
+    const other = 'https://other.example/image.jpg';
+    await fs.writeFile(path.join(f.root, 'CYOAs/other.json'), JSON.stringify([{type: 'headerImage', url: other}]));
+
+    const scoped = await exportImages(parseArgs(['--host', 'other.example', '--apply']), f.dependencies);
+    assert.equal(scoped.unresolved.length, 0);
+    assert.deepEqual(JSON.parse(await fs.readFile(reportFile, 'utf8')).unresolved, [uncertain]);
+    const resume = await exportImages(parseArgs(['--all', '--apply']), f.dependencies);
+    assert.equal(resume.unresolved[0].stage, 'previous-upload-review');
+    assert.equal(f.counters.uploads, 1);
+});
+test('an hourly 429 cooldown resumes the same upload batch and applies replacements once', async t => {
+    const f = await fixture(t);
+    const { createImgChestRequest, uploadBatch } = require('./rehost-images');
+    let time = 0;
+    let requests = 0;
+    const request = createImgChestRequest({ now: () => time, onWait: () => {},
+        sleep: async delay => { time += delay; }, request: async (_url, options) => {
+            requests++;
+            assert.equal(options.body.getAll('images[]').length, 1);
+            if (requests === 1) return { status: 429, headers: new Headers({ 'Retry-After': '3600' }) };
+            return { status: 200, ok: true, headers: new Headers(), json: async () => ({ data: {
+                id: 'post', images: [{ position: 1, link: NEW }]
+            } }) };
+        }
+    });
+    const report = await exportImages(parseArgs(['--all', '--apply']), { ...f.dependencies, upload: uploadBatch, request });
+    assert.equal(requests, 2);
+    assert(time >= 3601000);
+    assert.equal(report.uploads.length, 1);
+    assert.equal(report.changes.length, 4);
+    assert.equal(report.unresolved.length, 0);
+    assert.equal(f.counters.downloads, 1);
+    assert.equal((await f.read('v1.json'))[0].url, NEW);
+});
+test('cancellation during quota waiting preserves the report and releases the exporter lock', async t => {
+    const f = await fixture(t);
+    const { createImgChestRequest, uploadBatch } = require('./rehost-images');
+    const controller = new AbortController();
+    let time = 0;
+    let requests = 0;
+    const request = createImgChestRequest({ now: () => time, signal: controller.signal, onWait: () => {},
+        sleep: async delay => { time += delay; if (requests) controller.abort(); },
+        request: async () => { requests++; return { status: 429, headers: new Headers({ 'Retry-After': '3600' }) }; }
+    });
+    await assert.rejects(exportImages(parseArgs(['--all', '--apply']), {
+        ...f.dependencies, upload: uploadBatch, request, signal: controller.signal
+    }), /abort/i);
+    assert.equal(requests, 1);
+    assert.deepEqual(await f.read('v1.json'), f.data);
+    const report = JSON.parse(await fs.readFile(path.join(f.root, 'reports/image-export-report.json'), 'utf8'));
+    assert.equal(report.unresolved.length, 1);
     await assert.rejects(fs.stat(path.join(f.root, '.image-export.lock')), { code: 'ENOENT' });
 });
 test('cancellation during preparation prevents uploads and releases the exporter lock', async t => {

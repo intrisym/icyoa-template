@@ -33,11 +33,15 @@ jobs:
       group: image-loading-${{ github.repository }}
       cancel-in-progress: false
     timeout-minutes: 30
+    env:
+      IMAGE_CHECK_PRODUCTION_URL: ${{ vars.IMAGE_CHECK_PRODUCTION_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate production URL configuration
+        run: node -e 'require("./imageVerification").productionURL(); console.log("Production URL configured.")'
       - name: Install dependencies
         run: npm ci
       - name: Install Chromium

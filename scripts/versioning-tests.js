@@ -62,12 +62,15 @@ test("draft edits and publication do not alter older releases, and manual versio
     assert.equal(await store.suggestedVersion("adventure.json"), "0.1");
     const first = await store.publish("adventure.json", "0.1", "First release");
     const original = await store.read(first.filename);
+    assert.equal(metadata(original).sourceFile, null);
     const draft = await store.createDraft(first.filename);
     const edited = await store.read(draft.filename);
     edited[0].text = "Updated Adventure";
     await store.save(draft.filename, edited);
     const second = await store.publish(draft.filename, "1.2", "New choices");
-    assert.equal(metadata(await store.read(second.filename)).releaseNotes, "New choices");
+    const secondRelease = metadata(await store.read(second.filename));
+    assert.equal(secondRelease.releaseNotes, "New choices");
+    assert.equal(secondRelease.sourceFile, first.filename);
     assert.deepEqual(await store.read(first.filename), original);
     await assert.rejects(store.read(draft.filename), { status: 404 });
     assert.equal(await store.suggestedVersion(second.filename), "1.3");

@@ -1,3 +1,4 @@
+require("./image-test-config");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { collectImages, imageBatches, imageSetHash } = require("./check-images");
@@ -79,10 +80,10 @@ test("relative image paths combine local and production URLs into a single optio
     const references = [{ ...reference, url: "images/city.jpg" }];
     const summary = renderImageSummary({ diagnostics: [
         { ...diagnostic, references, profile: "localhost", url: "http://localhost:8000/images/city.jpg" },
-        { ...diagnostic, references, profile: "production", url: "https://intrisym.github.io/icyoa-template/images/city.jpg" }
+        { ...diagnostic, references, profile: "production", url: "https://example.github.io/cyoa/images/city.jpg" }
     ] });
     assert.equal(summary.match(/<code>city<\/code>/g).length, 1);
-    assert(summary.includes('href="https://intrisym.github.io/icyoa-template/images/city.jpg"'));
+    assert(summary.includes('href="https://example.github.io/cyoa/images/city.jpg"'));
     assert(summary.includes("1 confirmed failures"));
 });
 

@@ -3,6 +3,7 @@ const fs = require("fs");
 const fsp = require("fs/promises");
 const path = require("path");
 const url = require("url");
+const { envValue } = require("./localEnv");
 const { createVersionStore } = require("./cyoaVersions");
 const { metadata } = require("./versioning");
 const { createImageMaintenance } = require("./imageMaintenance");
@@ -11,7 +12,7 @@ const ROOT = __dirname;
 const CYOAS_DIR = path.join(ROOT, "CYOAs");
 const versionStore = createVersionStore(CYOAS_DIR);
 const imageMaintenance = createImageMaintenance();
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(envValue("PORT", 3000)) || 3000;
 const MAX_BODY_SIZE = 10 * 1024 * 1024; // Increased to 10MB for larger CYOAs
 
 const MIME_TYPES = {
@@ -326,7 +327,8 @@ async function serveStaticAsset(res, pathname) {
         }
 
         resourcePath = path.normalize(resourcePath);
-        if (resourcePath.includes("..")) {
+        if (resourcePath.includes("..") || resourcePath.split(path.sep).some(part => part.startsWith("."))
+            || resourcePath === "reports" || resourcePath.startsWith(`reports${path.sep}`)) {
             res.writeHead(403);
             res.end("Forbidden");
             return;

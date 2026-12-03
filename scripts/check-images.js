@@ -2,12 +2,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
 const { validationMessage } = require("../imageUrlPolicy");
-const { classifyFailure, readVerifications, evaluateResults } = require("../imageVerification");
+const { classifyFailure, readVerifications, evaluateResults, productionURL } = require("../imageVerification");
 const { renderImageSummary } = require("./image-check-report");
 const { reportPath: defaultReportPath } = require("./report-files");
 
 const ROOT = path.resolve(__dirname, "..");
-const PRODUCTION_URL = "https://intrisym.github.io/icyoa-template/";
 const CHECK_SETTINGS = { timeout: 10000, concurrency: 8, perHost: 2, networkRetryDelays: [1000, 2000, 4000], confirmationDelays: [2000, 5000] };
 
 function imageBatches(urls, concurrency, perHost) {
@@ -224,9 +223,7 @@ async function runImageChecks({ root = ROOT, files = [], reportPath = defaultRep
     await createImageMaintenance({ directory: path.join(root, "CYOAs"), linksFile: path.join(root, "image-links.json") }).checkLinks();
     const registry = readVerifications(root);
     const images = readImages(files, root);
-    const production = new URL(process.env.IMAGE_CHECK_PRODUCTION_URL || PRODUCTION_URL);
-    if (production.protocol !== "https:") throw new Error("IMAGE_CHECK_PRODUCTION_URL must be an HTTPS player directory URL ending in /.");
-    if (!production.pathname.endsWith("/")) throw new Error("IMAGE_CHECK_PRODUCTION_URL must end in /.");
+    const production = new URL(productionURL());
     const { chromium } = require("playwright");
     const browser = await chromium.launch();
     const summary = [];

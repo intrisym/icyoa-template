@@ -1,12 +1,14 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { envValue } = require("./localEnv");
 
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
-const DEFAULT_PRODUCTION_URL = "https://intrisym.github.io/icyoa-template/";
-
-function productionURL() {
-    const url = new URL(process.env.IMAGE_CHECK_PRODUCTION_URL || DEFAULT_PRODUCTION_URL);
-    if (url.protocol !== "https:" || !url.pathname.endsWith("/") || url.search || url.hash) throw new Error("IMAGE_CHECK_PRODUCTION_URL must be an HTTPS directory URL ending in /.");
+function productionURL(options) {
+    const value = envValue("IMAGE_CHECK_PRODUCTION_URL", undefined, options);
+    if (typeof value !== "string" || !value.trim()) throw new Error("Set IMAGE_CHECK_PRODUCTION_URL in local .env or the GitHub Actions repository variable before running image checks.");
+    let url;
+    try { url = new URL(value); } catch { throw new Error("IMAGE_CHECK_PRODUCTION_URL must be an HTTPS directory URL ending in /."); }
+    if (url.protocol !== "https:" || !url.pathname.endsWith("/") || url.search || url.hash || url.username || url.password) throw new Error("IMAGE_CHECK_PRODUCTION_URL must be an HTTPS directory URL ending in /.");
     return url.href;
 }
 

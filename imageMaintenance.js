@@ -85,13 +85,12 @@ function planRepairs(documents, configuration, failedSlots, inconclusiveSlots = 
 }
 
 async function scanSlots(slots, onProgress = () => {}) {
+    const production = productionURL();
     const { chromium } = require("playwright");
     const { checkProfile } = require("./scripts/check-images");
     const browser = await chromium.launch();
     const failures = [];
     try {
-        const production = process.env.IMAGE_CHECK_PRODUCTION_URL || "https://intrisym.github.io/icyoa-template/";
-        if (!production.startsWith("https://") || !production.endsWith("/")) throw new Error("IMAGE_CHECK_PRODUCTION_URL must be an HTTPS directory URL ending in /.");
         // Do not pass object pointers/cycles into reports or browser evaluation.
         const references = slots.map(({ filename, file, id, label, location, url }) => ({ filename, file, id, label, location, url }));
         for (const [profile, baseURL] of [["localhost", "http://localhost:8000/"], ["production", production]]) {

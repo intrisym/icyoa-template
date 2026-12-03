@@ -66,6 +66,17 @@
     "releaseNotes": ""
   },
   {
+    "filename": "naruto_v1_1.json",
+    "title": "Naruto Jumpchain CYOA",
+    "seriesId": "naruto.json",
+    "status": "published",
+    "version": "1.1",
+    "sourceFile": "naruto.json",
+    "baseVersion": null,
+    "targetVersion": null,
+    "releaseNotes": ""
+  },
+  {
     "filename": "necromancer.json",
     "title": "Necromancer",
     "seriesId": "necromancer.json",

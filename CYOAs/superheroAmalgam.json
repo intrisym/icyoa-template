@@ -9,7 +9,7 @@
   },
   {
     "type": "headerImage",
-    "url": "https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2024/04/439599483_1423682248301878_2414838036774588542_n.jpg"
+    "url": "https://cdn.imgchest.com/files/2ff012508a38.jpeg"
   },
   {
     "type": "points",
@@ -49,21 +49,21 @@
             "label": "Male",
             "description": "You have the body and squishy bits of a guy. Try to avoid getting kicked in the balls.",
             "id": "youGenderMale",
-            "image": "https://images2.alphacoders.com/885/thumb-1920-885720.jpg"
+            "image": "https://cdn.imgchest.com/files/04199941b920.jpeg"
           },
           {
             "label": "Female",
             "description": "You have the squishy bits of a girl. You are now one of the first people let off sinking ships.",
             "cost": {},
             "id": "youGenderFemale",
-            "image": "https://images4.alphacoders.com/794/794341.jpg"
+            "image": "https://cdn.imgchest.com/files/4261e9e08f8b.jpeg"
           },
           {
             "label": "Something Else",
             "description": "Good luck figuring this one out.",
             "cost": {},
             "id": "youGenderSomethingElse",
-            "image": "https://www.sickchirpse.com/wp-content/uploads/2020/03/snowflake.jpg"
+            "image": "https://cdn.imgchest.com/files/ce3493f33198.jpeg"
           }
         ],
         "maxSelections": 1,
@@ -80,28 +80,28 @@
             "description": "People will hesitate to shoot you, hopefully",
             "cost": {},
             "id": "youAgeTeen",
-            "image": "https://images3.alphacoders.com/110/1101685.jpg"
+            "image": "https://cdn.imgchest.com/files/4becd600c33d.jpeg"
           },
           {
             "label": "Young Adult",
             "description": "Generally the best, most athletic age for superheroing",
             "cost": {},
             "id": "youAgeYoungAdult",
-            "image": "https://images3.alphacoders.com/827/thumb-1920-827324.jpg"
+            "image": "https://cdn.imgchest.com/files/74dc8e144bf6.jpeg"
           },
           {
             "label": "Middle Aged",
             "description": "Great for dad bods and milfs.",
             "cost": {},
             "id": "youAgeMiddleAged",
-            "image": "https://wallpapers.com/images/hd/tony-stark-infinity-gauntlet-illustration-t89ylszotlpvy3ue.jpg"
+            "image": "https://cdn.imgchest.com/files/dc438cbb8c79.jpeg"
           },
           {
             "label": "Elderly",
             "description": "Who would ever hit a grandparent?",
             "cost": {},
             "id": "youAgeElderly",
-            "image": "https://images.alphacoders.com/872/872211.jpg"
+            "image": "https://cdn.imgchest.com/files/954bc80ecdb4.jpeg"
           }
         ],
         "maxSelections": 1,
@@ -118,13 +118,13 @@
             "description": "You look like an Olympic athelete. Toned, strong, and nimble",
             "cost": {},
             "id": "youBodyFit",
-            "image": "https://wallpaperaccess.com/full/1847673.jpg"
+            "image": "https://cdn.imgchest.com/files/541f9aeb00d9.jpeg"
           },
           {
             "label": "regular",
             "description": "You look relatively normal. No massive muscles or missing fat.",
             "id": "youBodyRegular",
-            "image": "https://www.baltana.com/files/wallpapers-35/Batman-Beyond-Comic-Character-HD-Background-Wallpaper-110163.jpg"
+            "image": "https://cdn.imgchest.com/files/cbaa65380cf3.jpeg"
           },
           {
             "label": "Skinny",
@@ -143,14 +143,14 @@
             "description": "You are now very, very muscley. This has little bearing on ability, but it is intimidating.",
             "cost": {},
             "id": "youBodyBeefy",
-            "image": "https://wallpaperaccess.com/full/347296.jpg"
+            "image": "https://cdn.imgchest.com/files/c6363134e6be.jpeg"
           },
           {
             "label": "Built Different",
             "description": "You look strange or deformed, though probably more effective in some ways. ",
             "cost": {},
             "id": "youBodyBuiltDifferent",
-            "image": "https://4.bp.blogspot.com/-4l35HtDlWUQ/WcGG-FStDPI/AAAAAAAAM7Y/GYXoldHjzc0aA0lst3oNLbIBIhpa-5xEQCEwYBhgL/s1600/bugtheadventuresofforager4.jpg"
+            "image": "https://cdn.imgchest.com/files/fc2736f3aa27.jpeg"
           }
         ],
         "maxSelections": 1,
@@ -167,35 +167,35 @@
             "description": "You're bald, intimidating",
             "cost": {},
             "id": "youHairLengthGone",
-            "image": "https://p4.wallpaperbetter.com/wallpaper/549/739/785/comics-silver-surfer-wallpaper-preview.jpg"
+            "image": "https://cdn.imgchest.com/files/5ccbb5889c68.jpeg"
           },
           {
             "label": "Buzzed",
             "description": "You look straight out of boot camp.",
             "cost": {},
             "id": "youHairLengthBuzzed",
-            "image": "https://images.alphacoders.com/803/thumb-1920-803177.png"
+            "image": "https://cdn.imgchest.com/files/ec2f5c775e11.png"
           },
           {
             "label": "Short",
             "description": "Practical and pretty, a good choice",
             "cost": {},
             "id": "youHairLengthShort",
-            "image": "https://images.alphacoders.com/871/871999.jpg"
+            "image": "https://cdn.imgchest.com/files/3bb9e4d29b45.jpeg"
           },
           {
             "label": "Long",
             "description": "A little less practical, but very stylish.",
             "cost": {},
             "id": "youHairLengthLong",
-            "image": "https://images5.alphacoders.com/532/532856.jpg"
+            "image": "https://cdn.imgchest.com/files/a8d4744113b3.jpeg"
           },
           {
             "label": "Very Long",
             "description": "Not practical, but pretty cool",
             "cost": {},
             "id": "youHairLengthVeryLong",
-            "image": "https://imgix.ranker.com/user_node_img/105/2085766/original/2085766-photo-u58"
+            "image": "https://cdn.imgchest.com/files/115509ecc696.jpeg"
           }
         ],
         "maxSelections": 1,
@@ -212,28 +212,28 @@
             "description": "Common, but certainly cute",
             "cost": {},
             "id": "youHairColorBrunette",
-            "image": "https://imgix-media.wbdndc.net/asset/collection/c3298/44ae829/hero-c.jpg"
+            "image": "https://cdn.imgchest.com/files/3676963d284e.jpeg"
           },
           {
             "label": "Blonde",
             "description": "Less common and arguably more cute. You might get called an airhead.",
             "cost": {},
             "id": "youHairColorBlonde",
-            "image": "https://staticg.sportskeeda.com/editor/2023/04/9375f-16815555185968-1920.jpg"
+            "image": "https://cdn.imgchest.com/files/6c78893ec5f9.jpeg"
           },
           {
             "label": "Ginger",
             "description": "Frequently found with freckles and poor weather.",
             "cost": {},
             "id": "youHairColorGinger",
-            "image": "https://cdn.mos.cms.futurecdn.net/dKnEyLnBtTnYrDNs238sgb.jpg"
+            "image": "https://cdn.imgchest.com/files/1fc47dfc2907.jpeg"
           },
           {
             "label": "Something Else",
             "description": "Any other natural or unnatural hair color.",
             "cost": {},
             "id": "youHairColorSomethingElse",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2025/05/rogue-comics.jpg"
+            "image": "https://cdn.imgchest.com/files/da6ad98cefbf.jpeg"
           }
         ],
         "maxSelections": 1,
@@ -250,28 +250,28 @@
             "description": "",
             "cost": {},
             "id": "youEyeColorBrownEyes",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2020/07/Marvel-Silk.jpg"
+            "image": "https://cdn.imgchest.com/files/ab658b1b682d.jpeg"
           },
           {
             "label": "Blue Eyes",
             "description": "",
             "cost": {},
             "id": "youEyeColorBlueEyes",
-            "image": "https://cdn.marvel.com/content/1x/aero-2019-1-3-aero-lei-ling.png"
+            "image": "https://cdn.imgchest.com/files/27d0660bd4ee.png"
           },
           {
             "label": "Green Eyes",
             "description": "",
             "cost": {},
             "id": "youEyeColorGreenEyes",
-            "image": "https://comicvine.gamespot.com/a/uploads/original/11134/111341901/8809788-6590267869-Char_.jpg"
+            "image": "https://cdn.imgchest.com/files/6b0caa347e4b.jpeg"
           },
           {
             "label": "Something Else",
             "description": "",
             "cost": {},
             "id": "youEyeColorSomethingElse",
-            "image": "https://cdn.marvel.com/content/1x/luna_snow_v3_coax.jpg"
+            "image": "https://cdn.imgchest.com/files/c84cb3d233b4.jpeg"
           }
         ],
         "maxSelections": 1,
@@ -334,7 +334,7 @@
             "description": "You have 0 points to spend",
             "cost": {},
             "id": "powersDifficultyNormieMode",
-            "image": "https://screenrant.com/wp-content/uploads/2017/05/Commissioner-Gordon-in-DC-Comics.jpg"
+            "image": "https://cdn.imgchest.com/files/2c0715a63ca0.jpg"
           }
         ],
         "subcategories": []
@@ -352,7 +352,7 @@
               "Points": 5
             },
             "id": "powersSuperpowersSocial",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2022/10/Teen-Titans-Reunion-Nightwing.jpg"
+            "image": "https://cdn.imgchest.com/files/a6025561d50e.jpeg"
           },
           {
             "label": "Witty",
@@ -362,7 +362,7 @@
             },
             "id": "powersSuperpowersWitty",
             "prerequisites": "powersSuperpowersSocial",
-            "image": "https://images.hdqwalls.com/wallpapers/spiderman-marvel-comics-5g.jpg"
+            "image": "https://cdn.imgchest.com/files/a5c8b047ddf8.jpeg"
           },
           {
             "label": "Charismatic",
@@ -372,7 +372,7 @@
             },
             "id": "powersSuperpowersCharismatic",
             "prerequisites": "powersSuperpowersWitty",
-            "image": "https://static0.cbrimages.com/wordpress/wp-content/uploads/2022/09/Alan-Scott-and-the-Justice-Society-header.jpg?q=50&fit=crop&w=825&dpr=1.5"
+            "image": "https://cdn.imgchest.com/files/54c63608b165.jpeg"
           },
           {
             "label": "Strong Brain",
@@ -381,7 +381,7 @@
               "Points": 15
             },
             "id": "powersSuperpowersStrongBrain",
-            "image": "https://images6.alphacoders.com/108/1083568.jpg"
+            "image": "https://cdn.imgchest.com/files/1ff1db37f3d5.jpeg"
           },
           {
             "label": "Smart",
@@ -390,7 +390,7 @@
               "Points": 20
             },
             "id": "powersSuperpowersSmart",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2020/10/All-Star-Superman-Zibarro.jpg",
+            "image": "https://cdn.imgchest.com/files/6be7c6a18d65.jpeg",
             "conflictsWith": [
               "drawbacksDrawbacksDumb"
             ]
@@ -403,7 +403,7 @@
             },
             "id": "powersSuperpowersEinstein",
             "prerequisites": "powersSuperpowersSmart",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2022/12/reed-richards-fantastic-four-galaxy-comic.jpg"
+            "image": "https://cdn.imgchest.com/files/a1ee3132e3d9.jpeg"
           },
           {
             "label": "Improviser",
@@ -412,13 +412,13 @@
               "Points": 30
             },
             "id": "powersSuperpowersImproviser",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2017/01/Constantine-DC-Comics-Magic.jpg"
+            "image": "https://cdn.imgchest.com/files/fc4f83ad691f.jpeg"
           },
           {
             "label": "Sneaky",
             "description": "You will blend into the shadows, naturally disappearing and moving on silent feet. You won't be invisible, but you might as well be in the dark.",
             "id": "powersSuperpowersSneaky",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2020/12/Black-Widow-Marvel-comic.jpg",
+            "image": "https://cdn.imgchest.com/files/0ae50eb3dda6.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -437,7 +437,7 @@
               "powersSuperpowersJackOfAllTrades"
             ],
             "id": "powersSuperpowersMasterOfOne",
-            "image": "https://cdn.mos.cms.futurecdn.net/RaQcTZFThZq46NhkUetodS-1200-80.jpg"
+            "image": "https://cdn.imgchest.com/files/31916df1dc2b.jpeg"
           },
           {
             "label": "Jack of All Trades",
@@ -449,7 +449,7 @@
               "powersSuperpowersMasterOfOne"
             ],
             "id": "powersSuperpowersJackOfAllTrades",
-            "image": "https://cdn.mos.cms.futurecdn.net/KQruJ9MfCk3eUjBHtLyyVU-1200-80.jpg"
+            "image": "https://cdn.imgchest.com/files/b674f2bf4c2f.jpeg"
           },
           {
             "label": "Faster",
@@ -458,7 +458,7 @@
               "Points": 15
             },
             "id": "powersSuperpowersFaster",
-            "image": "https://static0.cbrimages.com/wordpress/wp-content/uploads/2023/03/irey-west-thunderheart-running.png?q=70&fit=crop&w=825&dpr=1"
+            "image": "https://cdn.imgchest.com/files/2bb9eca3a6ac.png"
           },
           {
             "label": "Stronger",
@@ -467,7 +467,7 @@
               "Points": 20
             },
             "id": "powersSuperpowersStronger",
-            "image": "https://images.alphacoders.com/532/532898.jpg"
+            "image": "https://cdn.imgchest.com/files/edadac68edda.jpeg"
           },
           {
             "label": "Better Healing",
@@ -476,14 +476,14 @@
               "Points": 25
             },
             "id": "powersSuperpowersBetterHealing",
-            "image": "https://static0.cbrimages.com/wordpress/wp-content/uploads/2018/07/creeper-display.jpg?q=50&fit=crop&w=825&dpr=1.5"
+            "image": "https://cdn.imgchest.com/files/85be4b71b9a8.jpeg"
           },
           {
             "label": "Amazing Healing",
             "description": "You can now recover from even mortal wounds with a little rest. ",
             "id": "powersSuperpowersAmazingHealing",
             "prerequisites": "powersSuperpowersBetterHealing",
-            "image": "https://static1.moviewebimages.com/wordpress/wp-content/uploads/2024/01/lobo-dc.jpg",
+            "image": "https://cdn.imgchest.com/files/12c26b834f33.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -499,7 +499,7 @@
               "Points": 20
             },
             "id": "powersSuperpowersPhysicallyTalented",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2022/07/DC-Comics-Aphrodite.jpg"
+            "image": "https://cdn.imgchest.com/files/b158a40b4c9c.jpeg"
           },
           {
             "label": "Super Soldier",
@@ -521,7 +521,7 @@
               "Points": 35
             },
             "id": "powersSuperpowersHealingOthers",
-            "image": "https://static0.cbrimages.com/wordpress/wp-content/uploads/2018/11/nightmare-nurse-in-justice-league-dark.jpg?q=50&fit=crop&w=825&dpr=1.5"
+            "image": "https://cdn.imgchest.com/files/86d448fce82f.jpeg"
           },
           {
             "label": "Telekinesis",
@@ -530,7 +530,7 @@
               "Points": 55
             },
             "id": "powersSuperpowersTelekinesis",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2020/07/Raven-Telekinesis.jpeg"
+            "image": "https://cdn.imgchest.com/files/4e7e8c8c4192.jpeg"
           },
           {
             "label": "Telepathy",
@@ -539,13 +539,13 @@
               "Points": 40
             },
             "id": "powersSuperpowersTelepathy",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2016/09/Martian-Manhunter-Miss-Martian-DC-Comics.jpg"
+            "image": "https://cdn.imgchest.com/files/a12cedfce68a.jpeg"
           },
           {
             "label": "Animal Powers",
             "description": "A broad power, you have the abilities of some animal, like platypus man for example. You may also begin to look more like an animal.",
             "id": "powersSuperpowersAnimalPowers",
-            "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2023/04/vixen-dc-comics.jpg?q=70&fit=crop&w=825&dpr=1",
+            "image": "https://cdn.imgchest.com/files/c6c3cbbe23f4.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -558,7 +558,7 @@
             "label": "Mimic",
             "description": "You can temporarily absorb and use other people's powers. You kind of have to rely on your teammates. Can last up to a day. ",
             "id": "powersSuperpowersMimic",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2022/12/rogue-leading-a-team-of-x-men.jpg",
+            "image": "https://cdn.imgchest.com/files/01127ef0143a.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -613,7 +613,7 @@
               "Points": 60
             },
             "id": "powersSuperpowersElemental",
-            "image": "https://cdn.wallpapersafari.com/85/0/Lm5dAg.jpg"
+            "image": "https://cdn.imgchest.com/files/a2c5d95b84a3.jpeg"
           },
           {
             "label": "Perceptive",
@@ -622,7 +622,7 @@
               "Points": 30
             },
             "id": "powersSuperpowersPerceptive",
-            "image": "https://static1.moviewebimages.com/wordpress/wp-content/uploads/article/UXogll1JYve1GT9IxGCol6JB3eE1VO.jpg"
+            "image": "https://cdn.imgchest.com/files/b092ee25a643.jpeg"
           },
           {
             "label": "Mind Control",
@@ -632,7 +632,7 @@
             },
             "id": "powersSuperpowersMindControl",
             "prerequisites": "powersSuperpowersTelepathy",
-            "image": "https://images7.alphacoders.com/126/thumb-1920-1266219.jpg"
+            "image": "https://cdn.imgchest.com/files/5557d918a210.jpeg"
           },
           {
             "label": "Flight",
@@ -641,7 +641,7 @@
               "Points": 35
             },
             "id": "powersSuperpowersFlight",
-            "image": "https://voicesfromkrypton.net/wp-content/uploads/2025/02/supergirl-woman-of-tomorrow-comic-book-art.jpg"
+            "image": "https://cdn.imgchest.com/files/91f11026bbbb.jpeg"
           },
           {
             "label": "Prediction",
@@ -650,7 +650,7 @@
               "Points": 25
             },
             "id": "powersSuperpowersPrediction",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2021/11/X-Men-Destiny.jpg"
+            "image": "https://cdn.imgchest.com/files/fbc153660bab.jpeg"
           },
           {
             "label": "Youth",
@@ -659,7 +659,7 @@
               "Points": 15
             },
             "id": "powersSuperpowersYouth",
-            "image": "https://images.alphacoders.com/108/1083727.jpg"
+            "image": "https://cdn.imgchest.com/files/5efcef3d19c6.jpeg"
           },
           {
             "label": "Size Control",
@@ -668,7 +668,7 @@
               "Points": 35
             },
             "id": "powersSuperpowersSizeControl",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2021/08/the-atom-dc-comics.jpg"
+            "image": "https://cdn.imgchest.com/files/016c40fb57d9.jpeg"
           },
           {
             "label": "Tough",
@@ -677,7 +677,7 @@
               "Points": 40
             },
             "id": "powersSuperpowersTough",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2020/08/colossus-comics-cropped.jpg"
+            "image": "https://cdn.imgchest.com/files/65a49db50559.jpeg"
           },
           {
             "label": "Super Speed",
@@ -686,7 +686,7 @@
               "Points": 80
             },
             "id": "powersSuperpowersSuperSpeed",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2024/06/flash-and-the-flash-family-featured-dc.jpg"
+            "image": "https://cdn.imgchest.com/files/9c607517eeaf.jpeg"
           },
           {
             "label": "Super Strength",
@@ -708,7 +708,7 @@
               "Points": 60
             },
             "id": "powersSuperpowersInvulnerable",
-            "image": "https://wallpaperaccess.com/full/2868074.jpg",
+            "image": "https://cdn.imgchest.com/files/4df273125f6e.jpeg",
             "prerequisites": "powersSuperpowersTough"
           },
           {
@@ -718,7 +718,7 @@
               "Points": 25
             },
             "id": "powersSuperpowersLaserEyes",
-            "image": "https://comicbook.com/wp-content/uploads/sites/4/2025/08/Cyclops-in-Marvel-Comics.jpg"
+            "image": "https://cdn.imgchest.com/files/76baa0bd2c63.webp"
           },
           {
             "label": "Time Stop",
@@ -740,7 +740,7 @@
               "Points": 20
             },
             "id": "powersSuperpowersClaws",
-            "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEglvs1HFVtb9Ua5U_VoO0aP0xRu80qaSGUuWxuzarTxgvjHesJsQgBmlHakkU7x7I1hn5wo2GHLGKh2UOkHsu0TdH3fIdQa5UNFO4hzZb4ynEXbBD4cMRB1oPu7kcHCGnvrjwkx1EpBChGGkERKaQZxCjSKoUPJMRJ01jHn_oiwcRgdZF7jc9DhS1kt/s16000/Shatterstar(1)%20(1).webp"
+            "image": "https://cdn.imgchest.com/files/5bb53b16d61a.jpeg"
           },
           {
             "label": "Magical",
@@ -749,7 +749,7 @@
               "Points": 55
             },
             "id": "powersSuperpowersMagical",
-            "image": "https://wallpaperaccess.com/full/11024109.jpg"
+            "image": "https://cdn.imgchest.com/files/fdb0067d0159.jpeg"
           },
           {
             "label": "Artistic",
@@ -758,7 +758,7 @@
               "Points": 15
             },
             "id": "powersSuperpowersArtistic",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2022/04/Luna-Snow.jpg"
+            "image": "https://cdn.imgchest.com/files/2d7dfdc610e8.jpeg"
           },
           {
             "label": "Magnetism",
@@ -767,7 +767,7 @@
               "Points": 20
             },
             "id": "powersSuperpowersMagnetism",
-            "image": "https://images7.alphacoders.com/889/889704.jpg"
+            "image": "https://cdn.imgchest.com/files/ec5168782fca.jpeg"
           },
           {
             "label": "Phermones",
@@ -776,7 +776,7 @@
               "Points": 25
             },
             "id": "powersSuperpowersPhermones",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2022/08/Collage-Maker-01-Aug-2022-10.46-AM.jpg"
+            "image": "https://cdn.imgchest.com/files/fd9bd1dad8f1.jpeg"
           },
           {
             "label": "Martial Master",
@@ -786,7 +786,7 @@
             },
             "id": "powersSuperpowersMartialMaster",
             "prerequisites": "powersSuperpowersTough",
-            "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2020/10/DC-Comics-Richard-Dragon-Kung-Fu-Fighter.jpg?q=50&fit=crop&w=825&dpr=1.5"
+            "image": "https://cdn.imgchest.com/files/4c3a1eac8375.jpeg"
           },
           {
             "label": "Linguist",
@@ -796,7 +796,7 @@
             },
             "id": "powersSuperpowersLinguist",
             "prerequisites": "powersSuperpowersSmart",
-            "image": "https://wallpaperaccess.com/full/1238953.jpg"
+            "image": "https://cdn.imgchest.com/files/62131a22f7c4.jpeg"
           },
           {
             "label": "Animal Friend",
@@ -805,7 +805,7 @@
               "Points": 50
             },
             "id": "powersSuperpowersAnimalFriend",
-            "image": "https://wallpaperaccess.com/full/1167422.jpg"
+            "image": "https://cdn.imgchest.com/files/c335f2b2ae72.jpeg"
           },
           {
             "label": "Chore Master",
@@ -815,7 +815,7 @@
             },
             "id": "powersSuperpowersChoreMaster",
             "maxSelections": 99,
-            "image": "https://img5.lalafo.com/i/posters/api/ce/50/3c/f0e77d3c0d36ec23951c32363e.jpeg"
+            "image": "https://cdn.imgchest.com/files/c6559986b1bb.jpeg"
           },
           {
             "label": "True Artist",
@@ -824,7 +824,7 @@
               "Points": 50
             },
             "id": "powersSuperpowersTrueArtist",
-            "image": "https://cdn.marvel.com/content/1x/b40e0e-monun_post_master-9.jpg"
+            "image": "https://cdn.imgchest.com/files/a54271e2b8d4.jpeg"
           },
           {
             "label": "Siren Song",
@@ -833,7 +833,7 @@
               "Points": 50
             },
             "id": "powersSuperpowersSirenSong",
-            "image": "https://vistapointe.net/images/dazzler-wallpaper-18.jpg"
+            "image": "https://cdn.imgchest.com/files/ef8bec90dc70.jpeg"
           },
           {
             "label": "Sleepless",
@@ -842,7 +842,7 @@
               "Points": 20
             },
             "id": "powersSuperpowersSleepless",
-            "image": "https://www.looper.com/img/gallery/the-entire-story-of-watchmen-in-the-comics-explained/intro-1583351918.jpg",
+            "image": "https://cdn.imgchest.com/files/5e86da7c91e2.jpeg",
             "conflictsWith": [
               "drawbacksDrawbacksSleepy"
             ]
@@ -855,7 +855,7 @@
             },
             "id": "powersSuperpowersTeleportation",
             "maxSelections": 2,
-            "image": "https://3.bp.blogspot.com/-9NNEiT33xGo/U2iwqDVSi1I/AAAAAAAAA38/8Rhlq79533o/s1600/Nightcrawler.png"
+            "image": "https://cdn.imgchest.com/files/e37c0b75bf1d.png"
           },
           {
             "label": "Switch",
@@ -864,7 +864,7 @@
               "Points": 45
             },
             "id": "powersSuperpowersSwitch",
-            "image": "https://external-preview.redd.it/whats-the-issue-where-raven-gets-shot-in-the-head-and-lives-v0-nYJwxtp1iKbRTRumHc_XNj6YJSntqakDbmT_pspmfOs.png?auto=webp&s=362702081e79f4ee0ad8d5790cf7c566bf56bd3c"
+            "image": "https://cdn.imgchest.com/files/741dcc68ff5b.webp"
           },
           {
             "label": "Beauty Ready",
@@ -873,7 +873,7 @@
               "Points": 5
             },
             "id": "powersSuperpowersBeautyReady",
-            "image": "https://images2.alphacoders.com/168/thumb-1920-168370.jpg"
+            "image": "https://cdn.imgchest.com/files/1592f83760f8.jpeg"
           },
           {
             "label": "Guiltless",
@@ -882,7 +882,7 @@
               "Points": 20
             },
             "id": "powersSuperpowersGuiltless",
-            "image": "https://images.hdqwalls.com/wallpapers/red-hood-2020-artwork-new-wt.jpg"
+            "image": "https://cdn.imgchest.com/files/3dd49f9be76b.jpeg"
           },
           {
             "label": "Hair Care",
@@ -891,7 +891,7 @@
               "Points": 10
             },
             "id": "powersSuperpowersHairCare",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2021/10/Medusa-in-battle-in-the-Inhumans.jpg"
+            "image": "https://cdn.imgchest.com/files/81cc37a71916.jpeg"
           },
           {
             "label": "No Periods",
@@ -900,7 +900,7 @@
               "Points": 15
             },
             "id": "powersSuperpowersNoPeriods",
-            "image": "https://images8.alphacoders.com/482/thumb-1920-482813.jpg"
+            "image": "https://cdn.imgchest.com/files/9a9a9aefee16.jpeg"
           },
           {
             "label": "Stylish",
@@ -909,13 +909,13 @@
               "Points": 25
             },
             "id": "powersSuperpowersStylish",
-            "image": "https://wallpapers-clan.com/wp-content/uploads/2024/02/marvel-miles-morales-blue-cityscape-desktop-wallpaper-cover.jpg"
+            "image": "https://cdn.imgchest.com/files/5580f6b5f4e8.jpeg"
           },
           {
             "label": "Easy to Blend",
             "description": "Where others have to keep their secret identities with kits and careful prep, you can do it with a pair of glasses.",
             "id": "powersSuperpowersEasyToBlend",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2025/02/clark-kent-with-gallery-of-marvel-heroes.jpg",
+            "image": "https://cdn.imgchest.com/files/19aa7f9cd918.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -928,7 +928,7 @@
             "label": "Unbreakable",
             "description": "There is something inside you that just refuses to give up. A spark that refuses to die. Allows you to crack jokes in combat and fight mind control to save friends.",
             "id": "powersSuperpowersUnbreakable",
-            "image": "https://images.alphacoders.com/974/thumb-1920-974558.jpg",
+            "image": "https://cdn.imgchest.com/files/6a820507ed90.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -941,7 +941,7 @@
             "label": "Gaseous",
             "description": "You can turn yourself into a gas or it goes like for my will. This allows you to infiltrate almost anywhere. Regular clothes do not come with you, outfit coming with you is optional.",
             "id": "powersSuperpowersGaseous",
-            "image": "https://3.bp.blogspot.com/-tUarKUr3G3o/U8Ax1B9DXRI/AAAAAAAAwYs/jxzkrUQrlQg/s1600/MIST_DC+COMICS.jpg",
+            "image": "https://cdn.imgchest.com/files/894954d19331.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -984,7 +984,7 @@
               "Points": 150
             },
             "id": "powersSuperpowersVehicle",
-            "image": "https://static1.hotcarsimages.com/wordpress/wp-content/uploads/2023/02/b83e66d7c5d24563cc3ac2dcd85b9392.jpg",
+            "image": "https://cdn.imgchest.com/files/03b736b33472.jpeg",
             "prerequisites": "powersSuperpowersSmart"
           },
           {
@@ -994,7 +994,7 @@
               "Points": 15
             },
             "id": "powersSuperpowersBiological",
-            "image": "https://cdn.marvel.com/content/2x/580elx_com_mas_mob_01.png"
+            "image": "https://cdn.imgchest.com/files/b94be1e9770f.png"
           },
           {
             "label": "Gadgetize",
@@ -1003,7 +1003,7 @@
               "Points": 25
             },
             "id": "powersSuperpowersGadgetize",
-            "image": "https://images.hdqwalls.com/download/iron-man-comicart-4k-yg-3840x2160.jpg",
+            "image": "https://cdn.imgchest.com/files/70f14b1f8245.jpeg",
             "prerequisites": "powersSuperpowersSmart"
           },
           {
@@ -1013,7 +1013,7 @@
               "Points": 200
             },
             "id": "powersSuperpowersSomethingElse",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2023/01/firestorm-displaying-his-powers-in-dc-comics.jpg"
+            "image": "https://cdn.imgchest.com/files/39431b515315.jpeg"
           },
           {
             "label": "Sidekick",
@@ -1022,7 +1022,7 @@
               "Points": 200
             },
             "id": "powersSuperpowersSidekick",
-            "image": "https://wallpaperaccess.com/full/1135417.png"
+            "image": "https://cdn.imgchest.com/files/cee396685ed7.png"
           }
         ],
         "subcategories": []
@@ -1045,7 +1045,7 @@
               "Points": -20
             },
             "id": "drawbacksDrawbacksUgly",
-            "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2025/08/wade-wilson-s-half-unmasked-face-smiles-to-the-camera-in-deadpool-comic-cover-variant.jpg?&fit=crop&w=1200&h=675"
+            "image": "https://cdn.imgchest.com/files/a91832ba42ff.jpeg"
           },
           {
             "label": "Puberty 2",
@@ -1054,7 +1054,7 @@
               "Points": -25
             },
             "id": "drawbacksDrawbacksPuberty2",
-            "image": "https://images.everyeye.it/img-notizie/dc-comics-annuncia-static-shock-ritorna-universo-leggendario-eroe-colore-v3-464285.jpg"
+            "image": "https://cdn.imgchest.com/files/16db93dce37f.jpeg"
           },
           {
             "label": "Sleepy",
@@ -1063,7 +1063,7 @@
               "Points": -25
             },
             "id": "drawbacksDrawbacksSleepy",
-            "image": "https://images.hdqwalls.com/wallpapers/thumb/deadpool-sleeping-on-road-side-waiting-chair-wt.jpg"
+            "image": "https://cdn.imgchest.com/files/33c4948608a5.jpeg"
           },
           {
             "label": "Compulsive Thief",
@@ -1072,7 +1072,7 @@
               "Points": -30
             },
             "id": "drawbacksDrawbacksCompulsiveThief",
-            "image": "https://images5.alphacoders.com/108/thumb-1920-1087687.jpg"
+            "image": "https://cdn.imgchest.com/files/5ee3c866d96a.jpeg"
           },
           {
             "label": "Greedy",
@@ -1094,7 +1094,7 @@
               "Points": -30
             },
             "id": "drawbacksDrawbacksArrogant",
-            "image": "https://wallpaperaccess.com/full/1450189.jpg"
+            "image": "https://cdn.imgchest.com/files/fc6c27e52d59.jpeg"
           },
           {
             "label": "Fragile",
@@ -1103,7 +1103,7 @@
               "Points": -20
             },
             "id": "drawbacksDrawbacksFragile",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2020/10/Batgirl-Oracle-DC-Comics.jpg"
+            "image": "https://cdn.imgchest.com/files/2ff9ab5cc7a8.jpeg"
           },
           {
             "label": "Cowardly",
@@ -1112,7 +1112,7 @@
               "Points": -15
             },
             "id": "drawbacksDrawbacksCowardly",
-            "image": "https://clipart-library.com/images/6iy5aq4MT.jpg"
+            "image": "https://cdn.imgchest.com/files/dd96d3389601.jpeg"
           },
           {
             "label": "Clumsy",
@@ -1134,7 +1134,7 @@
               "Points": -20
             },
             "id": "drawbacksDrawbacksOcd",
-            "image": "https://www.popmythology.com/wp-content/uploads/2015/12/omac_kevin_kho.jpg"
+            "image": "https://cdn.imgchest.com/files/60caf1ae63bc.jpeg"
           },
           {
             "label": "ADHD",
@@ -1143,7 +1143,7 @@
               "Points": -15
             },
             "id": "drawbacksDrawbacksAdhd",
-            "image": "https://static1.colliderimages.com/wordpress/wp-content/uploads/2022/02/GWENPOOL_post_master.jpg"
+            "image": "https://cdn.imgchest.com/files/e1fcbc540f65.jpeg"
           },
           {
             "label": "Always Ready",
@@ -1152,7 +1152,7 @@
               "Points": -45
             },
             "id": "drawbacksDrawbacksAlwaysReady",
-            "image": "https://www.jolie-bobine.fr/wp-content/uploads/2022/12/Marvel-ramene-son-mechant-le-plus-etrange-dans-Dark-Web.jpg",
+            "image": "https://cdn.imgchest.com/files/77d022506cb6.jpeg",
             "conflictsWith": [
               "drawbacksDrawbacksNeverReady"
             ]
@@ -1164,7 +1164,7 @@
               "Points": -50
             },
             "id": "drawbacksDrawbacksNeverReady",
-            "image": "https://imgflip.com/s/meme/Sad-Spiderman.jpg",
+            "image": "https://cdn.imgchest.com/files/3bb80be0f43b.jpeg",
             "conflictsWith": [
               "drawbacksDrawbacksAlwaysReady"
             ]
@@ -1176,7 +1176,7 @@
               "Points": -20
             },
             "id": "drawbacksDrawbacksTiny",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2024/02/kitty-pryde-and-lockheed.jpg",
+            "image": "https://cdn.imgchest.com/files/b27347850c10.jpeg",
             "conflictsWith": [
               "drawbacksDrawbacksBackPain"
             ]
@@ -1188,7 +1188,7 @@
               "Points": -35
             },
             "id": "drawbacksDrawbacksBackPain",
-            "image": "https://images8.alphacoders.com/581/581534.jpg",
+            "image": "https://cdn.imgchest.com/files/2d18ff1efdd3.jpeg",
             "conflictsWith": [
               "drawbacksDrawbacksTiny"
             ]
@@ -1200,7 +1200,7 @@
               "Points": -20
             },
             "id": "drawbacksDrawbacksEmotionalPowers",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2024/04/10-hulk-stories.jpg"
+            "image": "https://cdn.imgchest.com/files/c324eb25d2fa.jpeg"
           },
           {
             "label": "Character Flaw",
@@ -1209,7 +1209,7 @@
               "Points": -15
             },
             "id": "drawbacksDrawbacksCharacterFlaw",
-            "image": "https://www.comicbasics.com/wp-content/uploads/2019/04/Doctor-Strange-Comics.jpg",
+            "image": "https://cdn.imgchest.com/files/39e4caad34fd.jpeg",
             "maxSelections": 99
           },
           {
@@ -1219,7 +1219,7 @@
               "Points": -10
             },
             "id": "drawbacksDrawbacksCoolRobotLimbs",
-            "image": "https://static0.cbrimages.com/wordpress/wp-content/uploads/2022/11/2-bucky-barnes.jpg?q=70&fit=crop&w=825&dpr=1"
+            "image": "https://cdn.imgchest.com/files/8813cccbdad7.jpeg"
           },
           {
             "label": "No Prosthetic",
@@ -1229,7 +1229,7 @@
             },
             "id": "drawbacksDrawbacksNoProsthetic",
             "prerequisites": "drawbacksDrawbacksCoolRobotLimbs",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2023/03/rise-of-arsenal-dc-comics.jpg"
+            "image": "https://cdn.imgchest.com/files/1e52dda34ace.jpeg"
           },
           {
             "label": "Dumb",
@@ -1241,7 +1241,7 @@
               "powersSuperpowersSmart"
             ],
             "id": "drawbacksDrawbacksDumb",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2023/10/bizarro-in-dc-comics.png"
+            "image": "https://cdn.imgchest.com/files/f4c186b1a4cd.png"
           },
           {
             "label": "Asocial",
@@ -1250,7 +1250,7 @@
               "Points": -10
             },
             "id": "drawbacksDrawbacksAsocial",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2018/07/martian-manhunter-justice-league-header.jpg"
+            "image": "https://cdn.imgchest.com/files/ec93cc8624f0.jpeg"
           },
           {
             "label": "Nerdy",
@@ -1259,7 +1259,7 @@
               "Points": -15
             },
             "id": "drawbacksDrawbacksNerdy",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2020/11/brainiac-5-captures-brainiac.jpg"
+            "image": "https://cdn.imgchest.com/files/eb264ce13bac.jpeg"
           },
           {
             "label": "Dominant",
@@ -1284,7 +1284,7 @@
               "Points": -15
             },
             "id": "drawbacksDrawbacksSubmissive",
-            "image": "https://images3.alphacoders.com/749/thumb-1920-749417.jpg",
+            "image": "https://cdn.imgchest.com/files/0f798e12016b.jpeg",
             "conflictsWith": [
               "drawbacksDrawbacksDominant"
             ]
@@ -1296,7 +1296,7 @@
               "Points": -5
             },
             "id": "drawbacksDrawbacksFourEyes",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2022/03/Barbara-Oracle.jpg"
+            "image": "https://cdn.imgchest.com/files/9e7cb55af03f.jpeg"
           },
           {
             "label": "Targetable",
@@ -1305,7 +1305,7 @@
               "Points": -10
             },
             "id": "drawbacksDrawbacksTargetable",
-            "image": "https://images4.alphacoders.com/665/thumb-1920-665931.jpg"
+            "image": "https://cdn.imgchest.com/files/69960427288e.jpeg"
           },
           {
             "label": "Cute",
@@ -1314,7 +1314,7 @@
               "Points": -5
             },
             "id": "drawbacksDrawbacksCute",
-            "image": "https://cdn.marvel.com/content/1x/1256jff_com_mas_mob_01.png"
+            "image": "https://cdn.imgchest.com/files/eea91f382ec2.png"
           },
           {
             "label": "Hot",
@@ -1323,7 +1323,7 @@
               "Points": -10
             },
             "id": "drawbacksDrawbacksHot",
-            "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2025/01/marvel-rivals-emma-frost-concept.jpg"
+            "image": "https://cdn.imgchest.com/files/98c223c518ae.jpeg"
           },
           {
             "label": "The weak should fear the strong",
@@ -1332,7 +1332,7 @@
               "Points": -25
             },
             "id": "drawbacksDrawbacksTheWeakShouldFearTheStrong",
-            "image": "https://wallpaperaccess.com/full/5191409.jpg"
+            "image": "https://cdn.imgchest.com/files/905ec57dc793.jpeg"
           },
           {
             "label": "Ideological",
@@ -1341,7 +1341,7 @@
               "Points": -15
             },
             "id": "drawbacksDrawbacksIdeological",
-            "image": "https://images7.alphacoders.com/889/thumb-1920-889704.jpg"
+            "image": "https://cdn.imgchest.com/files/883be6dd0a81.jpeg"
           },
           {
             "label": "Revolutionary",
@@ -1350,7 +1350,7 @@
               "Points": -45
             },
             "id": "drawbacksDrawbacksRevolutionary",
-            "image": "https://images4.alphacoders.com/621/thumb-1920-621187.jpg",
+            "image": "https://cdn.imgchest.com/files/2dc5fd1409cd.jpeg",
             "prerequisites": "drawbacksDrawbacksIdeological"
           },
           {
@@ -1373,7 +1373,7 @@
               "Points": -10
             },
             "id": "drawbacksDrawbacksUnfunny",
-            "image": "https://wallpaperaccess.com/full/1460316.jpg"
+            "image": "https://cdn.imgchest.com/files/eec44fa0b339.jpeg"
           },
           {
             "label": "Stubborn",
@@ -1382,7 +1382,7 @@
               "Points": -15
             },
             "id": "drawbacksDrawbacksStubborn",
-            "image": "https://wallpaperaccess.com/full/1165754.jpg"
+            "image": "https://cdn.imgchest.com/files/8f92db8fe8bf.jpeg"
           },
           {
             "label": "No Killing",
@@ -1391,7 +1391,7 @@
               "Points": -30
             },
             "id": "drawbacksDrawbacksNoKilling",
-            "image": "https://wallpaperaccess.com/full/1795212.jpg"
+            "image": "https://cdn.imgchest.com/files/c37ca4566850.jpeg"
           },
           {
             "label": "Mentally Ill",
@@ -1400,7 +1400,7 @@
               "Points": -35
             },
             "id": "drawbacksDrawbacksMentallyIll",
-            "image": "https://wallpaperaccess.com/full/115166.jpg"
+            "image": "https://cdn.imgchest.com/files/55a70082e642.jpeg"
           },
           {
             "label": "Bloodthirsty",
@@ -1422,7 +1422,7 @@
               "Points": -45
             },
             "id": "drawbacksDrawbacksCreeperAttractor",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2017/08/Talia-al-Ghul.jpg"
+            "image": "https://cdn.imgchest.com/files/f5b6b94288c8.jpeg"
           },
           {
             "label": "Demonized",
@@ -1431,7 +1431,7 @@
               "Points": -30
             },
             "id": "drawbacksDrawbacksDemonized",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2023/11/j-jonah-jameson-mcu-lesson-comic-2.jpg"
+            "image": "https://cdn.imgchest.com/files/79c945853975.jpeg"
           },
           {
             "label": "Hunted",
@@ -1440,7 +1440,7 @@
               "Points": -55
             },
             "id": "drawbacksDrawbacksHunted",
-            "image": "https://hips.hearstapps.com/digitalspyuk.cdnds.net/18/18/1525352626-lois-lane.jpg?crop=1xw:0.8888888888888888xh;center,top&resize=1200:*"
+            "image": "https://cdn.imgchest.com/files/c31984566913.jpeg"
           },
           {
             "label": "Thick Accent",
@@ -1449,7 +1449,7 @@
               "Points": -10
             },
             "id": "drawbacksDrawbacksThickAccent",
-            "image": "https://images2.alphacoders.com/929/thumb-1920-929029.jpg"
+            "image": "https://cdn.imgchest.com/files/2be5c4c5b886.jpeg"
           },
           {
             "label": "Lone Wolf",
@@ -1458,7 +1458,7 @@
               "Points": -20
             },
             "id": "drawbacksDrawbacksLoneWolf",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2019/11/Rorschach-Feature.jpeg",
+            "image": "https://cdn.imgchest.com/files/1184f4ccb702.jpeg",
             "conflictsWith": [
               "drawbacksDrawbacksPackAnimal"
             ]
@@ -1470,7 +1470,7 @@
               "Points": -35
             },
             "id": "drawbacksDrawbacksPackAnimal",
-            "image": "https://images.alphacoders.com/165/165781.jpg",
+            "image": "https://cdn.imgchest.com/files/73b09e5096e0.jpeg",
             "conflictsWith": [
               "drawbacksDrawbacksLoneWolf"
             ]
@@ -1482,7 +1482,7 @@
               "Points": -15
             },
             "id": "drawbacksDrawbacksFairToAFault",
-            "image": "https://wl-brightside.cf.tsp.li/resize/728x/jpg/a1d/0e7/7ae08a502cb21d407026d4a58f.jpg"
+            "image": "https://cdn.imgchest.com/files/2d70d09367ea.jpeg"
           },
           {
             "label": "Kryptonite",
@@ -1491,7 +1491,7 @@
               "Points": -10
             },
             "id": "drawbacksDrawbacksKryptonite",
-            "image": "https://static.wikia.nocookie.net/marvel_dc/images/e/e6/Kryptonite_0001.jpg"
+            "image": "https://cdn.imgchest.com/files/8995ee4df373.webp"
           },
           {
             "label": "Bring it on",
@@ -1500,7 +1500,7 @@
               "Points": -20
             },
             "id": "drawbacksDrawbacksBringItOn",
-            "image": "https://wallpaper.dog/large/10764119.png"
+            "image": "https://cdn.imgchest.com/files/4a7641b2e75a.png"
           },
           {
             "label": "Public Servant",
@@ -1509,7 +1509,7 @@
               "Points": -15
             },
             "id": "drawbacksDrawbacksPublicServant",
-            "image": "https://i0.wp.com/imgix-media.wbdndc.net/cms/filer_public/6e/02/6e02330a-cf6f-4d79-8053-d61374002a51/lex-luthor-52.jpg?w=1500&ssl=1"
+            "image": "https://cdn.imgchest.com/files/dd60d93d56d0.jpeg"
           },
           {
             "label": "Chastity",
@@ -1518,7 +1518,7 @@
               "Points": -50
             },
             "id": "drawbacksDrawbacksChastity",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2021/02/Spawn-Hell-feature.jpg"
+            "image": "https://cdn.imgchest.com/files/34518fd4750a.jpeg"
           },
           {
             "label": "Virginity Restoration",
@@ -1543,7 +1543,7 @@
               "Points": -10
             },
             "id": "drawbacksDrawbacksPoorChoice",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2017/04/condiment-king-matman-dc-comics.jpg"
+            "image": "https://cdn.imgchest.com/files/cd7cc3d86045.jpeg"
           },
           {
             "label": "Sensitive Balls",
@@ -1552,7 +1552,7 @@
               "Points": -40
             },
             "id": "drawbacksDrawbacksSensitiveBalls",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2018/04/Captain-America-Best-Deaths-in-Comics.jpg"
+            "image": "https://cdn.imgchest.com/files/83f176d4318b.jpeg"
           },
           {
             "label": "Weird Fetish",
@@ -1571,7 +1571,7 @@
             },
             "id": "drawbacksDrawbacksLookingForAChallenge",
             "prerequisites": "powersDifficultySpectacularmanMode",
-            "image": "https://sueannerische.com/wp-content/uploads/2017/08/516229_1-600x600.jpg"
+            "image": "https://cdn.imgchest.com/files/21accd1d10f4.jpeg"
           },
           {
             "label": "Supervillain",
@@ -1605,21 +1605,21 @@
             "description": "You might have trouble adjusting to a regular family, so we will keep you lose. You'll go to Senson Boarding School, near our headquarters in Maine. There are several supers, but the majority of the school are normal. You can come and hang out with me and the boys during breaks and where you need. ",
             "cost": {},
             "id": "teenFamilyTheSchool",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2018/08/RCO008-w-1491991675.jpg"
+            "image": "https://cdn.imgchest.com/files/00041d2a9fab.jpeg"
           },
           {
             "label": "The Jones",
             "description": "You will probably be sagest with this couple. Dan and Jill are trained CSA agents who can help you master your superhero powers, and they are constantly moving around, Unfortunately, you won't meet many people your age, as you will be home-schooled, but you will get to go on cool missions! They are also not experienced with kids, so they will be winging it day to day. ",
             "cost": {},
             "id": "teenFamilyTheJones",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2022/05/Hawkeye-Gruenwald.jpg"
+            "image": "https://cdn.imgchest.com/files/3bd8f27dd92a.jpeg"
           },
           {
             "label": "The Farsons",
             "description": "This is a nice big family to join. They live in Chicago, and the parents, John and Marian, are nice and decently well off. Additionally, you will never be lonely, with 2 kids, Sarah and Sam, as well as a teenager, Jossey, to hang out with. We will set you up in a local school or college depending on your age. Unfortunately, only John will know about your power. You might be able to show the rest of the family later, but John thinks they should not know for their own safety. Chicago has rough winters, so pack warm. ",
             "cost": {},
             "id": "teenFamilyTheFarsons",
-            "image": "https://tse3.mm.bing.net/th/id/OIP.USj7qjM-RxasvAA1lhZk3gAAAA?rs=1&pid=ImgDetMain&o=7&rm=3"
+            "image": "https://cdn.imgchest.com/files/d96a89a1545c.webp"
           },
           {
             "label": "Dale Partsi",
@@ -1639,35 +1639,35 @@
             "description": "We will shack you up with the Little Leviathons in Los Angeles. This is one of the most instructional families you can choose, and they are ferociously loyal and funny. You won't even have to go to school here, you will learn inside the tower with the rest of them. You might still want to keep your secret identity secret from the rest of the world. ",
             "cost": {},
             "id": "teenFamilyLittleLeviathons",
-            "image": "https://images5.alphacoders.com/787/787790.jpg"
+            "image": "https://cdn.imgchest.com/files/0b00551dd794.jpeg"
           },
           {
             "label": "The Washingtons",
             "description": "Steve and Peggy Washington have wanted a family since they thawed out, and you are their opportunity. They live near D.C although you will probably see more of the country and the world because of Steve's status as General Democracy within the Revengers. They are a bit old fashioned, but they are a loving, solid, family. Once again, we will set you up at a local school. ",
             "cost": {},
             "id": "teenFamilyTheWashingtons",
-            "image": "https://cdn.vox-cdn.com/thumbor/xJ0ODvtvXSRTaJw4xDvpgTNGxFo=/0x0:1344x2048/1970x1108/filters:focal(679x336:893x550)/cdn.vox-cdn.com/uploads/chorus_image/image/64914151/IMG_2108.0.jpg"
+            "image": "https://cdn.imgchest.com/files/dbd566e67165.jpeg"
           },
           {
             "label": "The Lopezes",
             "description": "You may choose this family just for the weather. They are ex-cubans who live in Miami. They will all know about your powers. The parents, Alfonso and Amora are loving and caring. Their kids, Sara and Miguel, are also nice and funny. We will set you up at a kicak school within walking distance of the beach.",
             "cost": {},
             "id": "teenFamilyTheLopezes",
-            "image": "https://img.freepik.com/premium-photo/group-people-sitting-around-dinner-table-dramatized-comic-strip-showing-individual-navigating-dinner-party-with-lactose-intolerance-ai-generated_538213-41044.jpg?w=1380"
+            "image": "https://cdn.imgchest.com/files/320bc2e1de56.jpeg"
           },
           {
             "label": "The machers",
             "description": "Jake Macher is a single father, and his two daughters are both in high school. None of them are supers, but they all are happy to help you. This is because a supervillain killed their mother, and now they won't stop until they are all brought to justice. Both Catherine and Anne will help you integrate into your new school in Phoenix, and the entire family is nice and decently well off. Also, the weather is usually pretty nice in Phoenix and Vegas is pretty close, if you like to gamble. ",
             "cost": {},
             "id": "teenFamilyTheMachers",
-            "image": "https://img.freepik.com/premium-photo/friendly-dad-his-son-daughter_960911-22985.jpg?w=996"
+            "image": "https://cdn.imgchest.com/files/8617c38c2802.jpeg"
           },
           {
             "label": "The Chatters",
             "description": "The Chatters are a small, nice family near Seattle. Kyle and Jane, the parents, already have two kids, so they know what they are doing. Unfortunately, only the grandparent Mike, knows about your powers. He has requested that neither the parents nor the kids, Tom and Heddy, find out yet. Mike is a good agent, and he will guide you well. We will set you up in a nice school. Pack a raincoat, the weather sucks.",
             "cost": {},
             "id": "teenFamilyTheChatters",
-            "image": "https://img.freepik.com/premium-vector/family-drawing-cartoon-vector_889056-137036.jpg"
+            "image": "https://cdn.imgchest.com/files/0485fb2618b9.jpeg"
           }
         ],
         "maxSelections": 1,
@@ -1684,35 +1684,35 @@
             "description": "This hero is kind of special: He doesn't have a secret identity. Like his father Tony, Tim Stork openly flaunts his genius intellect and specialized hero suit. He goes to school with you, and regularly works with police to solve crimes in your area. He doesn't know who you are, or that you are coming. Also, like his father, he is unbelievably cocky and bossy. If you have to work with him, don't let him get into your head with his little jabs. ",
             "cost": {},
             "id": "teenMinorHeroesInTheAreaTimTungstenManStork",
-            "image": "https://sciencesensei.com/wp-content/uploads/2021/11/iron-lad.jpeg"
+            "image": "https://cdn.imgchest.com/files/e7a31b98ac65.jpeg"
           },
           {
             "label": "John \"Jimbo\" Janson",
             "description": "John is a rather large man and a lineman for your schools football team. He has to hold back though, because he is beyond strong. At night, he roams the street punishing evil doers and exploiting the fact that most fast food restaurants are 24/7. Despite his appearances, he is very nice, and a gentle giant to anyone except criminals and his football opponents. You can recognize him at night because of his size and purple padded suit. ",
             "cost": {},
             "id": "teenMinorHeroesInTheAreaJohnJimboJanson",
-            "image": "https://cdn.mos.cms.futurecdn.net/LybxDVPtqnHwEFN8oahRRn-1200-80.jpg"
+            "image": "https://cdn.imgchest.com/files/7bd226772406.jpeg"
           },
           {
             "label": "Brick \"Ken\" Lee",
             "description": "Brick is by far the most naturally martially talented boy you will ever meet. He was trained in the far north of Japan and portions of Siberia by the greatest combat masters on Earth. Karate, MMA, Wrestling, he knows it all, and he uses it to great effect. He does not talk much, but loves origami, and he is posing as an exchange student at your school. ",
             "cost": {},
             "id": "teenMinorHeroesInTheAreaBrickKenLee",
-            "image": "https://i0.wp.com/collectibleentertainment.com/wp-content/uploads/2023/03/7-1.jpg?fit=550%2C229&ssl=1"
+            "image": "https://cdn.imgchest.com/files/25d892f2d51f.jpeg"
           },
           {
             "label": "Kama \"Potion Mistress\" Jones",
             "description": "Kama is a master of everything injestible. She is an excellent cook, potion maker, and she can paralyze people with a concealed spike on her left thumb. She is best friends with Jimbo, and generally friendly, although she cannot stand Tim Stork. If she knows you, stay on her good side or she might paralyze you and leave you in an uncomfortable spot. She has a nasty habit of playing matchmaker with love potions. ",
             "cost": {},
             "id": "teenMinorHeroesInTheAreaKamaPotionMistressJones",
-            "image": "https://as1.ftcdn.net/v2/jpg/05/48/38/56/1000_F_548385697_BdT0NdgfjoP0sHLkS1P81XODQBLJa5OC.jpg"
+            "image": "https://cdn.imgchest.com/files/942e475fb755.jpeg"
           },
           {
             "label": "Gary \"Mindfreak\" Galfin",
             "description": "Gary is a partially super, partially mad genius, and mostly moron. e figured out how to combine his power of mind reading, partial mind control, and copious amounts of drugs to extract any and all information, as well as getting someone to do anything he wants. Probably do not sleep around him or you might wake up brainwashed and sore. ",
             "cost": {},
             "id": "teenMinorHeroesInTheAreaGaryMindfreakGalfin",
-            "image": "https://uniwersumdccomics.com.pl/wp-content/uploads/2020/03/maxwell-lord-dc-1536x864.jpg"
+            "image": "https://cdn.imgchest.com/files/93be78b3f9ea.jpeg"
           }
         ],
         "subcategories": []
@@ -1728,35 +1728,35 @@
             "description": "Not as much a super villain as he is a serial pest. He shoplifts, burglarizes people, and is a thief for hire. He is good at it too. He can turn invisible which makes him difficult to catch. If you see him while you are working, chase him off his current mission, but you do not have to bring him in. He leads us to more dangerous people in the area. Also, he is a peeping tom. Swing your towel around the bathroom a couple of times before you shower to flush him out if he's there. ",
             "cost": {},
             "id": "teenMinorSupervillainsSuspectedToBeInYourAreaChazFallera",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2018/02/Miles-Morales-camouflage.jpg"
+            "image": "https://cdn.imgchest.com/files/d60a98f6349f.jpeg"
           },
           {
             "label": "Nikoli Krevchenko",
             "description": "We do not who know this person is, all we know is that he is the son of a Russian mobster, about your age actually, aiming to make an empire in America. He seems to be juiced up on Super Serum, so he is unnaturally strong, fast, and smart. If you somehow figure out his identity, do not engage. Back off and get help from other supers and call me. No one has ever confirmed his identity and survived. ",
             "cost": {},
             "id": "teenMinorSupervillainsSuspectedToBeInYourAreaNikoliKrevchenko",
-            "image": "https://www.europecomics.com/assets/uploads/2018/11/Mafia-Moguls-header-1.jpg"
+            "image": "https://cdn.imgchest.com/files/28d9bbd67a95.jpeg"
           },
           {
             "label": "The Catfish",
             "description": "The Catfish is a strange, ugly creature that has thrive with the rise of online dating apps. He seduces young people and drags them into his lair. The unspeakable acts that follow entitle this creature to a life in prison. Try to catch this beast before he can hurt anyone else. ",
             "cost": {},
             "id": "teenMinorSupervillainsSuspectedToBeInYourAreaTheCatfish",
-            "image": "https://comicvine.gamespot.com/a/uploads/scale_small/1/15776/8395759-catfishhussar.jpg"
+            "image": "https://cdn.imgchest.com/files/5b088fe28098.jpeg"
           },
           {
             "label": "The General",
             "description": "A man with no known motivations besides causing chaos with his private militia he calls \"The Corps.\" He robs banks, deals drugs, dabbles in human trafficking, and is a prolific arms dealer. The general has a hand in it all, and he is slowly tearing the community and its guardians apart. ",
             "cost": {},
             "id": "teenMinorSupervillainsSuspectedToBeInYourAreaTheGeneral",
-            "image": "https://static.wikia.nocookie.net/villains/images/9/94/General_Blue.png"
+            "image": "https://cdn.imgchest.com/files/a8e4334d1113.webp"
           },
           {
             "label": "Specimen-X-042",
             "description": "A strange creature that lurks underground, in the mines, sewers, and drainage pipes of the city. It escaped a lab almost a month ago and it has attempted to reproduce several times. It is infertile but that does not stop it from trying and hurting several people. It is incredibly dangerous and it is recommended that you try to trap it and call for help from other supers. Don't get captured. ",
             "cost": {},
             "id": "teenMinorSupervillainsSuspectedToBeInYourAreaSpecimenX042",
-            "image": "https://static.wikia.nocookie.net/aliens/images/b/b6/Isolation.png"
+            "image": "https://cdn.imgchest.com/files/039748279578.webp"
           }
         ],
         "subcategories": []
@@ -1773,7 +1773,7 @@
             "cost": {},
             "id": "teenMajorSuperheroesInYourAreaHeadmaster",
             "prerequisites": "teenFamilyTheSchool",
-            "image": "https://s3.amazonaws.com/comicgeeks/characters/avatars/81147.jpg?t=1705321199"
+            "image": "https://cdn.imgchest.com/files/f49099fd796b.png"
           },
           {
             "label": "Nick Furious",
@@ -1781,7 +1781,7 @@
             "cost": {},
             "id": "teenMajorSuperheroesInYourAreaNickFurious",
             "prerequisites": "teenFamilyTheJones",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2023/02/nick-fury-60th-anniversary.jpg"
+            "image": "https://cdn.imgchest.com/files/825aef8f9571.jpeg"
           },
           {
             "label": "Darkest Knight",
@@ -1796,7 +1796,7 @@
             "cost": {},
             "id": "teenMajorSuperheroesInYourAreaJimmyGate",
             "prerequisites": "teenFamilyDalePartsi",
-            "image": "https://i.ytimg.com/vi/yxHMkq6Mc8g/maxresdefault.jpg"
+            "image": "https://cdn.imgchest.com/files/28aa92830f64.jpeg"
           },
           {
             "label": "Spectacularman",
@@ -1804,7 +1804,7 @@
             "cost": {},
             "id": "teenMajorSuperheroesInYourAreaSpectacularman",
             "prerequisites": "teenFamilyTheMetters",
-            "image": "https://i0.wp.com/aiptcomics.com/wp-content/uploads/2023/07/Superman-The-Last-Days-of-Lex-Luthor-1-1-1.jpg"
+            "image": "https://cdn.imgchest.com/files/e92d60510688.jpeg"
           },
           {
             "label": "Little Leviathons",
@@ -1812,7 +1812,7 @@
             "cost": {},
             "id": "teenMajorSuperheroesInYourAreaLittleLeviathons",
             "prerequisites": "teenFamilyLittleLeviathons",
-            "image": "https://wallpaperaccess.com/full/4867707.png"
+            "image": "https://cdn.imgchest.com/files/dc3311295103.png"
           },
           {
             "label": "General Democracy",
@@ -1820,7 +1820,7 @@
             "cost": {},
             "id": "teenMajorSuperheroesInYourAreaGeneralDemocracy",
             "prerequisites": "teenFamilyTheWashingtons",
-            "image": "https://cdn.wallpapersafari.com/29/73/UQNODm.jpg"
+            "image": "https://cdn.imgchest.com/files/28ce1e050d1e.jpeg"
           },
           {
             "label": "Aqua Hombre",
@@ -1828,7 +1828,7 @@
             "cost": {},
             "id": "teenMajorSuperheroesInYourAreaAquaHombre",
             "prerequisites": "teenFamilyTheLopezes",
-            "image": "https://wallpapers.com/images/hd/comic-aquaman-heroic-pose-45cw93nlama41xhb.jpg"
+            "image": "https://cdn.imgchest.com/files/7df3d56b16c3.jpeg"
           },
           {
             "label": "The Red Star",
@@ -1836,7 +1836,7 @@
             "cost": {},
             "id": "teenMajorSuperheroesInYourAreaTheRedStar",
             "prerequisites": "teenFamilyTheMachers",
-            "image": "https://images.wallpapersden.com/image/download/red-guardian-marvel-comic-art_a21la2qUmZqaraWkpJRnamtlrWZlZ2k.jpg"
+            "image": "https://cdn.imgchest.com/files/db126eec3afd.jpeg"
           },
           {
             "label": "Wonderful Woman",
@@ -1858,14 +1858,14 @@
             "description": "A popular and powerful team that mostly operates from the United States. Notable members include Tony Stork (Steel Man) General Washington, The Bulk, Mars, Black Mantis, and Birdeye. There are also several other honorary members who help from time to time. They are controversial, because they seem to operate as an American force, with several members fighting in Afghanistan. Both Mantis and Birdeye are ex-CSA agents and still do work for the agency, Unofficially, the CSA does have lots of influence within the team, with Nick Furious having built it himself. This team has a massive competition with the Liberty League and they rarely work together, unless the situation is truly apocalyptic.",
             "cost": {},
             "id": "teenSuperTeamsTheRevengers",
-            "image": "https://images.wallpapersden.com/image/download/marvel-s-avengers-assemble-comic_bGdoamyUmZqaraWkpJRobWllrWdma2U.jpg"
+            "image": "https://cdn.imgchest.com/files/c86d62156960.jpeg"
           },
           {
             "label": "The Liberty League",
             "description": "And arguably even more powerful team than The Revengers, The Liberty League is constantly in competition with them. It operates much more loosely, though, with most of its heroes guarding their own city, only coming together occasionally they have several notable members: Spectacularman, Wonderful Woman, Darkest Knight, Aquahombre, The Flash, Rhodesian Manhunter, and finally Pink Lantern. It has way more members but once again, the league's loose structure prevents regular mass cooperation. The CSA has little influence here, so to get in, you would have to suck up to a current member. ",
             "cost": {},
             "id": "teenSuperTeamsTheLibertyLeague",
-            "image": "https://cdn-0001.qstv.on.epicgames.com/hGwgwATwdxINsaSVey/image/landscape_comp.jpeg"
+            "image": "https://cdn.imgchest.com/files/e67b340cb11a.jpeg"
           }
         ],
         "subcategories": []
@@ -1887,70 +1887,70 @@
             "description": "This is a nice, relatively safe environment for you to learn your new powers. You will be able to study under Mars, if you want and more importantly, if he likes you. Additionally, the weather is not all that bad, and there is skiing in the area, as well as other entertainment. If you impress them, Mars may even get you into the Revengers.",
             "cost": {},
             "id": "adultLocationDenverColorado",
-            "image": "https://static.wikia.nocookie.net/marvel_dc/images/8/80/Denver_001.jpg"
+            "image": "https://cdn.imgchest.com/files/9da42f8fef46.webp"
           },
           {
             "label": "Freton, Maine",
             "description": "This is less of a superhero deal and more of a training experience. This is the location of the CSA headquarters, and it is packed full of experts to help you become the best possible. We can surely find work for you, and even send you admissions around the world once we think you are ready.",
             "cost": {},
             "id": "adultLocationFretonMaine",
-            "image": "https://static.wikia.nocookie.net/marvel_dc/images/c/cb/Portland%2C_Maine_001.jpg"
+            "image": "https://cdn.imgchest.com/files/e1ef1b8fa15d.webp"
           },
           {
             "label": "Minneapolis, Minnesota",
             "description": "This is an opportunity to work under one of the founders of the Liberty League, Rhodesian Manhunter, and to possibly gain an in to the organization. We are the CSSA will help you with us. Please remember that if you get in, the Liberty League has always been more hostile to us than the Revengers, and now they are icing us out even further. Nick Furious is furious, you could be our man on the inside. Don't get us wrong, we will not ask you to do anything unheroic just keep us informed.",
             "cost": {},
             "id": "adultLocationMinneapolisMinnesota",
-            "image": "https://static.wikia.nocookie.net/marveldatabase/images/f/fc/Minnesota_from_Immortal_Hulk_Vol_1_4_001.jpg"
+            "image": "https://cdn.imgchest.com/files/10bac1421b28.webp"
           },
           {
             "label": "El Paso, Texas",
             "description": "This is less an opportunity to patrol city, and more an opportunity to a region. You will work with The Hawk to respond to threats in West Texas, New Mexico, and parts of North Mexico, across the Rio Grande. Some knowledge of Spanish is recommended, and some ability to fly or move around quickly is required. Additionally, The Hawk is a member of The Revengers, although not a mainliner, and he could probably get you in if you impress him. Watch your back in Juarez, even superheroes have trouble fighting cartels. ",
             "cost": {},
             "id": "adultLocationElPasoTexas",
-            "image": "https://static.wikia.nocookie.net/marvel_dc/images/7/74/El_Paso_001.jpg"
+            "image": "https://cdn.imgchest.com/files/10a3db339eb2.webp"
           },
           {
             "label": "New York City, New York,",
             "description": "This is one of the largest cities in the US and even the world. It is filled to the brim with C-list, B-list, and even A-list supers. Notably, Spectacularman represents the area. Additionally, smaller heroes like Spiderkid and Balloon Boy represent Burroughs and neighborhoods in a competitive, constant battle for popular support. With heroes,, villains, and New York has some bad ones. Dex Duther is the sworn enemy of Spectacularman and Hitler 2 is a general menace to everyone. New York City is a place to make your name, either as an apprentice or an independent. Fame and success it's not guaranteed, but they are common.",
             "cost": {},
             "id": "adultLocationNewYorkCityNewYork",
-            "image": "https://static01.nyt.com/images/2018/11/18/nyregion/18stanlee4/18stanlee4-facebookJumbo.jpg"
+            "image": "https://cdn.imgchest.com/files/ef17ead4337b.jpeg"
           },
           {
             "label": "San Fransisco, California",
             "description": "This is a pretty nice place to fight crime. The weather is always great, the job's high pain, and the villains plentiful. Unfortunately, this is also difficult place to live. Sometimes there are homeless people everywhere, people are rude in general, and you might have to deal with powerful political and corporate opponents, who are sometimes more dangerous than any psycho.",
             "cost": {},
             "id": "adultLocationSanFransiscoCalifornia",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2018/03/Tiamat-the-dreaming-celestial.jpg"
+            "image": "https://cdn.imgchest.com/files/54b4534e82b0.jpeg"
           },
           {
             "label": "Washington D.C.",
             "description": "This is the place to be if you want to make friends in high places. Politicians, CEOs, and every other kind of leader are all here. If you do try to earn favors and build your own little network, try to be fair about it. General Democracy has a very strict, moral code and blackmailing anyone might earn a beating. Additionally, this is a bad place to make enemies. They could destroy in other ways.",
             "cost": {},
             "id": "adultLocationWashingtonDC",
-            "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiR9HGGYsy1LK29VO3mbeUpXSVINAWNOvsb8H712Gwc3yJQaOrSpxFGEq_qbRepYcWdRHRiCoJHuT9NxCR-pZfZ1DcVR-pNhlbNzHPgMSw2wk2glVB0SKuigXu_F47vjE9X1Omr3J-UBNju0UnV-Gbdt4R1szzYTbP99RA9xcVSKzAg2bcM3vo/s1600/0713-twogunkid-sunsetriders2.jpg"
+            "image": "https://cdn.imgchest.com/files/e7516d75ba34.jpeg"
           },
           {
             "label": "Miami, Florida",
             "description": "Like California, but way more humid. This place has great weather, great beaches, and great parties but, unfortunately, it also has a lot of villains. Some of them are involved in cartels, making the situation more difficult. Either way, expect to work on the ocean and in the Everglades.",
             "cost": {},
             "id": "adultLocationMiamiFlorida",
-            "image": "https://static.wikia.nocookie.net/marvel_dc/images/1/16/Miami.png"
+            "image": "https://cdn.imgchest.com/files/7064193b0c73.webp"
           },
           {
             "label": "Seattle, Washington",
             "description": "This place has far from the best weather, but it makes up for insights, job, opportunities, and the culture. The villains almost contribute to this culture in their own way. There's half crab monsters, terrifying, intelligent, bears, and rogue Canadian bank robbers, coming to make a quick buckif you are not careful, this place will spit you out, but under the watchful guidance of Doctor Unusual, you will thrive. Additionally, the good doctor can get you into both the Revengers and certain magical circles if you impress him.",
             "cost": {},
             "id": "adultLocationSeattleWashington",
-            "image": "https://static.wikia.nocookie.net/marvel_dc/images/1/1a/Seattle_0002.jpg"
+            "image": "https://cdn.imgchest.com/files/0b9504d3cfeb.webp"
           },
           {
             "label": "Anywhere",
             "description": "In most places, you would be an apprentice, slowly learning, but perhaps you would like to learn things on your own. The CSA will not stop you. You could go anywhere, do anything. As long as it is not filling us, we will not I'll even bother you. Good luck if you ever need some help, give us a call and explain the situation, but I am sure with you're still set, you can accomplish more things without us holding your hand.",
             "cost": {},
             "id": "adultLocationAnywhere",
-            "image": "https://static.wikia.nocookie.net/marveldatabase/images/5/53/Abombi_from_Conan_the_Barbarian_Vol_1_94_0001.jpg"
+            "image": "https://cdn.imgchest.com/files/48fb2e89c454.webp"
           }
         ],
         "maxSelections": 1,
@@ -1967,7 +1967,7 @@
             "description": "Jobs that allow you the option of keeping a secret identity. Important if you do not want your family murdered or kidnapped. Could be anything that most people do: office work, government jobs, or any blue collar shop will do. This can even include some strange ones, like being a doctor. The point is, most people would ignore you. Spectacularman works for the news, you could do something similar. This is the most open ended and safest option. ",
             "cost": {},
             "id": "adultJobsSecretIdentityJobs",
-            "image": "https://screenrant.com/wp-content/uploads/2016/08/robbie-robertson-comic-book-panel.jpg"
+            "image": "https://cdn.imgchest.com/files/317d5bb41014.jpg"
           },
           {
             "label": "Risky Jobs",
@@ -1975,7 +1975,7 @@
             "cost": {},
             "id": "adultJobsRiskyJobs",
             "prerequisites": "powersSuperpowersSmart",
-            "image": "https://www.comic-con.org/uploads/sites/6/2023/12/jesse332.jpeg"
+            "image": "https://cdn.imgchest.com/files/0220b86190f0.jpeg"
           },
           {
             "label": "No secret needed",
@@ -1983,7 +1983,7 @@
             "cost": {},
             "id": "adultJobsNoSecretNeeded",
             "prerequisites": "powersSuperpowersEinstein && powersSuperpowersWitty",
-            "image": "https://wallpapers-clan.com/wp-content/uploads/2024/12/tony-stark-marvel-comics-desktop-wallpaper-preview.jpg"
+            "image": "https://cdn.imgchest.com/files/d3d96ee0512a.jpeg"
           }
         ],
         "subcategories": []
@@ -2037,7 +2037,7 @@
             "cost": {},
             "id": "adultBenefitsUnderstanding",
             "prerequisites": "adultJobsNoSecretNeeded",
-            "image": "https://comicvine.gamespot.com/a/uploads/original/2/29350/917139-sf.sm2009_1.28_29.600_cmyk_sm.jpg"
+            "image": "https://cdn.imgchest.com/files/03ccad0dc1de.jpeg"
           },
           {
             "label": "Unemployed By Choice",
@@ -2045,21 +2045,21 @@
             "cost": {},
             "id": "adultBenefitsUnemployedByChoice",
             "prerequisites": "adultJobsRiskyJobs || adultJobsNoSecretNeeded",
-            "image": "https://cdn.vectorstock.com/i/1000v/27/66/lazy-woman-at-home-vector-42002766.jpg"
+            "image": "https://cdn.imgchest.com/files/72764d0c87b6.png"
           },
           {
             "label": "More Holidays",
             "description": "You get more days around holidays for extra long breaks. Most villains take Christmas off, so you can relax. ",
             "cost": {},
             "id": "adultBenefitsMoreHolidays",
-            "image": "https://bocabeacon.com/wp-content/uploads/2023/03/hortoons.png"
+            "image": "https://cdn.imgchest.com/files/465f4d84ec6f.png"
           },
           {
             "label": "Alternative Income",
             "description": "You run a camshow on the side, easy money, no need to show your face. ",
             "cost": {},
             "id": "adultBenefitsAlternativeIncome",
-            "image": "https://www.shutterstock.com/image-vector/flat-vector-illustration-cartoon-camera-600w-2298232323.jpg"
+            "image": "https://cdn.imgchest.com/files/8f4111100e21.webp"
           }
         ],
         "subcategories": []
@@ -2088,7 +2088,7 @@
             "description": "Really? Ok. I guess it's cheap and easily put on. Additionally, it might help you out escape in a tough spot by blending into a crowd. Also gives you more relatable look.",
             "cost": {},
             "id": "costumeLowerLayerRegularClothes",
-            "image": "https://images.alphacoders.com/483/483095.jpg"
+            "image": "https://cdn.imgchest.com/files/52bac98e7b0b.jpeg"
           },
           {
             "label": "Cloth",
@@ -2119,7 +2119,7 @@
               "SC": 40
             },
             "id": "costumeLowerLayerDurexSuit",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2025/02/batman-new-blue-and-gray-costume-featured-dc.jpg"
+            "image": "https://cdn.imgchest.com/files/96a4e2fe64ac.jpeg"
           }
         ],
         "subcategories": []
@@ -2136,7 +2136,7 @@
               "SC": 5
             },
             "id": "costumeMiddleLayerBackpack",
-            "image": "https://static1.cbrimages.com/wordpress/wp-content/uploads/2025/01/your-friendly-neighborhood-spider-man-peter-nico.jpg",
+            "image": "https://cdn.imgchest.com/files/ed2aaa8c7174.jpeg",
             "imageFocusY": 3,
             "imageFocusX": 3
           },
@@ -2162,7 +2162,7 @@
             },
             "id": "costumeMiddleLayerExosuit",
             "prerequisites": "powersSuperpowersEinstein",
-            "image": "https://as2.ftcdn.net/v2/jpg/05/58/74/49/1000_F_558744914_ka1qpbR76ZEf07nITpgkEVxpV15emfe1.jpg"
+            "image": "https://cdn.imgchest.com/files/c17b4671f4c3.jpeg"
           }
         ],
         "type": "storyBlock",
@@ -2182,7 +2182,7 @@
             },
             "id": "costumeOuterLayerSuitOfPlates",
             "prerequisites": "powersSuperpowersStronger || powersSuperpowersSuperStrength",
-            "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSgL-7mVuLFex3RoqlklvQq_SpNyKPBIeUDDzR_-vee3ljAIiGj"
+            "image": "https://cdn.imgchest.com/files/8da7e4bc05f7.jpeg"
           },
           {
             "label": "Elemental Armor",
@@ -2190,7 +2190,7 @@
             "cost": {},
             "id": "costumeOuterLayerElementalArmor",
             "prerequisites": "powersSuperpowersElemental",
-            "image": "https://static.wikia.nocookie.net/avatar-macais-journey/images/b/b2/Earth_Armor.jpg"
+            "image": "https://cdn.imgchest.com/files/d2cef8c58e87.webp"
           },
           {
             "label": "Tech Suit",
@@ -2200,7 +2200,7 @@
             },
             "id": "costumeOuterLayerTechSuit",
             "prerequisites": "powersSuperpowersGadgetize",
-            "image": "https://images.alphacoders.com/871/871501.jpg"
+            "image": "https://cdn.imgchest.com/files/56dfdaddf0a6.jpeg"
           }
         ],
         "subcategories": []
@@ -2216,48 +2216,48 @@
             "description": "Fire and damage resistant, while looking normal. It's a great way to blend in or hide your face.",
             "cost": {},
             "id": "costumeFinishingTouchesHoodie",
-            "image": "https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/7-the-spectacular-spider-taddeo-mudle.jpg"
+            "image": "https://cdn.imgchest.com/files/20fe76472f87.jpeg"
           },
           {
             "label": "Eye Mask",
             "description": "This is a simple mask for your eyes. You choose to shape and color. Great for covering noticeable features.",
             "cost": {},
             "id": "costumeFinishingTouchesEyeMask",
-            "image": "https://static1.srcdn.com/wordpress/wp-content/uploads/2024/06/nightwing-105-dick-grayson-cover-feature.jpg"
+            "image": "https://cdn.imgchest.com/files/3adbd14f255d.jpeg"
           },
           {
             "label": "Gator",
             "description": "A simple mask over the lower portion of your face, excellent at hiding noticeable features, but can be pulled off relatively easily,",
             "id": "costumeFinishingTouchesGator",
-            "image": "https://curadas.com/wp-content/uploads/2022/02/gocho-politologo-audio-video-martes.jpg"
+            "image": "https://cdn.imgchest.com/files/17649b84ef28.jpeg"
           },
           {
             "label": "Full Face Mask",
             "description": "A mask that combines skater and eye masks. Difficult to pull off. Can come with possible voice alterer.",
             "cost": {},
             "id": "costumeFinishingTouchesFullFaceMask",
-            "image": "https://wallpapers.com/images/hd/spider-man-comic-3j5xfgjz3pzt07zz.jpg"
+            "image": "https://cdn.imgchest.com/files/79fd2c2640c7.jpeg"
           },
           {
             "label": "Cape",
             "description": "A dangerous but stylish choice, probably don't choose it unless you are very confident",
             "cost": {},
             "id": "costumeFinishingTouchesCape",
-            "image": "https://www.superherohype.com/wp-content/uploads/sites/4/2023/10/sentry2023001_lupacchino-1.jpg"
+            "image": "https://cdn.imgchest.com/files/29af31b186e9.webp"
           },
           {
             "label": "Nice Boots",
             "description": "A very nice shoe portion of the outfit. Does not slip on ice or sink too much in mind. A hero's shoe.",
             "cost": {},
             "id": "costumeFinishingTouchesNiceBoots",
-            "image": "https://www.acgcosplay.com/32029-home_default/dc-comics-robin-cosplay-boots-cosplay-shoes.jpg"
+            "image": "https://cdn.imgchest.com/files/51d487e491f5.jpeg"
           },
           {
             "label": "Extra Armor",
             "description": "Clunky and slow knee and elbow pads. Useful for combat keyboarding, and not much else.",
             "cost": {},
             "id": "costumeFinishingTouchesExtraArmor",
-            "image": "https://wallpaperaccess.com/full/188724.jpg"
+            "image": "https://cdn.imgchest.com/files/a71158c151a8.jpeg"
           },
           {
             "label": "Fire Retardant",
@@ -2278,7 +2278,7 @@
               "GP": -1
             },
             "id": "costumeFinishingTouchesMorePockets",
-            "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2021/10/Batman-Utility-Belt-Guide.png"
+            "image": "https://cdn.imgchest.com/files/515435651bca.png"
           },
           {
             "label": "Useful Openings",
@@ -2292,63 +2292,63 @@
             "description": "The Jarkis AI is inbuilt into your suit. He is incredibly useful, providing information and assistance. You can already access him on your phone, but this is easier. ",
             "cost": {},
             "id": "costumeFinishingTouchesJarkis",
-            "image": "https://user-images.githubusercontent.com/11313549/83199718-64016700-a15f-11ea-8d7e-9b04280841f9.png"
+            "image": "https://cdn.imgchest.com/files/4935df879ff0.png"
           },
           {
             "label": "Foldable",
             "description": "Not really necessary if your outfit consists of normal clothes, but this allows more complex suits to be folded down and contained easier. ",
             "cost": {},
             "id": "costumeFinishingTouchesFoldable",
-            "image": "https://cdn.vectorstock.com/i/1000v/73/83/stacked-folded-clothes-icon-cartoon-black-vector-25637383.jpg"
+            "image": "https://cdn.imgchest.com/files/72764d0c87b6.png"
           },
           {
             "label": "Good Gloves",
             "description": "You have a nice pair of gloves that protects from heat and does not leave fingerprints. Also does not inhibit sense of touch. ",
             "cost": {},
             "id": "costumeFinishingTouchesGoodGloves",
-            "image": "https://img.freepik.com/premium-vector/thick-gloves-warm-hands-winter-oneline-drawing_718518-7112.jpg?w=2000"
+            "image": "https://cdn.imgchest.com/files/a10bbbe74626.jpeg"
           },
           {
             "label": "Holster",
             "description": "If your powers rely on a particular gadget like a gun or a staff, you will have an inbuilt stylish and easy to access holster to put it in.",
             "cost": {},
             "id": "costumeFinishingTouchesHolster",
-            "image": "https://images.fineartamerica.com/images/artworkimages/mediumlarge/2/tools-of-the-trade-kenneth-mcgarity.jpg"
+            "image": "https://cdn.imgchest.com/files/9cb3be9dd1ac.jpeg"
           },
           {
             "label": "Scrambler",
             "description": "Your suit has an inbuilt machine that blurs your face to any cameras in the area. ",
             "cost": {},
             "id": "costumeFinishingTouchesScrambler",
-            "image": "https://www.thisiscolossal.com/wp-content/uploads/2019/09/riches-10-960x606.jpg"
+            "image": "https://cdn.imgchest.com/files/442eca0bfa63.jpeg"
           },
           {
             "label": "Nice Underwear",
             "description": "A couple nice pairs of socks, underwear, and general undergarments. Both comfortable and sexy if thats what you are going for. ",
             "cost": {},
             "id": "costumeFinishingTouchesNiceUnderwear",
-            "image": "https://image.shutterstock.com/image-vector/swim-underwear-trunk-brief-boxer-260nw-2198288303.jpg"
+            "image": "https://cdn.imgchest.com/files/ad0846f8b283.jpeg"
           },
           {
             "label": "Better Contacts",
             "description": "You have better pair of contacts that never dry out, tear, or fall out of your eyes unless you want them to. Can interface with Jarkis if you want them too. ",
             "cost": {},
             "id": "costumeFinishingTouchesBetterContacts",
-            "image": "https://cdn.vectorstock.com/i/1000v/45/60/contact-lenses-doodle-icon-hand-drawn-vector-37704560.jpg"
+            "image": "https://cdn.imgchest.com/files/72764d0c87b6.png"
           },
           {
             "label": "Better Glasses",
             "description": "A solid pair of glasses that are almost invulnerable and immune to falling off. Can also interface with Jarkis. Changes shape if you want different styles for civilian life and superhero life. ",
             "cost": {},
             "id": "costumeFinishingTouchesBetterGlasses",
-            "image": "https://cdn.vectorstock.com/i/preview-1x/70/83/glasses-for-reading-accessory-monochrome-vector-27397083.jpg"
+            "image": "https://cdn.imgchest.com/files/72764d0c87b6.png"
           },
           {
             "label": "Poison Protection",
             "description": "Your suit provides moderate protection from poisons, bacteria, viruses, and anything else that might hurt you in the field. When combined with full face mask, it's almost as effective as a bio-hazard suit, without losing mobility or effectiveness. ",
             "cost": {},
             "id": "costumeFinishingTouchesPoisonProtection",
-            "image": "https://as1.ftcdn.net/v2/jpg/05/56/38/22/1000_F_556382295_gDXErqcgCfmhUuqUfVfklQnVXgjA6lT2.jpg"
+            "image": "https://cdn.imgchest.com/files/2f074b148bf4.jpeg"
           },
           {
             "label": "Custom Upgrade",
@@ -2374,7 +2374,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsYourOwnWeapon",
-            "image": "https://images.fineartamerica.com/images/artworkimages/mediumlarge/1/vaquero-trey-stephens.jpg"
+            "image": "https://cdn.imgchest.com/files/eb9f31c64032.jpeg"
           },
           {
             "label": "Your own special equipment",
@@ -2383,7 +2383,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsYourOwnSpecialEquipment",
-            "image": "https://img.favpng.com/3/3/25/captain-america-s-shield-marvel-comics-comic-book-png-favpng-t72rQvUvb1ssLFmv0rYks6fbD.jpg"
+            "image": "https://cdn.imgchest.com/files/a299629c2c47.jpeg"
           },
           {
             "label": "CSA Grenades",
@@ -2392,7 +2392,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsCsaGrenades",
-            "image": "https://www.shutterstock.com/image-illustration/hand-grenade-line-art-drawing-260nw-2565713165.jpg"
+            "image": "https://cdn.imgchest.com/files/5492061fda5c.webp"
           },
           {
             "label": "CSA Energy Bars",
@@ -2414,7 +2414,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsEmergencyPack",
-            "image": "https://clipart4school.com/wp-content/uploads/2023/11/First-Aid-Kit-clipart-preview-bw.jpg"
+            "image": "https://cdn.imgchest.com/files/25ec3dd45170.png"
           },
           {
             "label": "Tracker",
@@ -2423,7 +2423,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsTracker",
-            "image": "https://www.shutterstock.com/shutterstock/photos/1238211817/display_1500/stock-vector-ankle-monitor-icon-1238211817.jpg"
+            "image": "https://cdn.imgchest.com/files/f2abf4bbae3f.jpeg"
           },
           {
             "label": "Better Phone",
@@ -2441,7 +2441,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsSnitchers",
-            "image": "https://m-cdn.phonearena.com/images/reviews/235504-image/AirTags-design-2.jpg"
+            "image": "https://cdn.imgchest.com/files/b97f2b8c856e.jpeg"
           },
           {
             "label": "Assorted Potions",
@@ -2450,7 +2450,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsAssortedPotions",
-            "image": "https://www.creativefabrica.com/wp-content/uploads/2022/01/04/1641286131/Magic-potion-coloring-page-580x386.jpg"
+            "image": "https://cdn.imgchest.com/files/29ce6300f2c3.jpeg"
           },
           {
             "label": "Spellbook",
@@ -2459,7 +2459,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsSpellbook",
-            "image": "https://i.etsystatic.com/40724947/r/il/c4de4b/5155090716/il_1080xN.5155090716_grzw.jpg"
+            "image": "https://cdn.imgchest.com/files/62333f1e2b78.jpeg"
           },
           {
             "label": "Better Computer",
@@ -2468,7 +2468,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsBetterComputer",
-            "image": "https://www.shutterstock.com/shutterstock/videos/1083372673/thumb/10.jpg?ip=x480"
+            "image": "https://cdn.imgchest.com/files/249b45f842e4.webp"
           },
           {
             "label": "Magical Weapon",
@@ -2486,7 +2486,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsDrone",
-            "image": "https://www.drawingskill.com/wp-content/uploads/2/Drone-Drawing-Pics.jpg"
+            "image": "https://cdn.imgchest.com/files/050f4e77cbb6.jpeg"
           },
           {
             "label": "Bug out bag",
@@ -2495,7 +2495,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsBugOutBag",
-            "image": "https://image.shutterstock.com/image-illustration/building-260nw-151983770.jpg"
+            "image": "https://cdn.imgchest.com/files/6bffd28b790e.jpeg"
           },
           {
             "label": "Hunter",
@@ -2513,7 +2513,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsTasserent",
-            "image": "https://comicvine.gamespot.com/a/uploads/original/5/57906/8136326-tesseract(cosmiccube)(2).jpg"
+            "image": "https://cdn.imgchest.com/files/5401a0b62e69.jpeg"
           },
           {
             "label": "Parrot",
@@ -2522,7 +2522,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsParrot",
-            "image": "https://thumbs.dreamstime.com/b/hand-drawn-grunge-grenade-ink-drawing-sketch-weapon-vector-black-isolated-bomb-illustration-white-background-military-design-184556680.jpg"
+            "image": "https://cdn.imgchest.com/files/3879e8adcbb1.jpeg"
           },
           {
             "label": "Force Field Generator",
@@ -2531,7 +2531,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsForceFieldGenerator",
-            "image": "https://static.wikia.nocookie.net/transformers/images/4/46/Team_Gliger_Transformers_Prime_S02_E05_RUS_ENG2.jpg/"
+            "image": "https://cdn.imgchest.com/files/a4eea6429f45.webp"
           },
           {
             "label": "Weiller",
@@ -2540,7 +2540,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsWeiller",
-            "image": "https://pics.craiyon.com/2023-09-24/cc80d59181aa43d1a10efdda743b241c.webp"
+            "image": "https://cdn.imgchest.com/files/7a1b1dcfe90f.webp"
           },
           {
             "label": "Quick Disguise Kit",
@@ -2549,7 +2549,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsQuickDisguiseKit",
-            "image": "https://cdn.vectorstock.com/i/500p/03/32/closed-shoes-box-sketch-vector-29560332.jpg"
+            "image": "https://cdn.imgchest.com/files/72764d0c87b6.png"
           },
           {
             "label": "Beauty Care Kit",
@@ -2558,7 +2558,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsBeautyCareKit",
-            "image": "https://as1.ftcdn.net/jpg/04/45/41/86/1000_F_445418607_SBiM541lOUJpj1OOsGIUQzRdJv6g3qUK.jpg"
+            "image": "https://cdn.imgchest.com/files/012350f94d2a.jpeg"
           },
           {
             "label": "Massager",
@@ -2567,7 +2567,7 @@
               "GP": 1
             },
             "id": "costumeGadgetsMassager",
-            "image": "https://thumbs.dreamstime.com/b/trigger-point-massage-therapy-contour-drawing-trigger-point-massage-therapy-professional-therapist-spa-contour-drawing-314424166.jpg"
+            "image": "https://cdn.imgchest.com/files/2888eca99d27.jpeg"
           },
           {
             "label": "Stingfruit",
@@ -2608,14 +2608,14 @@
             "description": "You either do not want or need a custom vehicle. Honestly, a good option if you have some other option for mobility, like flight. It is way cheaper to not have to repair or fuel the massive tactical machine.",
             "cost": {},
             "id": "vehicleCreatorVehiclesNoVehicle",
-            "image": "https://photos.zillowstatic.com/fp/836fdb3b0ae8eba84c1e13a2fc5a2047-cc_ft_1536.jpg"
+            "image": "https://cdn.imgchest.com/files/ecc3c968a5b4.jpeg"
           },
           {
             "label": "Car",
             "description": "You have four wheeled automobiles in this category. Probably the most varied options, as it can be anything from an ATV to an APC. Does not have to be tactical looking. You can have a sports car with inbuilt superhero features.",
             "cost": {},
             "id": "vehicleCreatorVehiclesCar",
-            "image": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/6f037210-cd20-471d-b655-a641ecfff1c8/davcggt-aace55a8-350c-44ee-a211-999066fc9ed4.jpg/v1/fill/w_1024,h_700,q_75,strp/car_drawing_by_bullfroggallery_davcggt-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzAwIiwicGF0aCI6IlwvZlwvNmYwMzcyMTAtY2QyMC00NzFkLWI2NTUtYTY0MWVjZmZmMWM4XC9kYXZjZ2d0LWFhY2U1NWE4LTM1MGMtNDRlZS1hMjExLTk5OTA2NmZjOWVkNC5qcGciLCJ3aWR0aCI6Ijw9MTAyNCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.5IPCau-bD4TV_s_PkR2-3LfcyW8SFUZ3e8Pmd_uxPq8"
+            "image": "https://cdn.imgchest.com/files/ea853bebfeb1.jpeg"
           },
           {
             "label": "Bike",
@@ -2635,21 +2635,21 @@
             "description": "A fragile, yet incredibly useful tool for urban movement. All the short range mobility of a plane, with the ability to land on command. Probably don't attempt a landing under fire, and stay away from the blades.",
             "cost": {},
             "id": "vehicleCreatorVehiclesHelicopter",
-            "image": "https://assets.dragoart.com/images/700_502/how-to-draw-a-helicopter-step-5_5e4c7046c11e48.39257846_710_2_3.jpg"
+            "image": "https://cdn.imgchest.com/files/6edaeaabef0c.jpeg"
           },
           {
             "label": "Jet",
             "description": "Expensive, fast, and efficient. Jets, or planes in general, are the best option for long range movement. Difficult to land safely though.",
             "cost": {},
             "id": "vehicleCreatorVehiclesJet",
-            "image": "https://paintingvalley.com/drawings/jet-plane-drawing-26.jpg"
+            "image": "https://cdn.imgchest.com/files/370865174024.jpeg"
           },
           {
             "label": "Tank",
             "description": "A machine built for fighting. Very difficult to maneuver and hide, but probably the best vehicle for combat. Good luck, keeping this thing secret.",
             "cost": {},
             "id": "vehicleCreatorVehiclesTank",
-            "image": "https://getdrawings.com/images/easy-tank-drawing-5.jpg"
+            "image": "https://cdn.imgchest.com/files/45bcb55b5c94.jpeg"
           }
         ],
         "maxSelections": 1,

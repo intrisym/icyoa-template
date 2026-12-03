@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { envValue } = require("../localEnv");
 const { checkProfile } = require("./check-images");
 const { productionURL, classifyFailure } = require("../imageVerification");
 const { validationMessage } = require("../imageUrlPolicy");
@@ -60,7 +61,8 @@ async function testImageUrl(value, { browser, check = checkProfile, baseURL = pr
 
 async function main() {
     const args = process.argv.slice(2);
-    const value = args.length ? args[0] : process.env.IMAGE_TEST_URL || (process.env.IMAGE_TEST_URL_FILE ? fs.readFileSync(process.env.IMAGE_TEST_URL_FILE, "utf8") : "");
+    const inputFile = envValue("IMAGE_TEST_URL_FILE");
+    const value = args.length ? args[0] : envValue("IMAGE_TEST_URL") || (inputFile ? fs.readFileSync(inputFile, "utf8") : "");
     let report;
     let url;
     try {

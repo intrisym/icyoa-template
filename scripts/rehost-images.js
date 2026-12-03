@@ -2,13 +2,18 @@
 const dns = require('node:dns/promises');
 const net = require('node:net');
 const https = require('node:https');
+const { randomUUID } = require('node:crypto');
 const { imageSlots } = require('../imageMaintenance');
 const { productionURL } = require('../imageVerification');
 
 const ENVIRONMENT = 'image-rehosting';
 const OWNER = 'intrisym';
-const MAX_BYTES = 20 * 1024 * 1024;
+// Use decimal MB conservatively so files fit a 20 MB limit under either unit convention.
+const MAX_BYTES = 20_000_000;
+// https://imgchest.com/docs/api/1.0/general/rate-limits
+// Standard accounts: 60 requests/minute, 20 files/request, 20 MB/file.
 const REQUEST_INTERVAL_MS = 61000;
+const RATE_WINDOW_MS = 61000;
 const MAX_REQUESTS = 60;
 const BATCH_SIZE = 20;
 
@@ -18,31 +23,123 @@ function rateLimitError(message) {
     return error;
 }
 
-function createImgChestRequest({ request = fetch, now = () => performance.now(),
-    timeoutSignal = milliseconds => AbortSignal.timeout(milliseconds),
-    sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds)) } = {}) {
-    // Initial cooldown plus workflow-wide concurrency also spaces separate runs.
+function createImgChestRequest({ request = fetch, now = () => performance.now(), wallNow = Date.now,
+    timeoutSignal = milliseconds => AbortSignal.timeout(milliseconds), signal, onWait = console.log,
+    maxRateLimitRetries = 5, loadState, saveState,
+    sleep = (milliseconds, abortSignal) => require('node:timers/promises').setTimeout(milliseconds, undefined, { signal: abortSignal }) } = {}) {
     let nextRequest = now() + REQUEST_INTERVAL_MS;
-    let requests = 0;
+    let blockedUntil = 0;
+    let limit = MAX_REQUESTS;
+    let starts = [];
+    let queue = Promise.resolve();
     let stopped;
-    return async (url, options = {}) => {
-        if (stopped) throw rateLimitError(stopped);
-        if (requests >= MAX_REQUESTS) throw rateLimitError('ImgChest request budget (60 per approved run) exhausted. Start a new approved run after the hourly window resets.');
-        while (nextRequest > now()) await sleep(nextRequest - now());
-        nextRequest = now() + REQUEST_INTERVAL_MS;
-        requests++;
-        const response = await request(url, { ...options, signal: timeoutSignal(60000) });
-        const remaining = response.headers?.get('x-ratelimit-remaining');
-        const retryAfter = response.headers?.get('retry-after');
-        if (response.status === 429) {
-            stopped = `ImgChest rate limit reached (HTTP 429). No uploads will be retried.${retryAfter ? ` Retry-After: ${retryAfter}.` : ' Wait for the hourly window to reset before approving another run.'}`;
+    let initialized = false;
+    const persist = async () => {
+        if (saveState) await saveState({ schemaVersion: 1, nextAllowedAt: wallNow() + Math.max(0, Math.max(nextRequest, blockedUntil) - now()) });
+    };
+    const header = (response, name) => response.headers?.get(name);
+    const cooldown = (response, fallback) => {
+        const delays = [];
+        const retryAfter = header(response, 'retry-after');
+        const serverDate = Date.parse(header(response, 'date'));
+        const clock = Number.isFinite(serverDate) ? serverDate : wallNow();
+        if (retryAfter != null && retryAfter.trim()) {
+            const value = retryAfter.trim();
+            const delay = /^\d+(?:\.\d+)?$/.test(value) ? Number(value) * 1000 : Date.parse(value) - clock;
+            if (Number.isFinite(delay)) delays.push(Math.max(0, delay));
+        }
+        // Not promised by ImgChest's docs, but honor a reset header if supplied.
+        const reset = header(response, 'x-ratelimit-reset');
+        if (reset != null && /^\d+(?:\.\d+)?$/.test(reset.trim())) {
+            const timestamp = Number(reset) * 1000;
+            if (Number.isFinite(timestamp) && timestamp >= clock) delays.push(timestamp - clock);
+        }
+        return (delays.length ? Math.max(...delays) : fallback) + 1000;
+    };
+    const send = async (url, options) => {
+        const callerSignal = options.signal && signal ? AbortSignal.any([options.signal, signal]) : options.signal || signal;
+        const isRead = !options.method || options.method.toUpperCase() === 'GET';
+        let readRetries = 0;
+        if (!initialized) {
+            const state = await loadState?.();
+            if (state) {
+                if (state.schemaVersion !== 1 || !Number.isFinite(state.nextAllowedAt) || state.nextAllowedAt < 0) throw new Error('Invalid saved ImgChest quota state; inspect reports/imgchest-quota.json before continuing.');
+                blockedUntil = now() + Math.max(0, state.nextAllowedAt - wallNow());
+            }
+            initialized = true;
+        }
+        for (let retry = 0; ;) {
+            if (stopped) throw rateLimitError(stopped);
+            callerSignal?.throwIfAborted();
+            starts = starts.filter(time => now() - time < RATE_WINDOW_MS);
+            const deadline = Math.max(nextRequest, blockedUntil,
+                starts.length >= limit ? starts[starts.length - limit] + RATE_WINDOW_MS : 0);
+            while (deadline > now()) {
+                const delay = Math.min(30000, deadline - now());
+                // Short waits keep cancellation responsive; long cooldowns show progress.
+                if (deadline - now() >= 2000) onWait(`ImgChest quota: waiting ${Math.ceil((deadline - now()) / 1000)} seconds before the next API request. Ctrl+C stops safely; keep the export cache to resume.`);
+                await sleep(delay, callerSignal);
+                callerSignal?.throwIfAborted();
+            }
+            starts = starts.filter(time => now() - time < RATE_WINDOW_MS);
+            starts.push(now());
+            nextRequest = now() + Math.max(REQUEST_INTERVAL_MS, Math.ceil(RATE_WINDOW_MS / limit));
+            await persist();
+            // Start the network timeout after quota waiting, not before it.
+            const timeout = timeoutSignal(options.method === 'POST' ? 300000 : 60000);
+            let response;
+            try { response = await request(url, { ...options, signal: callerSignal ? AbortSignal.any([callerSignal, timeout]) : timeout }); }
+            catch (error) {
+                error.requestSent = true;
+                if (callerSignal?.aborted) throw error;
+                if (isRead && readRetries < 2 && (/timeout|timed out|socket|reset/i.test(error.message) || ['ETIMEDOUT', 'ECONNRESET'].includes(error.cause?.code))) {
+                    onWait(`Retrying read-only ImgChest lookup after a temporary network failure (${++readRetries}/2); uploads are not repeated.`);
+                    continue;
+                }
+                throw error;
+            }
+            const advertisedLimit = header(response, 'x-ratelimit-limit');
+            if (/^\d+$/.test(advertisedLimit || '') && Number(advertisedLimit) > 0) {
+                limit = Math.min(MAX_REQUESTS, Number(advertisedLimit));
+                nextRequest = Math.max(nextRequest, now() + Math.ceil(RATE_WINDOW_MS / limit));
+            }
+            const remaining = header(response, 'x-ratelimit-remaining');
+            if (remaining != null && /^0+$/.test(remaining.trim())) {
+                blockedUntil = Math.max(blockedUntil, now() + cooldown(response, RATE_WINDOW_MS));
+            }
+            if (isRead && response.status >= 500 && readRetries < 2) {
+                await response.body?.cancel();
+                onWait(`Retrying read-only ImgChest lookup after HTTP ${response.status} (${++readRetries}/2).`);
+                continue;
+            }
+            if (response.status !== 429) {
+                try { await persist(); }
+                catch {
+                    // Return a successful upload so its URLs can be cached, but
+                    // prevent any later API call if quota persistence failed.
+                    stopped = 'Could not save ImgChest quota state. Further API calls are stopped; completed uploads remain resumable.';
+                    onWait(stopped);
+                }
+                return response;
+            }
             await response.body?.cancel();
-            throw rateLimitError(stopped);
+            blockedUntil = Math.max(blockedUntil, now() + cooldown(response, RATE_WINDOW_MS * 2 ** retry));
+            await persist();
+            if (retry >= maxRateLimitRetries) {
+                stopped = `ImgChest still returned HTTP 429 after ${maxRateLimitRetries} cooldown retries. Further uploads are stopped. Keep the export cache and retry later.`;
+                throw rateLimitError(stopped);
+            }
+            // A 429 explicitly rejects the request. Network errors and 5xx responses
+            // remain unretried because an upload may already have been created.
+            onWait(`ImgChest returned HTTP 429; retaining this batch and retrying after the server cooldown (${retry + 1}/${maxRateLimitRetries}).`);
+            retry++;
         }
-        if (remaining !== null && remaining !== undefined && /^0+$/.test(remaining.trim())) {
-            stopped = 'ImgChest reports zero requests remaining. Remaining uploads were stopped; approve a new run after the hourly window resets.';
-        }
-        return response;
+    };
+    // Serialize concurrent callers as well as normal sequential exporter batches.
+    return (url, options = {}) => {
+        const result = queue.then(() => send(url, options));
+        queue = result.catch(() => {});
+        return result;
     };
 }
 
@@ -93,12 +190,13 @@ async function publicURL(value, lookup = dns.lookup) {
     return { url, address: address.address };
 }
 
-async function downloadImage(value) {
+async function downloadImageOnce(value, { signal, timeout }) {
     for (let redirects = 0; redirects <= 5; redirects++) {
         const { url, address } = await publicURL(value);
         // Pin the approved address; redirects get a fresh public-address check.
         const response = await new Promise((resolve, reject) => {
-            const request = https.get(url, { signal: AbortSignal.timeout(30000),
+            const deadline = AbortSignal.timeout(timeout);
+            const request = https.get(url, { signal: signal ? AbortSignal.any([signal, deadline]) : deadline,
                 lookup: (_hostname, options, callback) => options.all
                     ? callback(null, [{ address, family: 4 }]) : callback(null, address, 4)
             }, resolve);
@@ -123,26 +221,92 @@ async function downloadImage(value) {
     throw new Error('Too many source redirects.');
 }
 
-async function uploadBatch(images, token, request) {
-    if (!images.length || images.length > BATCH_SIZE) throw new Error('ImgChest batches must contain 1–20 images.');
-    const form = new FormData();
-    form.set('title', 'CYOA image repair');
-    form.set('privacy', 'hidden');
-    for (const [index, { bytes, type }] of images.entries()) {
-        form.append('images[]', new Blob([bytes], { type }), `image-${index + 1}.${type.split('/')[1]}`);
+async function downloadImage(value, { signal, timeout = 60000, retries = 2, attempt = downloadImageOnce,
+    onRetry = console.log, sleep = (milliseconds, abortSignal) => require('node:timers/promises').setTimeout(milliseconds, undefined, { signal: abortSignal }) } = {}) {
+    for (let index = 0; ; index++) {
+        signal?.throwIfAborted();
+        try { return await attempt(value, { signal, timeout }); }
+        catch (error) {
+            signal?.throwIfAborted();
+            const timedOut = error.name === 'TimeoutError' || error.cause?.name === 'TimeoutError' || /timeout|timed out/i.test(error.message);
+            const transient = timedOut || ['ECONNRESET', 'ETIMEDOUT', 'EAI_AGAIN', 'ABORT_ERR'].includes(error.code)
+                || /HTTP (502|504)/.test(error.message);
+            if (!transient || index >= retries) {
+                if (timedOut) throw new Error(`Source download timed out after ${timeout} ms per attempt (${index + 1} attempts). Use --local-files with a browser-saved image if it persists.`, { cause: error });
+                throw error;
+            }
+            const delay = 2000 * 2 ** index;
+            onRetry(`Retrying source download after a temporary failure in ${delay} ms (${index + 1}/${retries}): ${value}`);
+            await sleep(delay, signal);
+        }
     }
-    // Do not retry non-idempotent uploads automatically.
-    const response = await request('https://api.imgchest.com/v1/post', { method: 'POST', body: form,
-        headers: { Authorization: `Bearer ${token}` }, redirect: 'error' });
-    if (!response.ok) throw new Error(`ImgChest upload failed: HTTP ${response.status}.`);
-    const post = (await response.json()).data;
-    if (!Array.isArray(post?.images) || post.images.length !== images.length) throw new Error('ImgChest returned an unexpected image count.');
-    const ordered = [...post.images].sort((left, right) => left.position - right.position);
-    return images.map((image, index) => {
-        const uploaded = ordered[index];
-        if (uploaded.position !== index + 1 || !/^https:\/\/cdn\.imgchest\.com\/files\/[a-zA-Z0-9_.-]+$/.test(uploaded.link || '')) throw new Error('ImgChest returned an unexpected image URL or position.');
-        return { source: image.source, url: uploaded.link, postId: post.id };
-    });
+}
+
+function parsePostId(value) {
+    if (/^[a-zA-Z0-9]+$/.test(value || '')) return value;
+    try {
+        const url = new URL(value);
+        const match = url.pathname.match(/^\/p\/([a-zA-Z0-9]+)\/?$/);
+        if (url.protocol === 'https:' && ['imgchest.com', 'www.imgchest.com'].includes(url.hostname) && !url.username && !url.password && match) return match[1];
+    } catch {}
+    throw new Error('Use an ImgChest post ID or https://imgchest.com/p/POST_ID URL.');
+}
+
+async function uploadBatch(images, token, request, { postId } = {}) {
+    if (!images.length || images.length > BATCH_SIZE) throw new Error('ImgChest batches must contain 1–20 images.');
+    if (postId) postId = parsePostId(postId);
+    const form = new FormData();
+    if (!postId) { form.set('title', 'CYOA images'); form.set('privacy', 'hidden'); }
+    const filenames = [];
+    const batchId = randomUUID();
+    for (const [index, { bytes, type }] of images.entries()) {
+        if (!bytes?.length || bytes.length > MAX_BYTES) throw new Error('ImgChest image files must contain 1 byte to 20 MB.');
+        if (imageType(bytes) !== type) throw new Error('Image MIME type does not match its file contents.');
+        const filename = `${batchId}-${index + 1}.${type.split('/')[1]}`;
+        filenames.push(filename);
+        form.append('images[]', new Blob([bytes], { type }), filename);
+    }
+    const headers = { Authorization: `Bearer ${token}` };
+    const existingLinks = new Set();
+    if (postId) {
+        const info = await request(`https://api.imgchest.com/v1/post/${postId}`, { headers, redirect: 'error' });
+        if (!info.ok) throw new Error(`Cannot read target ImgChest post: HTTP ${info.status}. No new post was created.`);
+        const post = (await info.json()).data;
+        if (post?.id !== postId || !Array.isArray(post.images)) throw new Error('ImgChest returned unexpected target post information.');
+        for (const image of post.images) existingLinks.add(image.link);
+    }
+    // Only explicit HTTP 429 rejections are retried by the quota-aware requester.
+    let response;
+    try {
+        response = await request(`https://api.imgchest.com/v1/post${postId ? `/${postId}/add` : ''}`, { method: 'POST', body: form,
+            headers, redirect: 'error' });
+    } catch (error) {
+        if (error.requestSent) error.uploadUncertain = true;
+        throw error;
+    }
+    if (!response.ok) {
+        const error = new Error(`ImgChest upload failed: HTTP ${response.status}.`);
+        error.uploadUncertain = response.status >= 500;
+        throw error;
+    }
+    let post;
+    try { post = (await response.json()).data; }
+    catch (error) { error.uploadUncertain = true; throw error; }
+    try {
+        if (!/^[a-zA-Z0-9]+$/.test(post?.id || '') || postId && post.id !== postId || !Array.isArray(post?.images)) throw new Error('ImgChest returned unexpected post information.');
+        // The add endpoint returns the whole post. Never map old images to new sources.
+        const added = post.images.filter(image => !existingLinks.has(image.link));
+        const named = filenames.map(filename => added.filter(image => image.original_name === filename));
+        const ordered = named.every(matches => matches.length === 1) ? named.map(matches => matches[0])
+            : [...added].sort((left, right) => left.position - right.position);
+        if (ordered.length !== images.length) throw new Error('ImgChest returned an unexpected new-image count; the post may have changed concurrently.');
+        return images.map((image, index) => {
+            const uploaded = ordered[index];
+            if (!Number.isInteger(uploaded.position) || uploaded.position < 1 || ordered.some((other, otherIndex) => otherIndex !== index && other.position === uploaded.position)
+                || !postId && uploaded.position !== index + 1 || !/^https:\/\/cdn\.imgchest\.com\/files\/[a-zA-Z0-9_.-]+$/.test(uploaded.link || '')) throw new Error('ImgChest returned an unexpected image URL or position.');
+            return { source: image.source, url: uploaded.link, postId: post.id };
+        });
+    } catch (error) { error.uploadUncertain = true; throw error; }
 }
 
 function checkoutAssetPath(value) {
@@ -161,4 +325,4 @@ if (require.main === module) {
     process.exitCode = 1;
 }
 
-module.exports = { requireApproval, replaceImages, imageType, publicURL, uploadBatch, createImgChestRequest, checkoutAssetPath, downloadImage };
+module.exports = { requireApproval, replaceImages, imageType, publicURL, uploadBatch, createImgChestRequest, checkoutAssetPath, downloadImage, MAX_BYTES, parsePostId };

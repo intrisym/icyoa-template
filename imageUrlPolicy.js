@@ -5,12 +5,23 @@
         {
             domain: "wallpapercave.com",
             reason: "Image requests to this host have failed DNS resolution. Choose another image host."
-        }
+        },
+        ...[
+            "1.bp.blogspot.com", "alchetron.com", "comicvine.gamespot.com",
+            "external-preview.redd.it", "images4.alphacoders.com", "img.freepik.com",
+            "img.goodfon.com", "paintingvalley.com", "screenrant.com",
+            "static.wikia.nocookie.net", "static1.cbrimages.com", "static1.srcdn.com",
+            "townsquare.media"
+        ].map(domain => ({
+            domain,
+            reason: "Project policy requires migrating images from this host to ImgChest. Use the local image exporter."
+        }))
     ];
     // Advisory only: these domains and their subdomains remain valid inputs.
     const warningDomains = [
         "rare-gallery.com", "raregallery.art", "wallpapercrafter.com",
-        "eldrige.net", "tellest.com", "zestcoloring.com", "wallpaperbat.com"
+        "eldrige.net", "tellest.com", "zestcoloring.com", "wallpaperbat.com",
+        "wallpaperbetter.com", "pngwing.com", "storytellingdb.com"
     ];
     let messageId = 0;
 
