@@ -5923,7 +5923,7 @@ function renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDi
     desc.style.textAlign = getOptionComponentAlignment(opt, "descriptionAlignment", optionDescriptionAlignment, optionDescriptionAlignmentExplicit);
     setMultilineText(desc, opt.description || "");
 
-    const baseCost = getOptionBaseCost(opt);
+    const baseCost = mergeCostMaps(originalCost, getPointAllocationCost(opt));
     const discountContexts = [];
     if (isDiscountableSubcat && opt.disableSubcategoryDiscount !== true) {
         discountContexts.push({
