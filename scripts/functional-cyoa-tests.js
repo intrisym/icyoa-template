@@ -5734,6 +5734,16 @@ test("text formatting should support safe Markdown, legacy tags, and plain-label
         getPointAmountMarkup("[color=gold]Gold[/color] **Points**", 5),
         "<span style=\"color: gold;\">Gold</span> <strong>Points</strong> 5"
     );
+
+    const formattingSource = [
+        "escapeHtml", "isSafeTextColor", "isSafeTextSize", "isSafeTextWeight", "buildTextSizeStyle",
+        "isSafeMarkdownUrl", "renderInlineMarkdown", "stripFormattingMarkup"
+    ].map(name => extractFunctionSource(PLAYER_SCRIPT_SOURCE, name)).join("\n");
+    const playerFormatting = new Function(formattingSource + "\nreturn { renderInlineMarkdown, stripFormattingMarkup };")();
+    const outlined = "[color=black][outline=white]Black[/outline][/color]";
+    assert.match(playerFormatting.renderInlineMarkdown(outlined), /color: black;.*-webkit-text-stroke: 0.075em white; paint-order: stroke fill;/);
+    assert.strictEqual(playerFormatting.stripFormattingMarkup(outlined), "Black");
+    assert.doesNotMatch(playerFormatting.renderInlineMarkdown("[outline=white;display:none]Black[/outline]"), /-webkit-text-stroke/);
 });
 
 test("selected options should be removed when later choices invalidate conditional prerequisites", () => {

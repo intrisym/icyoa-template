@@ -3589,7 +3589,7 @@
             .replace(/^\s*>\s?/gm, "")
             .replace(/\*/g, "")
             .replace(/_/g, "")
-            .replace(/\[\/?(color|size|weight)(=[^\]\s]+)?\]/gi, "");
+            .replace(/\[\/?(color|size|weight|outline)(=[^\]\s]+)?\]/gi, "");
     }
 
     function getPointTypeDisplayName(type = "") {
@@ -4740,7 +4740,7 @@
             labelInput.type = "text";
             labelInput.value = option.label || "";
             let previousOptionLabel = labelInput.value;
-            labelInput.placeholder = "Displayed choice text. Supports Markdown emphasis and legacy [color=#d32f2f], [weight=600], and [size=120%] tags.";
+            labelInput.placeholder = "Displayed choice text. Supports Markdown emphasis and [color=#d32f2f], [outline=white], [weight=600], and [size=120%] tags.";
             labelInput.addEventListener("input", () => {
                 option.label = labelInput.value;
                 summaryLabel.innerHTML = "";

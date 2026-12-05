@@ -401,6 +401,8 @@ Normal text, then [color=#d32f2f]red text[/color], then normal text again.
 
 Named colors, hex colors, `rgb(...)`, `rgba(...)`, `hsl(...)`, and `hsla(...)` values are supported.
 
+Use `[outline=white]` to add a light edge around dark text. For example, `[color=black][outline=white]Black[/outline][/color]` combines a black fill with a white outline.
+
 #### Size
 
 ```text

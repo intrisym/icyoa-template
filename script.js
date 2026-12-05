@@ -1738,10 +1738,10 @@ function isSafeMarkdownUrl(value = "") {
     return /^(https?:|mailto:|#|\/|\.\/|\.\.\/)/i.test(url);
 }
 
-// Supports Markdown-style formatting plus legacy CYOA color/size/weight tags.
+// Supports Markdown-style formatting and CYOA inline style tags.
 function renderInlineMarkdown(text = "") {
     const source = String(text);
-    const tagPattern = /`([^`]+)`|\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*|__|\*|_|\[\/(color|size|weight)\]|\[(color|size|weight)=([^\]\s]+)\]/gi;
+    const tagPattern = /`([^`]+)`|\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*|__|\*|_|\[\/(color|size|weight|outline)\]|\[(color|size|weight|outline)=([^\]\s]+)\]/gi;
     let html = "";
     let lastIndex = 0;
     const openTags = [];
@@ -1789,6 +1789,9 @@ function renderInlineMarkdown(text = "") {
             const value = match[6].trim();
             if (openingTag === "color" && isSafeTextColor(value)) {
                 html += `<span style="color: ${value};">`;
+                openTags.push(openingTag);
+            } else if (openingTag === "outline" && isSafeTextColor(value)) {
+                html += `<span style="-webkit-text-stroke: 0.075em ${value}; paint-order: stroke fill;">`;
                 openTags.push(openingTag);
             } else if (openingTag === "size" && isSafeTextSize(value)) {
                 html += `<span style="${buildTextSizeStyle(value)}">`;
@@ -1904,7 +1907,7 @@ function stripFormattingMarkup(text = "") {
         .replace(/^\s*>\s?/gm, "")
         .replace(/\*/g, "")
         .replace(/_/g, "")
-        .replace(/\[\/?(color|size|weight)(=[^\]\s]+)?\]/gi, "");
+        .replace(/\[\/?(color|size|weight|outline)(=[^\]\s]+)?\]/gi, "");
 }
 
 function setMultilineText(element, text = "") {
