@@ -31,6 +31,7 @@
     const sectionOpenState = new Map();
     const optionIdAutoMap = new WeakMap();
     const optionOpenState = new WeakMap();
+    const renderedPanels = new Map();
     const LIGHT_THEME_DEFAULTS = {
         type: "theme",
         "bg-color": "#f9f9f9",
@@ -138,29 +139,11 @@
         subcat.subcategories.forEach(child => ensureSubcategoryDefaults(child));
     }
 
-    function snapshotOpenStates(categorySnapshots) {
-        const existingCategoryEls = categoryListEl?.querySelectorAll?.(".category-card");
-        if (!existingCategoryEls || !existingCategoryEls.length) return;
-        categorySnapshots.forEach(({ entry: category }, idx) => {
-            const catEl = existingCategoryEls[idx];
-            if (!catEl) return;
-            categoryOpenState.set(category, catEl.open);
-            const subEls = Array.from(catEl.querySelectorAll(".subcategory-item"));
-            let subElIndex = 0;
-            walkEditorSubcategories(category.subcategories || [], (subcat) => {
-                const subEl = subEls[subElIndex++];
-                if (!subEl) return;
-                subcategoryOpenState.set(subcat, subEl.open);
-
-                const directOptionList = subEl.querySelector(":scope > .subcategory-body > .option-list");
-                const optEls = directOptionList ? directOptionList.querySelectorAll(":scope > .option-item") : [];
-                (subcat.options || []).forEach((opt, optIdx) => {
-                    const optEl = optEls[optIdx];
-                    if (!optEl) return;
-                    optionOpenState.set(opt, optEl.open);
-                });
-            });
-        });
+    function snapshotOpenStates() {
+        for (const [entry, { details, openState }] of renderedPanels) {
+            openState.set(entry, details.open);
+        }
+        renderedPanels.clear();
     }
 
     const globalSettingsEl = document.getElementById("globalSettings");
@@ -1385,8 +1368,16 @@
     }
 
     function keepPanelOpen(category, subcategory) {
-        if (category) categoryOpenState.set(category, true);
-        if (subcategory) subcategoryOpenState.set(subcategory, true);
+        if (category) {
+            categoryOpenState.set(category, true);
+            const panel = renderedPanels.get(category);
+            if (panel) panel.details.open = true;
+        }
+        if (subcategory) {
+            subcategoryOpenState.set(subcategory, true);
+            const panel = renderedPanels.get(subcategory);
+            if (panel) panel.details.open = true;
+        }
     }
 
     function slugifyKey(str) {
@@ -3788,7 +3779,7 @@
 
     function renderCategories() {
         const categories = getCategorySnapshots();
-        snapshotOpenStates(categories);
+        snapshotOpenStates();
         categoryListEl.innerHTML = "";
         renderEditorNavigation(categories);
 
@@ -3812,9 +3803,7 @@
             if (storedOpen) {
                 details.open = true;
             }
-            details.addEventListener("toggle", () => {
-                categoryOpenState.set(category, details.open);
-            });
+            renderedPanels.set(category, { details, openState: categoryOpenState });
 
             const summary = document.createElement("summary");
             const summaryLabel = document.createElement("span");
@@ -4037,6 +4026,7 @@
                 subDetails.id = buildEditorNodeId("subcategory", [position + 1, ...nextIndexPath]);
                 const storedSubOpen = subcategoryOpenState.has(subcat) ? subcategoryOpenState.get(subcat) : false;
                 if (storedSubOpen) subDetails.open = true;
+                renderedPanels.set(subcat, { details: subDetails, openState: subcategoryOpenState });
 
                 const subSummary = document.createElement("summary");
                 const subSummaryLabel = document.createElement("span");
@@ -4104,10 +4094,6 @@
                 subActions.appendChild(subRemoveBtn);
                 subSummary.appendChild(subActions);
                 subDetails.appendChild(subSummary);
-                subDetails.addEventListener("toggle", () => {
-                    subcategoryOpenState.set(subcat, subDetails.open);
-                });
-
                 const subBody = document.createElement("div");
                 subBody.className = "subcategory-body";
 
@@ -4559,9 +4545,9 @@
             if (storedOpen) {
                 details.open = true;
             }
+            renderedPanels.set(option, { details, openState: optionOpenState });
             details.addEventListener("toggle", () => {
-                optionOpenState.set(option, details.open);
-                if (details.open && !details.querySelector(":scope > .option-body")) {
+                if (details.isConnected && details.open && !details.querySelector(":scope > .option-body")) {
                     scheduleRenderCategories();
                 }
             });

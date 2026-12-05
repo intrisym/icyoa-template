@@ -5103,6 +5103,34 @@ test("visual editor should open loaded CYOAs with all category details collapsed
     );
 });
 
+test("editor redraws preserve open state by panel identity when search hides earlier rows", () => {
+    const category = {};
+    const earlierCategory = {};
+    const subcategory = {};
+    const option = {};
+    const earlierOption = {};
+    const categoryOpenState = new WeakMap([[earlierCategory, false]]);
+    const subcategoryOpenState = new WeakMap();
+    const optionOpenState = new WeakMap([[earlierOption, false]]);
+    const renderedPanels = new Map([
+        [category, { details: { open: false }, openState: categoryOpenState }],
+        [subcategory, { details: { open: false }, openState: subcategoryOpenState }],
+        [option, { details: { open: true }, openState: optionOpenState }]
+    ]);
+    const source = ["snapshotOpenStates", "keepPanelOpen"]
+        .map(name => extractFunctionSource(EDITOR_SCRIPT_SOURCE, name)).join("\n");
+    const redraw = new Function("renderedPanels", "categoryOpenState", "subcategoryOpenState", "category", "subcategory",
+        source + "\nkeepPanelOpen(category, subcategory); snapshotOpenStates();");
+
+    redraw(renderedPanels, categoryOpenState, subcategoryOpenState, category, subcategory);
+    assert.equal(categoryOpenState.get(earlierCategory), false);
+    assert.equal(categoryOpenState.get(category), true);
+    assert.equal(subcategoryOpenState.get(subcategory), true);
+    assert.equal(optionOpenState.get(earlierOption), false);
+    assert.equal(optionOpenState.get(option), true);
+    assert.equal(renderedPanels.size, 0);
+});
+
 test("visual editor collapse all should include global sections and option details", () => {
     const editorSource = fs.readFileSync(path.join(ROOT, "editor.js"), "utf8");
     assert(
