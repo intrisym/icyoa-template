@@ -2149,16 +2149,22 @@
         const themeEntry = ensureEntry("theme", () => ({ ...LIGHT_THEME_DEFAULTS }), {
             mergeDefaults: true
         }).entry;
-        const darkThemeEntry = ensureEntry("darkTheme", () => ({ ...DARK_THEME_DEFAULTS }), {
+        const sharedTypography = settingsEntry.sharedTypography === true;
+        const darkThemeEntry = ensureEntry("darkTheme", () => Object.fromEntries(
+            Object.entries(DARK_THEME_DEFAULTS).filter(([key]) => !sharedTypography || !key.startsWith("font-"))
+        ), {
             mergeDefaults: true
         }).entry;
         if (currentThemeMode === "toggle" || currentThemeMode === "light") {
             fragment.appendChild(renderThemeSection(themeEntry, "Light Theme Settings"));
-            fragment.appendChild(renderTypographySection(themeEntry, "Light Typography Settings"));
+            if (!sharedTypography) fragment.appendChild(renderTypographySection(themeEntry, "Light Typography Settings"));
         }
         if (currentThemeMode === "toggle" || currentThemeMode === "dark") {
             fragment.appendChild(renderThemeSection(darkThemeEntry, "Dark Theme Settings"));
-            fragment.appendChild(renderTypographySection(darkThemeEntry, "Dark Typography Settings"));
+            if (!sharedTypography) fragment.appendChild(renderTypographySection(darkThemeEntry, "Dark Typography Settings"));
+        }
+        if (sharedTypography) {
+            fragment.appendChild(renderTypographySection(themeEntry, "Shared Typography Settings"));
         }
 
         globalSettingsEl.innerHTML = "";
@@ -3147,8 +3153,10 @@
 
         const label = document.createElement("label");
         label.textContent = "Player theme mode";
+        label.htmlFor = "playerThemeMode";
 
         const select = document.createElement("select");
+        select.id = "playerThemeMode";
         select.innerHTML = `
             <option value="toggle">Allow light/dark toggle</option>
             <option value="light">Light mode only</option>
@@ -3174,8 +3182,25 @@
         description.style.color = "var(--text-muted)";
         description.textContent = "Use light-only or dark-only when a CYOA is designed for one specific visual style. Existing CYOAs default to allowing the toggle.";
 
+        const typographyLabel = document.createElement("label");
+        typographyLabel.className = "field-inline";
+        const typographyCheckbox = document.createElement("input");
+        typographyCheckbox.type = "checkbox";
+        typographyCheckbox.checked = settingsEntry.sharedTypography === true;
+        typographyCheckbox.addEventListener("change", () => {
+            settingsEntry.sharedTypography = typographyCheckbox.checked;
+            renderGlobalSettings();
+            schedulePreviewUpdate();
+        });
+        typographyLabel.append(typographyCheckbox, "Use the same fonts and sizes in both themes");
+
+        const typographyDescription = document.createElement("p");
+        typographyDescription.style.fontSize = "12px";
+        typographyDescription.style.color = "var(--text-muted)";
+        typographyDescription.textContent = "Turn this on to use the light theme’s fonts and sizes in both modes. Make future changes in Shared Typography Settings.";
+
         field.append(label, select);
-        body.append(field, description);
+        body.append(field, description, typographyLabel, typographyDescription);
 
         return container;
     }
@@ -3302,7 +3327,7 @@
             "font-base": "Base Text",
             "font-title": "Title",
             "font-description": "Description",
-            "font-tab": "Tab Label",
+            "font-tab": "Category Tab Label",
             "font-accordion": "Category Header",
             "font-subcategory": "Subcategory Header",
             "font-option-title": "Option Title",
@@ -3343,6 +3368,8 @@
 
             const input = document.createElement("input");
             input.type = "number";
+            input.id = `${themeEntry.type}-${key}`;
+            label.htmlFor = input.id;
             input.min = "8";
             input.step = "1";
 
@@ -3372,6 +3399,7 @@
 
             const range = document.createElement("input");
             range.type = "range";
+            range.setAttribute("aria-label", label.textContent);
             range.min = "8";
             range.max = "60";
             range.step = "1";

@@ -5690,6 +5690,28 @@ test("theme settings should define colors for every option metadata section", ()
     });
 });
 
+test("shared typography reserves equal panel space for dark-only subcategory colors", () => {
+    const applyColors = new Function("sharedTypography", "getEffectiveDarkMode", [
+        extractFunctionSource(PLAYER_SCRIPT_SOURCE, "isSafeTextColor"),
+        extractFunctionSource(PLAYER_SCRIPT_SOURCE, "applySubcategoryColorStyles"),
+        "return applySubcategoryColorStyles;"
+    ].join("\n"));
+    const subcategory = { darkBackgroundColor: "#2c202b", darkAccentColor: "#7b3442" };
+    const render = (shared, dark) => {
+        const element = { style: {}, classList: new Set() };
+        applyColors(shared, () => dark)(element, subcategory);
+        return element;
+    };
+
+    const dark = render(true, true);
+    const light = render(true, false);
+    assert(dark.classList.has("subcategory-content-styled"));
+    assert.deepStrictEqual(light.classList, dark.classList);
+    assert.deepStrictEqual(dark.style, { background: "#2c202b", borderColor: "#7b3442" });
+    assert.deepStrictEqual(light.style, { borderColor: "transparent" });
+    assert.equal(render(false, false).classList.size, 0);
+});
+
 test("theme toggles should preserve selections, points, and paid costs", () => {
     const engine = CyoaEngine.synthetic();
     engine.select("spendTwo");

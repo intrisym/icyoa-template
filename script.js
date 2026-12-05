@@ -9,6 +9,7 @@ const storyInputs = {};
 let currentTab = null; // Track current active tab
 let backpackEnabled = false; // Track if backpack is enabled
 let themeMode = "toggle";
+let sharedTypography = false;
 let currentCyoaFile = new URLSearchParams(window.location.search).get("cyoa") || null;
 let optionTitleAlignment = "center";
 let optionMetaAlignment = "center";
@@ -2683,6 +2684,7 @@ function applyCyoaData(rawData, {
         const settingsEntry = data.find(entry => entry.type === "settings") || {};
         themeMode = normalizeThemeMode(settingsEntry);
         const effectiveDarkMode = getEffectiveDarkMode();
+        sharedTypography = settingsEntry.sharedTypography === true;
         const themeEntry = data.find(entry => entry.type === "theme");
         const darkThemeEntry = data.find(entry => entry.type === "darkTheme");
         const root = document.documentElement;
@@ -2759,7 +2761,9 @@ function applyCyoaData(rawData, {
 
         if (effectiveDarkMode) {
             Object.entries(DARK_THEME_VARS).forEach(([key, value]) => updateRootProperty(key, value));
-            if (themeEntry) {
+            if (sharedTypography) {
+                TYPOGRAPHY_KEYS.forEach(key => updateRootProperty(key, themeEntry?.[key] ?? defaults[key]));
+            } else if (themeEntry) {
                 Object.entries(themeEntry).forEach(([key, value]) => {
                     if (key === "type" || !TYPOGRAPHY_KEYS.has(key)) return;
                     updateRootProperty(key, value);
@@ -2767,7 +2771,7 @@ function applyCyoaData(rawData, {
             }
             if (darkThemeEntry) {
                 Object.entries(darkThemeEntry).forEach(([key, value]) => {
-                    if (key === "type") return;
+                    if (key === "type" || (sharedTypography && TYPOGRAPHY_KEYS.has(key))) return;
                     updateRootProperty(key, value);
                 });
             }
@@ -5299,9 +5303,11 @@ function getSubcategoryDisplayMode(entity) {
 function applySubcategoryColorStyles(element, subcat, target = "content") {
     if (!element || !subcat) return;
     const useDarkColors = getEffectiveDarkMode();
+    const lightBackgroundColor = subcat.backgroundColor || subcat.style?.backgroundColor;
+    const darkBackgroundColor = subcat.darkBackgroundColor || subcat.darkStyle?.backgroundColor;
     const backgroundColor = useDarkColors
-        ? (subcat.darkBackgroundColor || subcat.darkStyle?.backgroundColor || subcat.backgroundColor || subcat.style?.backgroundColor)
-        : (subcat.backgroundColor || subcat.style?.backgroundColor);
+        ? (darkBackgroundColor || lightBackgroundColor)
+        : lightBackgroundColor;
     const textColor = useDarkColors
         ? (subcat.darkTextColor || subcat.darkStyle?.textColor || subcat.textColor || subcat.style?.textColor)
         : (subcat.textColor || subcat.style?.textColor);
@@ -5329,6 +5335,12 @@ function applySubcategoryColorStyles(element, subcat, target = "content") {
     if (backgroundColor && isSafeTextColor(backgroundColor)) {
         element.style.background = backgroundColor;
         element.classList.add("subcategory-content-styled");
+    } else if (sharedTypography && [lightBackgroundColor, darkBackgroundColor].some(
+        color => color && isSafeTextColor(color)
+    )) {
+        // Reserve the same padding and border space as the other theme.
+        element.classList.add("subcategory-content-styled");
+        element.style.borderColor = "transparent";
     }
     if (textColor && isSafeTextColor(textColor)) element.style.color = textColor;
     if (accentColor && isSafeTextColor(accentColor)) element.style.borderColor = accentColor;
