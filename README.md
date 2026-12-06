@@ -132,7 +132,7 @@ The **Image loading** job's GitHub Actions summary lists affected **CYOAs, optio
 
 ### Local configuration
 
-Copy `.env.example` to `.env` and set only the values you need. Exported environment variables override `.env`, including variables exported with an empty value. Local values are read by the server and command-line tools, without being injected into frontend JavaScript.
+Copy `.env.example` to `.env` and set only the values you need. Exported environment variables override `.env`, including variables exported with an empty value. For `IMGCHEST_POST_IDS`, saved album entries in `.env` take precedence over exported defaults. Local values are read by the server and command-line tools, without being injected into frontend JavaScript.
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
@@ -140,7 +140,7 @@ Copy `.env.example` to `.env` and set only the values you need. Exported environ
 | `IMAGE_CHECK_PRODUCTION_URL` | HTTPS player directory used consistently by image checks, repair tools and manual verification links | Required for image tools; GitHub Actions repository variable in CI |
 | `IMAGE_TEST_URL` | Optional direct image URL for `npm run test:image-url` | Command-line/workflow input |
 | `IMAGE_TEST_URL_FILE` | Optional file containing a single image URL to test | Unset |
-| `IMGCHEST_POST_ID` | Your local destination chest, reused across runs | Remembered after selection/first upload |
+| `IMGCHEST_POST_IDS` | JSON mapping from CYOA series keys to distinct ImgChest albums | Starts empty and is updated by the exporter |
 | `IMGCHEST_API_TOKEN` | Local upload authentication | Required for uploads |
 
 `.env` and temporary `.env` files are Git-ignored and excluded from Docker builds. Only empty placeholders are shared in `.env.example`. The development server rejects requests for dotfiles and private `reports/` files. Use Docker's runtime environment or `--env-file .env` when supplying container settings. Restart the development server after changing its port.
@@ -151,7 +151,15 @@ Shared image-host policy, API upload limits, commit/branch conventions, publicat
 
 Source downloads use a 60-second deadline per attempt and retry temporary GET failures twice with backoff. Unresolved entries identify the failing stage (`source-download`, `imgchest-upload`, or verification). If an upload fails, later unprocessed images are listed as `pending`, rather than inheriting that failure message. The same command resumes both unresolved and pending sources. A persistent source failure can be handled with the `--local-files` mapping described below.
 
-New uploads use the same ImgChest post (chest) across batches and all future runs in this checkout. The destination is saved in **Git-ignored `.env` as `IMGCHEST_POST_ID`**, independently of upload caches and `--output` report choices. No personal chest ID is hardcoded or committed. Another checkout gets its own setting. To select or change your destination, add `--post POST_ID` or `--post https://imgchest.com/p/POST_ID` to a preview/apply command; `--apply` saves that choice locally. Without a setting, the first upload reuses the most recent cached chest or creates one hidden chest and remembers it. Do not delete `.env` when clearing export caches. Copy `.env.example` to `.env` to configure your own destination and optional `IMGCHEST_API_TOKEN`; exported environment variables take precedence. Existing `.env` comments, other settings and multiline values are preserved when the exporter remembers a chest. The exporter uses ImgChest's [add-images endpoint](https://imgchest.com/docs/api/1.0/endpoints/post#add-images-to-a-post); API reads and writes both use the rate limiter. An unavailable target stops uploads rather than creating another chest. Existing files in older chests are not reuploaded or deleted.
+Start with `IMGCHEST_POST_IDS='{}'` in Git-ignored `.env`. When you run the exporter with `--apply`, the first upload batch creates a hidden album for any selected series without a saved album. If the saved album returns HTTP 404, the next upload batch creates a replacement. The exporter saves the new ID in `.env` for later uploads. Authorization failures and temporary errors stop the upload.
+
+To use existing albums, run `npm run --silent images:export -- --list-series` to find the series keys and map each key to an album ID or full ImgChest album URL. Drafts and published releases of the same CYOA share a series key.
+
+```dotenv
+IMGCHEST_POST_IDS='{"naruto.json":"YOUR_NARUTO_ALBUM_ID","the_flash_cyoa.json":"https://imgchest.com/p/YOUR_FLASH_ALBUM_ID"}'
+```
+
+Replace the old single-album `IMGCHEST_POST_ID` setting with this mapping. The exporter enforces distinct destinations and uses the shared API rate limiter for album lookups, creation, and uploads. Resume entries and image deduplication are scoped to each album. If album creation times out after a request is sent, check ImgChest before retrying. An existing album ID can be entered in `.env` to resume. Confirmed creations are saved in the export report so a rerun can recover the ID if updating `.env` was interrupted.
 
 The preview prints a sorted list with one unique source URL per line. For bulk migration while retaining Pinterest images, run:
 
@@ -160,6 +168,8 @@ npm run --silent images:export -- --all --exclude-host imgchest.com --exclude-ho
 ```
 
 Add `--apply` after exporting `IMGCHEST_API_TOKEN` locally to upload and update matching image fields. Existing `cdn.imgchest.com` images and repository assets are always skipped. `--exclude-host` includes subdomains and can be repeated. Keep `reports/image-export-report.json` to resume; inconclusive replacement checks retain uploads without duplicating them. Large migrations wait automatically for API quota; rerunning remains supported after interruptions. Some source hosts may still require manually saved image files. Neither Pinterest nor ImgChest guarantees permanent availability; replacement images must still pass the browser checks.
+
+To migrate one series at a time, preview with `npm run --silent images:export -- --series naruto.json` and then add `--apply`. If two series use the same source image, each gets its own upload. Matching fields across versions of the selected series use that series' upload.
 
 ### Manual image updates dashboard
 

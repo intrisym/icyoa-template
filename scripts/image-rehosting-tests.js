@@ -119,7 +119,7 @@ test('an unavailable target never falls back to creating another chest', async (
     let requests = 0;
     await assert.rejects(uploadBatch([{ bytes: Buffer.from([255, 216, 255]), type: 'image/jpeg' }], 'fake', async () => {
         requests++; return { ok: false, status: 404 };
-    }, { postId: 'missing' }), /No new post was created/);
+    }, { postId: 'missing' }), { postNotFound: true });
     assert.equal(requests, 1);
 });
 test('append without filenames uses new-image positions and rejects ambiguous concurrent additions', async () => {

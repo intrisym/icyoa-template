@@ -252,11 +252,24 @@ function parsePostId(value) {
     throw new Error('Use an ImgChest post ID or https://imgchest.com/p/POST_ID URL.');
 }
 
-async function uploadBatch(images, token, request, { postId } = {}) {
+async function readImgChestPost(postId, token, request) {
+    const headers = { Authorization: `Bearer ${token}` };
+    const response = await request(`https://api.imgchest.com/v1/post/${parsePostId(postId)}`, { headers, redirect: 'error' });
+    if (!response.ok) {
+        const error = new Error(`Cannot read target ImgChest post: HTTP ${response.status}.`);
+        error.postNotFound = response.status === 404;
+        throw error;
+    }
+    const post = (await response.json()).data;
+    if (post?.id !== postId || !Array.isArray(post.images)) throw new Error('ImgChest returned unexpected target post information.');
+    return post;
+}
+
+async function uploadBatch(images, token, request, { postId, title = 'CYOA images' } = {}) {
     if (!images.length || images.length > BATCH_SIZE) throw new Error('ImgChest batches must contain 1–20 images.');
     if (postId) postId = parsePostId(postId);
     const form = new FormData();
-    if (!postId) { form.set('title', 'CYOA images'); form.set('privacy', 'hidden'); }
+    if (!postId) { form.set('title', title); form.set('privacy', 'hidden'); }
     const filenames = [];
     const batchId = randomUUID();
     for (const [index, { bytes, type }] of images.entries()) {
@@ -269,10 +282,7 @@ async function uploadBatch(images, token, request, { postId } = {}) {
     const headers = { Authorization: `Bearer ${token}` };
     const existingLinks = new Set();
     if (postId) {
-        const info = await request(`https://api.imgchest.com/v1/post/${postId}`, { headers, redirect: 'error' });
-        if (!info.ok) throw new Error(`Cannot read target ImgChest post: HTTP ${info.status}. No new post was created.`);
-        const post = (await info.json()).data;
-        if (post?.id !== postId || !Array.isArray(post.images)) throw new Error('ImgChest returned unexpected target post information.');
+        const post = await readImgChestPost(postId, token, request);
         for (const image of post.images) existingLinks.add(image.link);
     }
     // Only explicit HTTP 429 rejections are retried by the quota-aware requester.
@@ -325,4 +335,4 @@ if (require.main === module) {
     process.exitCode = 1;
 }
 
-module.exports = { requireApproval, replaceImages, imageType, publicURL, uploadBatch, createImgChestRequest, checkoutAssetPath, downloadImage, MAX_BYTES, parsePostId };
+module.exports = { requireApproval, replaceImages, imageType, publicURL, uploadBatch, readImgChestPost, createImgChestRequest, checkoutAssetPath, downloadImage, MAX_BYTES, parsePostId };
