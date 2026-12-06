@@ -9,7 +9,7 @@
   },
   {
     "type": "headerImage",
-    "url": "https://cdn.imgchest.com/files/f4b9482d22d4.png"
+    "url": "https://cdn.imgchest.com/files/1c0925ff08bb.png"
   },
   {
     "type": "points",
@@ -107,7 +107,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/8db55e006606.jpeg"
+            "image": "https://cdn.imgchest.com/files/842a2bddb673.jpeg"
           },
           {
             "label": "Hard",
@@ -120,7 +120,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/76ec038d5fe9.jpeg"
+            "image": "https://cdn.imgchest.com/files/d6a7d0429632.jpeg"
           }
         ],
         "subcategories": []
@@ -145,7 +145,7 @@
             "label": "Restriction",
             "description": "You sharpen under pressure. Tight systems, roles, and directives force you to evolve. You take constraints and weaponize them.",
             "id": "egoTypeRestriction",
-            "image": "https://cdn.imgchest.com/files/597e5660fbd9.png"
+            "image": "https://cdn.imgchest.com/files/2d5acff16a09.png"
           }
         ],
         "maxSelections": 1,
@@ -181,7 +181,7 @@
             "label": "Maverick",
             "description": "You reinvent football every time you touch the ball. You are pure unpredictability. A wild genius. ",
             "id": "egoArchetypeMaverick",
-            "image": "https://cdn.imgchest.com/files/d9af87f1e5d1.png",
+            "image": "https://cdn.imgchest.com/files/45f5aced1759.png",
             "prerequisites": "egoCategoryIndividualisticGenius && egoTypeFreedom"
           },
           {
@@ -223,7 +223,7 @@
             "label": "Short",
             "description": "",
             "id": "physiqueHeightShort",
-            "image": "https://cdn.imgchest.com/files/8fb271b01e29.jpeg",
+            "image": "https://cdn.imgchest.com/files/2b744428a913.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -236,7 +236,7 @@
             "label": "Medium",
             "description": "",
             "id": "physiqueHeightMedium",
-            "image": "https://cdn.imgchest.com/files/aef6aaef88bb.jpeg"
+            "image": "https://cdn.imgchest.com/files/d691cd6dc398.jpeg"
           },
           {
             "label": "Tall",
@@ -376,7 +376,7 @@
             "label": "Stamina",
             "description": "You are a machine who sustains 100% performance deep into extra time. ",
             "id": "weaponsPhysicalStamina",
-            "image": "https://cdn.imgchest.com/files/402166c6e630.jpeg",
+            "image": "https://cdn.imgchest.com/files/b921605a532b.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -410,7 +410,7 @@
             "label": "Ambidexterity",
             "description": "Right or left doesn't matter. You shoot, dribble, and pass with both like a natural. ",
             "id": "weaponsTechnicalAmbidexterity",
-            "image": "https://cdn.imgchest.com/files/a3afd299e7d6.jpeg",
+            "image": "https://cdn.imgchest.com/files/0509f7c338f2.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -483,7 +483,7 @@
             "label": "Golden Zone",
             "description": "You find your perfect kill spot on the field. Every spot from this golden zone is statistically lethal. ",
             "id": "weaponsShootingGoldenZone",
-            "image": "https://cdn.imgchest.com/files/9595d3058dd0.webp",
+            "image": "https://cdn.imgchest.com/files/801f2d5386da.webp",
             "costOptions": [
               {
                 "cost": {
@@ -499,7 +499,7 @@
             "label": "Curling Shot",
             "description": "Your shots arc around walls and past keepers at absurd angles. ",
             "id": "weaponsShootingCurlingShot",
-            "image": "https://cdn.imgchest.com/files/f30fc7cc3126.jpeg",
+            "image": "https://cdn.imgchest.com/files/bc30cfb5c3af.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -594,7 +594,7 @@
             "label": "Spatial Awareness",
             "description": "You can track where everyone is and their movements so long as they are in your field of view. ",
             "id": "weaponsMentalSpatialAwareness",
-            "image": "https://cdn.imgchest.com/files/bbc4b1722381.png",
+            "image": "https://cdn.imgchest.com/files/a73674e16483.png",
             "costOptions": [
               {
                 "cost": {
@@ -669,7 +669,7 @@
             "description": "Prerequisites: Wholistic (Talented Learner) and at least one of FIQ, EIQ, or Spatial Awareness.\n\nYou see everything. Constant scanning gives you a 360 godlike understanding of space and flow. ",
             "id": "weaponsSpecialMetavision",
             "prerequisites": "(weaponsMentalFiq || weaponsMentalEiq || weaponsMentalSpatialAwareness) && egoCategoryWholisticTalentedLearner",
-            "image": "https://cdn.imgchest.com/files/f9725fd6ee4a.jpeg",
+            "image": "https://cdn.imgchest.com/files/915a7bd2c3c9.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -813,7 +813,7 @@
             "label": "Ticking Time Bomb",
             "description": "You have suffered a serious anterior cruciate ligament (ACL) tear in the past. Although the injury has healed, your knee remains vulnerable to reinjury, particularly when subjected to excessive physical stress. Pushing yourself too hard, making sudden changes in direction, landing awkwardly, or overexerting your leg can potentially cause the injury to resurface.",
             "id": "drawbacksDrawbacksTickingTimeBomb",
-            "image": "https://cdn.imgchest.com/files/4372c5a0943d.png",
+            "image": "https://cdn.imgchest.com/files/fe88914b5447.png",
             "costOptions": [
               {
                 "cost": {
@@ -826,7 +826,7 @@
             "label": "Codependent",
             "description": "Choose an existing character. You develop an intense and unhealthy attachment to this individual, believing your dreams and ambitions are best achieved together. You dread abandonment or replacement, and separation can provoke overwhelming feelings of jealousy, inadequacy, and despair.\n\nHowever, this attachment is not irreversible. Through personal growth, developing your own identity, and learning to find fulfillment independently, you can gradually overcome your emotional dependence and establish a healthier relationship without sacrificing your ambitions or individuality.",
             "id": "drawbacksDrawbacksCodependent",
-            "image": "https://cdn.imgchest.com/files/59a67d75b5b1.jpeg",
+            "image": "https://cdn.imgchest.com/files/c2bd93d94ae9.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -839,7 +839,7 @@
             "label": "Puppet",
             "description": "You possess a peculiar mentality, finding fulfillment in surrendering your ambitions, individuality, and free will to someone you consider worthy of serving. Rather than pursuing your own desires, you willingly become an instrument of another's will, taking pride in fulfilling their wishes.\n\nHowever, this mentality is not irreversible. Through profound personal growth, discovering your own desires, and developing a sense of self-worth, you can gradually reclaim your individuality and independence. Overcoming such deeply ingrained submission, however, will be exceptionally difficult.",
             "id": "drawbacksDrawbacksPuppet",
-            "image": "https://cdn.imgchest.com/files/4a7cecc1ad8b.webp",
+            "image": "https://cdn.imgchest.com/files/9efac9807a4e.webp",
             "costOptions": [
               {
                 "cost": {
@@ -853,7 +853,7 @@
             "label": "Optic Neuropathy",
             "description": "You suffer from optic neuropathy. Your optic nerves are deteriorating, resulting in visual disturbances that become increasingly noticeable as you physically exert yourself or accumulate fatigue. These disturbances can manifest as blurred vision, blind spots, and dark spots obstructing your field of vision.\n\nUnfortunately, your condition is progressive, meaning your eyesight will continue to deteriorate over time. Without proper medical treatment, the damage will worsen, potentially culminating in complete blindness. While treatment can slow the progression of the disease, it cannot guarantee that your eyesight will be preserved indefinitely.",
             "id": "drawbacksDrawbacksOpticNeuropathy",
-            "image": "https://cdn.imgchest.com/files/bd94da0d05c4.png",
+            "image": "https://cdn.imgchest.com/files/ac2ead6d6d77.png",
             "costOptions": [
               {
                 "cost": {
@@ -866,7 +866,7 @@
             "label": "The King",
             "description": "You possess an overwhelming ego and an unwillingness to rely on others when playing football. You believe yourself to be the protagonist on the field, destined to score goals and lead your team to victory. Consequently, you find it extremely difficult to pass the ball, even when doing so would be the better decision. Entrusting your chances to someone else feels like admitting inferiority.\n\nThis mentality makes teamwork difficult. You may ignore instructions, squander passing opportunities, and attempt to overcome opponents alone. You despise being overshadowed by teammates and resent playing a supporting role. While you aren't incapable of cooperation, doing so requires swallowing your pride. You don't want to be just another player on the field; you want to be its king.\n",
             "id": "drawbacksDrawbacksTheKing",
-            "image": "https://cdn.imgchest.com/files/05adcd0653a5.jpeg",
+            "image": "https://cdn.imgchest.com/files/ebf20c37d959.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -902,7 +902,7 @@
             "conflictsWith": [
               "weaponsPhysicalAcceleration"
             ],
-            "image": "https://cdn.imgchest.com/files/fef1a5203ab6.jpeg"
+            "image": "https://cdn.imgchest.com/files/926437bbe1a1.jpeg"
           },
           {
             "label": "Inflexible",
@@ -918,7 +918,7 @@
             "conflictsWith": [
               "weaponsPhysicalAcrobatics"
             ],
-            "image": "https://cdn.imgchest.com/files/88557eb53e02.jpeg"
+            "image": "https://cdn.imgchest.com/files/ffb41185476b.jpeg"
           },
           {
             "label": "Limited Reach",
@@ -934,7 +934,7 @@
             "conflictsWith": [
               "weaponsPhysicalReach"
             ],
-            "image": "https://cdn.imgchest.com/files/76111b40db03.jpeg"
+            "image": "https://cdn.imgchest.com/files/5baa0436297e.jpeg"
           },
           {
             "label": "Slow Footed",
@@ -950,7 +950,7 @@
             "conflictsWith": [
               "weaponsPhysicalSpeed"
             ],
-            "image": "https://cdn.imgchest.com/files/1edea51f5282.jpeg"
+            "image": "https://cdn.imgchest.com/files/ce7bcea093d9.jpeg"
           },
           {
             "label": "Poor Endurance",
@@ -966,7 +966,7 @@
             "conflictsWith": [
               "weaponsPhysicalStamina"
             ],
-            "image": "https://cdn.imgchest.com/files/88fc7ad4c1f7.jpeg"
+            "image": "https://cdn.imgchest.com/files/e1653495ab59.jpeg"
           },
           {
             "label": "Physically Weak",
@@ -982,7 +982,7 @@
             "conflictsWith": [
               "weaponsPhysicalStrength"
             ],
-            "image": "https://cdn.imgchest.com/files/77aee1c96f6c.jpeg"
+            "image": "https://cdn.imgchest.com/files/2ca023c481c6.jpeg"
           },
           {
             "label": "Poor Finisher",
@@ -1017,7 +1017,7 @@
             "label": "Simpleminded",
             "description": "You struggle to understand complex tactics, recognize subtle patterns, and anticipate sophisticated plays. While your instincts and physical abilities may be exceptional, experienced opponents can exploit your limited tactical understanding. Through study and match experience, you can gradually develop your football intelligence.",
             "id": "drawbacksDrawbacksSimpleminded",
-            "image": "https://cdn.imgchest.com/files/d657d9b6a426.jpeg",
+            "image": "https://cdn.imgchest.com/files/bf047da473ba.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -1050,7 +1050,7 @@
             "label": "Poor Passing",
             "description": "Your passing technique is remarkably unreliable, with even relatively straightforward passes suffering from inconsistent accuracy, timing, or weight. This makes coordinated attacks difficult and forces teammates to compensate for your mistakes.",
             "id": "drawbacksDrawbacksPoorPassing",
-            "image": "https://cdn.imgchest.com/files/e18f98d42fe7.png",
+            "image": "https://cdn.imgchest.com/files/725ca45ce991.png",
             "costOptions": [
               {
                 "cost": {

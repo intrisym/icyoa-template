@@ -1459,7 +1459,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/ffd818215615.jpeg"
+            "image": "https://cdn.imgchest.com/files/fdfb2c982c55.jpeg"
           },
           {
             "label": "Seedy Mode",
@@ -1473,7 +1473,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/dae641365f26.png"
+            "image": "https://cdn.imgchest.com/files/6e0b94765da8.png"
           },
           {
             "label": "Sample Mode",
@@ -1487,7 +1487,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/1cf35725d14f.webp"
+            "image": "https://cdn.imgchest.com/files/5af71d840434.webp"
           },
           {
             "label": "Starter Mode",
@@ -1501,7 +1501,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/4d52f4103cfe.jpeg"
+            "image": "https://cdn.imgchest.com/files/377dbc358065.jpeg"
           }
         ],
         "subcategories": []
@@ -1522,7 +1522,7 @@
               "Attribute Points": 1,
               "Strength": -1
             },
-            "image": "https://cdn.imgchest.com/files/81d6f6842b55.webp"
+            "image": "https://cdn.imgchest.com/files/ab38f938ca71.webp"
           },
           {
             "label": "Dexterity",
@@ -1535,7 +1535,7 @@
               "Attribute Points": 1,
               "Dexterity": -1
             },
-            "image": "https://cdn.imgchest.com/files/27f7d94f7ec4.jpeg"
+            "image": "https://cdn.imgchest.com/files/55b3ec6bc091.jpeg"
           },
           {
             "label": "Constitution",
@@ -1548,7 +1548,7 @@
               "Attribute Points": 1,
               "Constitution": -1
             },
-            "image": "https://cdn.imgchest.com/files/32a308980bb0.webp"
+            "image": "https://cdn.imgchest.com/files/0e1f29f6fb55.webp"
           },
           {
             "label": "Intelligence",
@@ -1561,7 +1561,7 @@
               "Attribute Points": 1,
               "Intelligence": -1
             },
-            "image": "https://cdn.imgchest.com/files/f33b9516a5af.webp"
+            "image": "https://cdn.imgchest.com/files/60bddbf086b0.webp"
           },
           {
             "label": "Wisdom",
@@ -1587,7 +1587,7 @@
               "Attribute Points": 1,
               "Charisma": -1
             },
-            "image": "https://cdn.imgchest.com/files/60fc8579daa1.jpeg"
+            "image": "https://cdn.imgchest.com/files/89eb01fe8583.jpeg"
           }
         ],
         "subcategories": []
@@ -1618,7 +1618,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/dbb297e245fe.jpeg"
+            "image": "https://cdn.imgchest.com/files/65e3237064e0.jpeg"
           },
           {
             "label": "Hill Dwarf",
@@ -1635,7 +1635,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/8c3afafa9e67.jpeg"
+            "image": "https://cdn.imgchest.com/files/a8833222caff.jpeg"
           },
           {
             "label": "Mountain Dwarf",
@@ -1652,7 +1652,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/1f74a079250b.png"
+            "image": "https://cdn.imgchest.com/files/a81f5da12007.png"
           },
           {
             "label": "Subterranean Elf",
@@ -1670,7 +1670,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/a258b02e799d.jpeg"
+            "image": "https://cdn.imgchest.com/files/7a76565c86a2.jpeg"
           },
           {
             "label": "Tundra Elf",
@@ -1688,7 +1688,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/6a510d02bcf6.jpeg"
+            "image": "https://cdn.imgchest.com/files/72244eeea182.jpeg"
           },
           {
             "label": "Forest Elf",
@@ -1722,7 +1722,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/71f1712ccd51.webp"
+            "image": "https://cdn.imgchest.com/files/7fa2b00e2d71.webp"
           },
           {
             "label": "Human (Caster)",
@@ -1738,7 +1738,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/511cf09f35f2.jpeg"
+            "image": "https://cdn.imgchest.com/files/23bc1d659afc.jpeg"
           },
           {
             "label": "Human (Martial) - Halfblood",
@@ -1755,7 +1755,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/71f1712ccd51.webp",
+            "image": "https://cdn.imgchest.com/files/7fa2b00e2d71.webp",
             "conflictsWith": [
               "raceHumanoidHumanCasterHalfblood"
             ]
@@ -1775,7 +1775,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/511cf09f35f2.jpeg"
+            "image": "https://cdn.imgchest.com/files/23bc1d659afc.jpeg"
           }
         ],
         "subcategories": [],
@@ -1808,7 +1808,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/e29646324933.jpeg"
+            "image": "https://cdn.imgchest.com/files/b371293679e1.jpeg"
           },
           {
             "label": "Beastman (Hoofed)",
@@ -1825,7 +1825,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/5d3d1f50e96d.jpeg"
+            "image": "https://cdn.imgchest.com/files/7486a5f341d2.jpeg"
           },
           {
             "label": "Beastman (Aquatic)",
@@ -1842,7 +1842,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/52f4e1b29bb2.jpeg"
+            "image": "https://cdn.imgchest.com/files/a0a4e1ff1e59.jpeg"
           },
           {
             "label": "Beastman (Bat)",
@@ -1859,7 +1859,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/479784be4bd6.jpeg"
+            "image": "https://cdn.imgchest.com/files/6c12c71cd7df.jpeg"
           },
           {
             "label": "Beastman (Shrew)",
@@ -1876,7 +1876,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/7e97e7384372.jpeg"
+            "image": "https://cdn.imgchest.com/files/c80f7a093eac.jpg"
           },
           {
             "label": "Birdman (Raptor)",
@@ -1893,7 +1893,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/d1f4e049b7de.jpeg",
+            "image": "https://cdn.imgchest.com/files/8129b09423f5.jpg",
             "sliderModifiers": [
               {
                 "type": "multiply",
@@ -1919,7 +1919,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/106c64a22a11.jpeg",
+            "image": "https://cdn.imgchest.com/files/6fa9022e5c85.jpg",
             "sliderModifiers": [
               {
                 "type": "multiply",
@@ -1934,7 +1934,7 @@
             "label": "Lizardman (Serpentine)",
             "description": "Serpentine Lizardmen possess Natural Weapons.\n\nMust choose one: Underground, Land, Underwater, or Air: Gain 50% bonus to movement speed to selected Environment.\n\nIt is easier to remain undetected in Forest, Swampland, and Underwater Environments.",
             "id": "raceDemiHumanoidsLizardmanSerpentine",
-            "image": "https://cdn.imgchest.com/files/1df599e16d90.jpeg",
+            "image": "https://cdn.imgchest.com/files/b425c5949fb5.jpg",
             "costOptions": [
               {
                 "cost": {
@@ -1952,7 +1952,7 @@
             "label": "Lizardman (Reptilian)",
             "description": "Reptilian Lizardmen possess Natural Weapons.\n\nMust choose one: Underground, Land, Underwater, or Air: Gain 50% bonus to movement speed to selected Environment.\n\nIt is easier to remain undetected in Forest, Swampland, and Underwater Environments.",
             "id": "raceDemiHumanoidsLizardmanReptilian",
-            "image": "https://cdn.imgchest.com/files/d431623b3427.png",
+            "image": "https://cdn.imgchest.com/files/202e6356026f.png",
             "costOptions": [
               {
                 "cost": {
@@ -1970,7 +1970,7 @@
             "label": "Lizardman (Amphibian)",
             "description": "Amphibian Lizardmen can Breathe Underwater.\n\nMust choose one: Underground, Land, Underwater, or Air: Gain 50% bonus to movement speed to selected Environment.\n\nIt is easier to remain undetected in Forest, Swampland, and Underwater Environments.",
             "id": "raceDemiHumanoidsLizardmanAmphibian",
-            "image": "https://cdn.imgchest.com/files/57a23bedd5a0.jpeg",
+            "image": "https://cdn.imgchest.com/files/c4d38664ac72.jpg",
             "costOptions": [
               {
                 "cost": {
@@ -2002,7 +2002,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/3a626e42abcc.jpeg"
+            "image": "https://cdn.imgchest.com/files/b6943d619b22.jpg"
           },
           {
             "label": "Fishman (Bony)",
@@ -2022,13 +2022,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/b550c9325044.webp"
+            "image": "https://cdn.imgchest.com/files/02cb2858b933.webp"
           },
           {
             "label": "Goblinkin",
             "description": "Can choose between Goblin, Orc, Troll, or Bugbear:\n* Goblins take 50% less fall damage\n* Orcs have +15 to one Martial Arts or Craft Skill*\n* Trolls' limbs slowly Regenerate\n* Bugbears are twice as hard to Knock Out or Stagger\nKnow how to use Martial Weaponry\nCan see normally in Dim Lighting",
             "id": "raceDemiHumanoidsGoblinkin",
-            "image": "https://cdn.imgchest.com/files/2b0eda343e40.jpeg",
+            "image": "https://cdn.imgchest.com/files/1b1235a80381.jpg",
             "costOptions": [
               {
                 "cost": {
@@ -2100,7 +2100,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/da99b2afeeec.webp"
+            "image": "https://cdn.imgchest.com/files/ad237b193a53.png"
           },
           {
             "label": "Fallen Angel",
@@ -2119,7 +2119,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/9891078097c8.webp"
+            "image": "https://cdn.imgchest.com/files/06d9737b254c.png"
           },
           {
             "label": "Demon",
@@ -2138,7 +2138,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/eeb86a5700c7.webp",
+            "image": "https://cdn.imgchest.com/files/fc4c76089914.png",
             "sliderModifiers": [
               {
                 "type": "multiply",
@@ -2166,7 +2166,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/ceaeab836bde.webp",
+            "image": "https://cdn.imgchest.com/files/7a868f0a34d2.png",
             "sliderModifiers": [
               {
                 "type": "multiply",
@@ -2181,7 +2181,7 @@
             "label": "Djinn",
             "description": "Can assume an Ethereal alternate form, but only for a short time once every 24 hours: Cannot be harmed by Physical damage, and can walk through most walls and obstacles, but are still affected by magic effects and magic damage, including magic weapons\n\nHave Arcane Spellcasting (WIS or CHA)\n\nImmune to Mental Status Effects\n\nCan Detect a Target's Karma score",
             "id": "raceHeteromorphDjinn",
-            "image": "https://cdn.imgchest.com/files/af5f5b939921.png",
+            "image": "https://cdn.imgchest.com/files/602b170fae0c.png",
             "costOptions": [
               {
                 "cost": {
@@ -2201,7 +2201,7 @@
             "label": "Nephilim",
             "description": "Strength is considered 2x higher\n\n Choose three Attributes. They have a base fixed limit of 8. Get +8 to two other Attributes\n\nChosen Attributes can go beyond 8 from equipment bonuses, but not Leveling Up\n\nKnow how to use Martial Weaponry\n\nCan see in Complete Darkness",
             "id": "raceHeteromorphNephilim",
-            "image": "https://cdn.imgchest.com/files/c51e7cfd84f4.webp",
+            "image": "https://cdn.imgchest.com/files/833477b7c830.png",
             "sliderModifiers": [
               {
                 "type": "multiply",
@@ -2292,13 +2292,13 @@
             "label": "Brain Eater",
             "description": "Can identify a Target's Supernatural Actions\n\nHave Arcane Spellcasting (INT or WIS)\n\nAre Immune to Mental Status Effects\n\nCan see in Complete Darkness",
             "id": "raceHeteromorphBrainEater",
-            "image": "https://cdn.imgchest.com/files/238b57603bbc.webp"
+            "image": "https://cdn.imgchest.com/files/65ff57c36d49.png"
           },
           {
             "label": "Dragonoid",
             "description": "Can Breathe out a cone of chosen Energy once every 4 hours\n\nChoose two Dragon Bloodlines: Fire, Frost, Acid, Sonic, or Lightning\n* +50% Resistance to one Element, -50% Resistance to other Element\n\nPossess Natural Weapons\n\nCan see in Complete Darkness\n\nCan assume a Humanoid alternate form",
             "id": "raceHeteromorphDragonoid",
-            "image": "https://cdn.imgchest.com/files/73c5ecd492bb.webp",
+            "image": "https://cdn.imgchest.com/files/f8168fab084b.png",
             "costOptions": [
               {
                 "cost": {
@@ -2392,7 +2392,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/330cfb95e087.jpeg"
+            "image": "https://cdn.imgchest.com/files/76ab5165357b.jpg"
           },
           {
             "label": "Roper",
@@ -2412,13 +2412,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/76847e309993.png"
+            "image": "https://cdn.imgchest.com/files/6f502ec5a450.png"
           },
           {
             "label": "Doppelganger (Martial)",
             "description": "Can assume an alternate form. This form can be any Humanoid or Demi-Humanoid NPC's appearance:  While in alternate form Attributes, Resistances and Stats are changed to that of new form, adjusted to 60% of Doppelganger's Level\n\nCan Perform a lengthy ritual to change their alternate form, but can only have one alternate form at a time\n\nBeing Detected can afflict Targets with Fear\n\nCan Perform an action to Detect a Target's weaknesses",
             "id": "raceHeteromorphDoppelgangerMartial",
-            "image": "https://cdn.imgchest.com/files/e600ea241231.webp",
+            "image": "https://cdn.imgchest.com/files/522e137550e4.png",
             "costOptions": [
               {
                 "cost": {
@@ -2439,7 +2439,7 @@
             "label": "Doppelganger (Caster)",
             "description": "Can assume an alternate form. This form can be any Humanoid or Demi-Humanoid NPC's appearance:  While in alternate form Attributes, Resistances and Stats are changed to that of new form, adjusted to 60% of Doppelganger's Level\n\nCan Perform a lengthy ritual to change their alternate form, but can only have one alternate form at a time\n\nBeing Detected can afflict Targets with Fear\n\nCan Perform an action to Detect a Target's weaknesses",
             "id": "raceHeteromorphDoppelgangerCaster",
-            "image": "https://cdn.imgchest.com/files/e600ea241231.webp",
+            "image": "https://cdn.imgchest.com/files/522e137550e4.png",
             "costOptions": [
               {
                 "cost": {
@@ -2473,7 +2473,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/92e18eab309a.jpeg"
+            "image": "https://cdn.imgchest.com/files/ef35c7a3f5c7.jpeg"
           },
           {
             "label": "Myconid",
@@ -2526,7 +2526,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/9c1bc84e7da6.webp"
+            "image": "https://cdn.imgchest.com/files/49cb6d376eb6.webp"
           },
           {
             "label": "Fairy",
@@ -2555,13 +2555,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/cd48fe27425b.webp"
+            "image": "https://cdn.imgchest.com/files/d2ad770e9472.webp"
           },
           {
             "label": "Nymph (Flumine)",
             "description": "Flumine have a Dolphin-like tail and can Breathe Underwater indefinitely\n\nBeing Detected can afflict Targets with Fascination\n\nCan shift into a Unique Bestial form, in which they possess Natural Weapons\n\nCan see in Dim Lighting",
             "id": "raceHeteromorphNymphFlumine",
-            "image": "https://cdn.imgchest.com/files/b40751a18ae5.jpeg",
+            "image": "https://cdn.imgchest.com/files/bbc67f978c35.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -2597,7 +2597,7 @@
             "label": "Nymph (Lamia)",
             "description": "Lamia have a snake-like lower body and receive no movement penalty regardless of Environment\n\nBeing Detected can afflict Targets with Fascination\n\nCan shift into a Unique Bestial form, in which they possess Natural Weapons\n\nCan see in Dim Lighting",
             "id": "raceHeteromorphNymphLamia",
-            "image": "https://cdn.imgchest.com/files/c5a591ffa0c1.png",
+            "image": "https://cdn.imgchest.com/files/02a1790dd89b.png",
             "costOptions": [
               {
                 "cost": {
@@ -2627,7 +2627,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/97a1efefdaa0.jpeg"
+            "image": "https://cdn.imgchest.com/files/9f83e91a17ee.jpeg"
           },
           {
             "label": "Elemental",
@@ -2672,7 +2672,7 @@
                 "value": 100
               }
             ],
-            "image": "https://cdn.imgchest.com/files/1c4adc4ea506.webp"
+            "image": "https://cdn.imgchest.com/files/b48d5d967e56.webp"
           },
           {
             "label": "Automaton",
@@ -2690,7 +2690,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/400ac57f3904.jpeg"
+            "image": "https://cdn.imgchest.com/files/32fcc3f6a31b.jpeg"
           },
           {
             "label": "Wood Golem",
@@ -2711,7 +2711,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/61866b145e62.jpeg"
+            "image": "https://cdn.imgchest.com/files/1c18330b26cc.jpeg"
           },
           {
             "label": "Copper Golem",
@@ -2753,7 +2753,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/fdf32cc205ce.jpeg"
+            "image": "https://cdn.imgchest.com/files/43c6b99c4d50.jpeg"
           },
           {
             "label": "Undead",
@@ -2773,7 +2773,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/895d200a80f0.png"
+            "image": "https://cdn.imgchest.com/files/ef478617d273.png"
           }
         ],
         "subcategories": [],
@@ -2812,7 +2812,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/e1d49ea1435b.jpeg",
+            "image": "https://cdn.imgchest.com/files/16d2ad741050.jpeg",
             "prerequisites": "raceHeteromorphAngel"
           },
           {
@@ -2830,14 +2830,14 @@
               }
             ],
             "prerequisites": "advancedRacialClassesAngelsArchangel",
-            "image": "https://cdn.imgchest.com/files/de0ef85ac124.jpeg"
+            "image": "https://cdn.imgchest.com/files/c5f4ac8922c6.jpeg"
           },
           {
             "label": "Principality",
             "description": "Can emit an Aura that increases the Attributes of Good-karma allies\n\nCan Perform an action to bestow a Target with increased Physical or Supernatural action speed, or Immunity to Fear effects, once every 6 hours",
             "id": "advancedRacialClassesAngelsPrincipality",
             "prerequisites": "advancedRacialClassesAngelsArchangel",
-            "image": "https://cdn.imgchest.com/files/9fe3f57af607.webp",
+            "image": "https://cdn.imgchest.com/files/105577a7fac1.webp",
             "costOptions": [
               {
                 "cost": {
@@ -2873,7 +2873,7 @@
             "description": "Can rapidly Regenerate lost limbs, as such Constitution is considered 2x higher\n\nCan Perform an action to cure an ally of a Physical Status Effect",
             "id": "advancedRacialClassesAngelsCherubim",
             "prerequisites": "advancedRacialClassesAngelsSeraph",
-            "image": "https://cdn.imgchest.com/files/281d31b63d7f.jpeg",
+            "image": "https://cdn.imgchest.com/files/1df326c71ac2.jpeg",
             "sliderModifiers": [
               {
                 "type": "multiply",
@@ -2941,7 +2941,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/23cf56de0fde.webp",
+            "image": "https://cdn.imgchest.com/files/746676b9f410.webp",
             "prerequisites": "raceHeteromorphDemon"
           },
           {
@@ -2958,7 +2958,7 @@
               }
             ],
             "prerequisites": "advancedRacialClassesDemonsInfernal",
-            "image": "https://cdn.imgchest.com/files/41346ab46d19.png"
+            "image": "https://cdn.imgchest.com/files/2e98fb4f81f5.png"
           },
           {
             "label": "Pit Fiend",
@@ -2974,13 +2974,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/28af9b52b050.png"
+            "image": "https://cdn.imgchest.com/files/58e2b8d3674d.png"
           },
           {
             "label": "Succubus",
             "description": "Can assume a Humanoid alternate form\n\nCan Perform an Action to inflict a Target with Charm\n\nCan absorb Vitality from a Target through touch",
             "id": "advancedRacialClassesDemonsSuccubus",
-            "image": "https://cdn.imgchest.com/files/fbeb0a952551.jpeg",
+            "image": "https://cdn.imgchest.com/files/926ea0adeaf1.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -3009,7 +3009,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/1f7d115c6ba0.jpeg",
+            "image": "https://cdn.imgchest.com/files/2a824a6675a4.jpeg",
             "prerequisites": "advancedRacialClassesDemonsSuccubus"
           },
           {
@@ -3025,7 +3025,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/8c1d159a0031.jpeg",
+            "image": "https://cdn.imgchest.com/files/1e071d25ca8c.jpeg",
             "prerequisites": "advancedRacialClassesDemonsSuccubus"
           }
         ],
@@ -3040,7 +3040,7 @@
             "label": "Bright Lord",
             "description": "Can issue simple commands to Good-Karma NPCs below your Level\n\nLight (and Radiant) spell deal additional damage to Evil-Karma NPCs\n\nCan Purchase radiant Spells from the Yggdrasil Cash Shop",
             "id": "advancedRacialClassesAngelsDemonsBrightLord",
-            "image": "https://cdn.imgchest.com/files/2007a4ae2d5f.jpeg",
+            "image": "https://cdn.imgchest.com/files/1ddf8574e641.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -3066,7 +3066,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/e87da1263e3c.webp",
+            "image": "https://cdn.imgchest.com/files/74d845b68b9a.webp",
             "prerequisites": "advancedRacialClassesAngelsDemonsBrightLord"
           },
           {
@@ -3083,13 +3083,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/90844f351d48.jpeg"
+            "image": "https://cdn.imgchest.com/files/b60879a0efc0.jpeg"
           },
           {
             "label": "Shadow Lord",
             "description": "Can cast Dark (and Shadow) spells 50% faster",
             "id": "advancedRacialClassesAngelsDemonsShadowLord",
-            "image": "https://cdn.imgchest.com/files/6ec8771126fc.jpeg",
+            "image": "https://cdn.imgchest.com/files/cde8a4db61dc.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -3130,7 +3130,7 @@
             "label": "Ifrit",
             "description": "Can identify a Target's Supernatural Actions\n\nCan Cast Spells of Heat Elemental Energy at halved Mana Cost, with increased Burn DoT duration",
             "id": "advancedRacialClassesDjinnIfrit",
-            "image": "https://cdn.imgchest.com/files/bd1427ca9e9b.jpeg",
+            "image": "https://cdn.imgchest.com/files/7e50bb3b8361.jpeg",
             "prerequisites": "advancedRacialClassesDjinnGenie",
             "costOptions": [
               {
@@ -3162,7 +3162,7 @@
             "label": "Shoulder Devil",
             "description": "Can slip into small openings, but Strength is considered 2x lower\n\nCan cast spells that inflict Mental Status Effects at halved Mana cost",
             "id": "advancedRacialClassesDjinnShoulderDevil",
-            "image": "https://cdn.imgchest.com/files/c06085f0547a.jpeg",
+            "image": "https://cdn.imgchest.com/files/a391f3ab7ac5.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -3211,14 +3211,14 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/2590e07e315f.jpeg",
+            "image": "https://cdn.imgchest.com/files/0ee5441cde5d.jpeg",
             "prerequisites": "raceHeteromorphNephilim"
           },
           {
             "label": "Asura",
             "description": "Chosen Attribute base limit decreases by 2, redistribute Attribute points\n\nHave an additional pair of arms, as such can dual-wield on the same side of arms\n\nCan see in a limited 360 degree FoV, granting Immunity to Critical Hits",
             "id": "advancedRacialClassesNephilimAsura",
-            "image": "https://cdn.imgchest.com/files/efc180d85913.jpeg",
+            "image": "https://cdn.imgchest.com/files/7da9edf1c7e5.jpeg",
             "prerequisites": "advancedRacialClassesNephilimTitan",
             "costOptions": [
               {
@@ -3252,13 +3252,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/70f1367b13fc.webp"
+            "image": "https://cdn.imgchest.com/files/39f769de9e67.webp"
           },
           {
             "label": "Old One",
             "description": "Choose one spell school to specialize in, you cast spells from that school at halved Mana cost\n\nBeing Detected can afflict Targets with Fear, Despair, or Revulsion",
             "id": "advancedRacialClassesBrainEatersOldOne",
-            "image": "https://cdn.imgchest.com/files/bfabeac3664e.jpeg",
+            "image": "https://cdn.imgchest.com/files/5f81c0c7a113.jpeg",
             "prerequisites": "advancedRacialClassesBrainEatersEnlightenedOne",
             "costOptions": [
               {
@@ -3287,13 +3287,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/6e6af2fdfd7a.jpeg"
+            "image": "https://cdn.imgchest.com/files/029a318010db.jpeg"
           },
           {
             "label": "Souldrinker",
             "description": "Can Perform an Action to drain Vitality and Mana on touch\n\nCan briefly edit an NPC's combat settings through touch",
             "id": "advancedRacialClassesBrainEatersSouldrinker",
-            "image": "https://cdn.imgchest.com/files/08f841099618.jpeg",
+            "image": "https://cdn.imgchest.com/files/09bfa7188bc0.jpeg",
             "prerequisites": "advancedRacialClassesBrainEatersMindflayer",
             "costOptions": [
               {
@@ -3309,7 +3309,7 @@
             "label": "Deep One",
             "description": "Gain +50% Resistance (Immunity) to Dark Elemental damage, but gain -25% weakness to Light\n\nCan breathe Underwater indefinitely, and are Immune to Deep Underwater Environment Status Effects.",
             "id": "advancedRacialClassesBrainEatersDeepOne",
-            "image": "https://cdn.imgchest.com/files/274ef6e94afb.jpeg",
+            "image": "https://cdn.imgchest.com/files/23b5e076958f.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -3335,7 +3335,7 @@
             "label": "Ascendant",
             "description": "+50% Resistance (Immunity) to Bloodline's Energy type, damage taken of Bloodline's energy gets converted into Vitality\n\nCan sprout Wings and can fly as easily as running\n\nPossess scales as strong as Medium Armor",
             "id": "advancedRacialClassesDragonoidsAscendant",
-            "image": "https://cdn.imgchest.com/files/1657471dac43.jpeg",
+            "image": "https://cdn.imgchest.com/files/cf878c7bcef8.webp",
             "costOptions": [
               {
                 "cost": {
@@ -3379,7 +3379,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/acd0bba090af.jpeg"
+            "image": "https://cdn.imgchest.com/files/b40382d5501d.jpeg"
           },
           {
             "label": "Angel-Blood",
@@ -3411,7 +3411,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/468aec3bbfdf.jpeg",
+            "image": "https://cdn.imgchest.com/files/524569d1c9e2.jpeg",
             "prerequisites": "advancedRacialClassesDragonoidsAscendant"
           },
           {
@@ -3444,7 +3444,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/af4f7eb2a9ac.jpeg",
+            "image": "https://cdn.imgchest.com/files/5eafe084984f.jpeg",
             "prerequisites": "advancedRacialClassesDragonoidsAscendant"
           }
         ],
@@ -3468,7 +3468,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/4907d1566af3.webp",
+            "image": "https://cdn.imgchest.com/files/d332dd1ae390.webp",
             "prerequisites": "raceHeteromorphArthropod"
           },
           {
@@ -3536,7 +3536,7 @@
             "conflictsWith": [
               "advancedRacialClassesArthropodsArachnid"
             ],
-            "image": "https://cdn.imgchest.com/files/62fcf7ebd31d.jpeg",
+            "image": "https://cdn.imgchest.com/files/44357e2198bf.jpeg",
             "prerequisites": "raceHeteromorphArthropod"
           },
           {
@@ -3596,7 +3596,7 @@
               }
             ],
             "prerequisites": "advancedRacialClassesArthropodsCrustacean",
-            "image": "https://cdn.imgchest.com/files/cb91eedbab45.jpeg"
+            "image": "https://cdn.imgchest.com/files/ccff81497780.jpeg"
           },
           {
             "label": "Dictyopterran",
@@ -3632,7 +3632,7 @@
               }
             ],
             "prerequisites": "advancedRacialClassesArthropodsDictyopterran",
-            "image": "https://cdn.imgchest.com/files/249b8b27e8e9.jpeg"
+            "image": "https://cdn.imgchest.com/files/163424826889.jpeg"
           },
           {
             "label": "Roach",
@@ -3656,7 +3656,7 @@
                 "retroactive": true
               }
             ],
-            "image": "https://cdn.imgchest.com/files/19a0377c4b70.jpeg",
+            "image": "https://cdn.imgchest.com/files/42341e7e06da.jpeg",
             "prerequisites": "advancedRacialClassesArthropodsDictyopterran"
           },
           {
@@ -3673,7 +3673,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/cd68a6a32113.jpeg"
+            "image": "https://cdn.imgchest.com/files/30799c6035cb.jpeg"
           },
           {
             "label": "Hymenopterran",
@@ -3688,7 +3688,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/527cfbd8c2cf.jpeg",
+            "image": "https://cdn.imgchest.com/files/08edcf987f09.jpeg",
             "conflictsWith": [
               "advancedRacialClassesArthropodsArachnid",
               "advancedRacialClassesArthropodsDictyopterran"
@@ -3718,7 +3718,7 @@
                 "retroactive": true
               }
             ],
-            "image": "https://cdn.imgchest.com/files/7c0c9fba9e62.png"
+            "image": "https://cdn.imgchest.com/files/46021e7a921d.png"
           },
           {
             "label": "Wasp",
@@ -3740,7 +3740,7 @@
             "label": "Bee ",
             "description": "It's twice as hard for a Grappled Target to escape once Grappled\n\nCan create a honey-like substance that acts as a strong healing potion when consumed",
             "id": "advancedRacialClassesArthropodsBee",
-            "image": "https://cdn.imgchest.com/files/c9c1b209cdf1.jpeg",
+            "image": "https://cdn.imgchest.com/files/4c49b221d3da.jpeg",
             "prerequisites": "advancedRacialClassesArthropodsHymenopterran",
             "costOptions": [
               {
@@ -3756,7 +3756,7 @@
             "label": "Cricket ",
             "description": "Have an additional pair of arms, as such can dual-wield on the same side of arms\n\nExoskeleton is as strong as Light Armor\n\nCan Jump up to five times higher by preparing for a moment",
             "id": "advancedRacialClassesArthropodsCricket",
-            "image": "https://cdn.imgchest.com/files/6ca4cae73f03.webp",
+            "image": "https://cdn.imgchest.com/files/09c5fa60e9a1.webp",
             "costOptions": [
               {
                 "cost": {
@@ -3779,7 +3779,7 @@
             "description": "Have Wings and can fly as easily as running\n\nDeal 50% increased damage when attacking while jumping or flying",
             "id": "advancedRacialClassesArthropodsGrasshopper",
             "prerequisites": "advancedRacialClassesArthropodsCricket",
-            "image": "https://cdn.imgchest.com/files/2be0efe754f8.jpeg",
+            "image": "https://cdn.imgchest.com/files/b5ba4ad11368.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -3804,7 +3804,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/5d2e074c1761.jpeg"
+            "image": "https://cdn.imgchest.com/files/9ac7f2544c3f.jpeg"
           },
           {
             "label": "Locust",
@@ -3835,7 +3835,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/10f6aeafb339.jpeg",
+            "image": "https://cdn.imgchest.com/files/073fd9a3fea8.jpeg",
             "conflictsWith": [
               "advancedRacialClassesArthropodsArachnid",
               "advancedRacialClassesArthropodsCrustacean",
@@ -3869,7 +3869,7 @@
                 "retroactive": true
               }
             ],
-            "image": "https://cdn.imgchest.com/files/8907e02bdb79.jpeg"
+            "image": "https://cdn.imgchest.com/files/3228ee1c6c6e.jpeg"
           },
           {
             "label": "Goliath",
@@ -3941,7 +3941,7 @@
                 "value": 50
               }
             ],
-            "image": "https://cdn.imgchest.com/files/f9b2354508c1.jpeg"
+            "image": "https://cdn.imgchest.com/files/6ccea316f9b9.jpeg"
           },
           {
             "label": "Damselfly",
@@ -3957,13 +3957,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/b0467d960013.jpeg"
+            "image": "https://cdn.imgchest.com/files/91e391cbfa96.jpeg"
           },
           {
             "label": "Fly",
             "description": "Have Wings and can fly as easily as running\n\nExoskeleton is as strong as Light Armor\n\nWhile flying you are 25% harder to hit with Ranged attacks and \"Ray\"-type spells",
             "id": "advancedRacialClassesArthropodsFly",
-            "image": "https://cdn.imgchest.com/files/cf64f085de3f.webp",
+            "image": "https://cdn.imgchest.com/files/3c27fab0c68b.webp",
             "costOptions": [
               {
                 "cost": {
@@ -3999,7 +3999,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/d2ab9aeb9def.jpeg",
+            "image": "https://cdn.imgchest.com/files/40bb9f04d767.jpeg",
             "prerequisites": "advancedRacialClassesArthropodsFly"
           },
           {
@@ -4033,7 +4033,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/699dbceac0f1.jpeg"
+            "image": "https://cdn.imgchest.com/files/e01ab178e18c.jpeg"
           },
           {
             "label": "Mosquito",
@@ -4073,7 +4073,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/603c6230282f.png",
+            "image": "https://cdn.imgchest.com/files/18863f0b49e9.png",
             "prerequisites": "raceHeteromorphVermes"
           },
           {
@@ -4107,7 +4107,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/095f184d6ff6.jpeg",
+            "image": "https://cdn.imgchest.com/files/cbdceddc82ec.jpeg",
             "conflictsWith": [
               "advancedRacialClassesVermesLeech"
             ],
@@ -4126,7 +4126,7 @@
                 "retroactive": true
               }
             ],
-            "image": "https://cdn.imgchest.com/files/34ba7fb5c086.jpeg",
+            "image": "https://cdn.imgchest.com/files/6e69c90bb6db.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -4177,7 +4177,7 @@
               }
             ],
             "prerequisites": "advancedRacialClassesRopersHerroper",
-            "image": "https://cdn.imgchest.com/files/9be480f64123.jpeg"
+            "image": "https://cdn.imgchest.com/files/705e2d121444.jpeg"
           }
         ],
         "subcategories": []
@@ -4202,13 +4202,13 @@
               }
             ],
             "prerequisites": "raceHeteromorphDoppelgangerCaster || raceHeteromorphDoppelgangerMartial",
-            "image": "https://cdn.imgchest.com/files/d36e3be64480.jpeg"
+            "image": "https://cdn.imgchest.com/files/1ad1eb53ca08.jpeg"
           },
           {
             "label": "Changeling",
             "description": "Alternate forms can now be any Humanoid, Demi-Humanoid, or Heteromorphic Races\n\nCan assume the form of any Creature for a short time, Stats and Resistances are changed to that of new form",
             "id": "advancedRacialClassesDoppelgangerChangeling",
-            "image": "https://cdn.imgchest.com/files/d697f864d425.jpeg",
+            "image": "https://cdn.imgchest.com/files/990bb53ba109.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -4224,7 +4224,7 @@
             "label": "Mimic",
             "description": "Can assume the form an inanimate Objects not bigger than oneself\n\nWhile in the form of an Object and motionless you are Invisible to Perception passive Detection",
             "id": "advancedRacialClassesDoppelgangerMimic",
-            "image": "https://cdn.imgchest.com/files/bafa81016f2f.png",
+            "image": "https://cdn.imgchest.com/files/562fc0d3df5f.png",
             "prerequisites": "advancedRacialClassesRopersHerroper || advancedRacialClassesDoppelgangerGreaterDoppelganger",
             "costOptions": [
               {
@@ -4279,7 +4279,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/7d451b66f113.png"
+            "image": "https://cdn.imgchest.com/files/d2f29f97a185.png"
           },
           {
             "label": "Shambling Moss",
@@ -4294,7 +4294,7 @@
                 "retroactive": true
               }
             ],
-            "image": "https://cdn.imgchest.com/files/fb6bce3bc912.webp",
+            "image": "https://cdn.imgchest.com/files/dfff83a58bdf.webp",
             "costOptions": [
               {
                 "cost": {
@@ -4311,7 +4311,7 @@
             "label": "Lurker",
             "description": "While remaining motionless in Forest or Swampland Environment become Invisible to Perception passive Detection\n\nWhile remaining motionless in Forest or Swampland Environment Mana Regeneration is Enhanced",
             "id": "advancedRacialClassesPlanterransLurker",
-            "image": "https://cdn.imgchest.com/files/49c0312c2d8d.jpeg",
+            "image": "https://cdn.imgchest.com/files/0e619ee07571.jpeg",
             "prerequisites": "advancedRacialClassesPlanterransShamblingMoss",
             "costOptions": [
               {
@@ -4338,7 +4338,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/d58d11c6e8e1.jpeg",
+            "image": "https://cdn.imgchest.com/files/f2be196f5da7.jpeg",
             "conflictsWith": [
               "advancedRacialClassesPlanterransShamblingMoss",
               "advancedRacialClassesPlanterransDeathVine"
@@ -4358,7 +4358,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/9535eeedaf11.jpeg"
+            "image": "https://cdn.imgchest.com/files/14da64a9f962.jpeg"
           },
           {
             "label": "Alraune",
@@ -4395,7 +4395,7 @@
               }
             ],
             "prerequisites": "advancedRacialClassesPlanterransAlraune",
-            "image": "https://cdn.imgchest.com/files/ab4521f841ed.jpeg"
+            "image": "https://cdn.imgchest.com/files/5c3d35f949c1.jpeg"
           },
           {
             "label": "Treant",
@@ -4471,7 +4471,7 @@
             "description": "While remaining motionless in Forest or Swampland Environment Mana Regeneration is Enhanced\n\nCan emit an Aura that inflicts random Mental Status Effects on Targets, once an hour\n\nCan emit an Aura that inflicts Poison DoT on Targets",
             "id": "advancedRacialClassesMyconidsPuffball",
             "prerequisites": "raceHeteromorphMyconid",
-            "image": "https://cdn.imgchest.com/files/61fb450620ac.webp",
+            "image": "https://cdn.imgchest.com/files/3438cf5aa3d1.webp",
             "costOptions": [
               {
                 "cost": {
@@ -4486,7 +4486,7 @@
             "label": "Stinkball",
             "description": "While remaining motionless in Forest or Swampland Environment Mana Regenerates twice as fast\n\nAoE attacks deal 50% increased damage and last longer",
             "id": "advancedRacialClassesMyconidsStinkball",
-            "image": "https://cdn.imgchest.com/files/eecabb5e8971.jpeg",
+            "image": "https://cdn.imgchest.com/files/38264ac2b235.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -4553,7 +4553,7 @@
                 "retroactive": true
               }
             ],
-            "image": "https://cdn.imgchest.com/files/101440922984.jpeg",
+            "image": "https://cdn.imgchest.com/files/72b32e412d5a.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -4611,7 +4611,7 @@
             "label": "Void Jelly",
             "description": "Gain +100% Resistance (Immunity) to Dark Elemental damage, but gain -100% weakness to Light\n\nSeparate Inventory is expanded, it is now a large Inventory instead of a small Inventory",
             "id": "advancedRacialClassesSlimesVoidJelly",
-            "image": "https://cdn.imgchest.com/files/6952f426b0dd.jpeg",
+            "image": "https://cdn.imgchest.com/files/95abb3af3a8a.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -4639,7 +4639,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/2cf389628e8e.webp",
+            "image": "https://cdn.imgchest.com/files/616c64435f83.webp",
             "conflictsWith": [
               "advancedRacialClassesSlimesBlackOoze"
             ],
@@ -4683,7 +4683,7 @@
             "label": "Red Ooze",
             "description": "Choose between Heat, Cold, Acid, Electricity, or Sonic, gain +50% Resistance to chosen element\n\nPossess Natural Weapons that deal chosen Elemental damage\n\nCan rapidly Regenerate lost limbs, as such Constitution is considered 2x higher",
             "id": "advancedRacialClassesSlimesRedOoze",
-            "image": "https://cdn.imgchest.com/files/d6279245a8cb.png",
+            "image": "https://cdn.imgchest.com/files/8ad06478641b.png",
             "sliderModifiers": [
               {
                 "type": "add",
@@ -4725,7 +4725,7 @@
             "description": "Gain additional +25% Resistance to chosen element, and damage taken from it gets converted into Vitality\n\nCan breathe Underwater indefinitely and see in Complete Darkness",
             "id": "advancedRacialClassesSlimesAbyssalJelly",
             "prerequisites": "advancedRacialClassesSlimesRedOoze",
-            "image": "https://cdn.imgchest.com/files/bb45a0c34ca7.webp",
+            "image": "https://cdn.imgchest.com/files/ec849d756e07.webp",
             "sliderModifiers": [
               {
                 "type": "add",
@@ -4755,7 +4755,7 @@
             "label": "Infernal Jelly",
             "description": "Gain +50% Resistance to Dark damage, and damage taken from it gets converted into Vitality\n\nAre Immune to Poison DoT and Bleed DoT",
             "id": "advancedRacialClassesSlimesInfernalJelly",
-            "image": "https://cdn.imgchest.com/files/be99ed2b2a50.jpeg",
+            "image": "https://cdn.imgchest.com/files/c3801806430c.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -4781,7 +4781,7 @@
             "description": "Know how to use Ranged Weaponry\n\nCan use Ranged attacks to inflict Sleep or Confusion on Targets\n\nKnow how to Sneak attack to deal increased damage to Targets who have not Detected them",
             "id": "advancedRacialClassesFairiesSprite",
             "prerequisites": "raceHeteromorphFairy",
-            "image": "https://cdn.imgchest.com/files/a1d8778bffb5.webp",
+            "image": "https://cdn.imgchest.com/files/77da799847db.webp",
             "costOptions": [
               {
                 "cost": {
@@ -4808,7 +4808,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/43f899549562.jpeg",
+            "image": "https://cdn.imgchest.com/files/852d26bee257.jpeg",
             "prerequisites": "raceHeteromorphFairy"
           },
           {
@@ -4868,7 +4868,7 @@
                 "retroactive": true
               }
             ],
-            "image": "https://cdn.imgchest.com/files/2ffbfd2cc7b1.jpeg",
+            "image": "https://cdn.imgchest.com/files/34ef65d740f1.jpeg",
             "prerequisites": "raceHeteromorphFairy"
           },
           {
@@ -4885,7 +4885,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/95b0dbd58b4e.jpeg"
+            "image": "https://cdn.imgchest.com/files/7a7a4cd8866c.jpeg"
           }
         ],
         "subcategories": []
@@ -4899,7 +4899,7 @@
             "label": "Siren",
             "description": "Can Perform a lengthy cast time to cast a spell at halved Mana cost\n\nTargets that hear a Siren's Singing can be afflicted with Sleep, Charm, or Despair\n\nGain a bonus to all non-combat interactions with NPCs",
             "id": "advancedRacialClassesNymphSiren",
-            "image": "https://cdn.imgchest.com/files/ab2dcebe6a93.jpeg",
+            "image": "https://cdn.imgchest.com/files/428c832b95b1.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -4925,14 +4925,14 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/a1ac6c48221d.jpeg",
+            "image": "https://cdn.imgchest.com/files/4881a992edae.jpeg",
             "prerequisites": "advancedRacialClassesNymphSiren && Swim 20+"
           },
           {
             "label": "Leanan Sidhe",
             "description": "Can assume a Humanoid or Demi-Humanoid alternate form\n\nCan emit an Aura that increases Skill success chance of nearby allies\n\nGain a bonus to all non-combat interactions with NPCs",
             "id": "advancedRacialClassesNymphLeananSidhe",
-            "image": "https://cdn.imgchest.com/files/1ac98183ac50.jpeg",
+            "image": "https://cdn.imgchest.com/files/5b1dbeb8f368.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -4948,7 +4948,7 @@
             "label": "Satyr",
             "description": "Have an additional chance to Knock Out, Stagger or Stun Targets when attacking using Natural Weapons\n\nWhen Playing an Instrument: Mana Regenerates faster, and are 50% harder to Knock Out or Stagger",
             "id": "advancedRacialClassesNymphSatyr",
-            "image": "https://cdn.imgchest.com/files/abd9514866c4.jpeg",
+            "image": "https://cdn.imgchest.com/files/2654d9723175.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -4981,7 +4981,7 @@
             "label": "Echidna",
             "description": "Targets who share a gaze can be alternatively afflicted with Charm, or Fascination\n\n Can Perform a lengthy cast time to cast Spells that summon NPCs at halved Mana cost",
             "id": "advancedRacialClassesNymphEchidna",
-            "image": "https://cdn.imgchest.com/files/a476f0f9d04a.jpeg",
+            "image": "https://cdn.imgchest.com/files/6526f346b3e5.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -5015,7 +5015,7 @@
               }
             ],
             "prerequisites": "raceHeteromorphLycanthrope",
-            "image": "https://cdn.imgchest.com/files/bebaa41ffd77.jpeg"
+            "image": "https://cdn.imgchest.com/files/e42778e62ad1.jpeg"
           },
           {
             "label": "Cerberusthrope",
@@ -5056,7 +5056,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/2072197c9c3f.jpeg"
+            "image": "https://cdn.imgchest.com/files/f3978f5f763a.jpeg"
           },
           {
             "label": "Entite",
@@ -5097,13 +5097,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/96721206a45e.png"
+            "image": "https://cdn.imgchest.com/files/2d0dfadb0fb5.png"
           },
           {
             "label": "Effigy Golem",
             "description": "Alive Humanoid base material gives more Vitality when absorbed\n\nAre Immune to Heat, can convert damage taken from Heat into Vitality or Mana",
             "id": "advancedRacialClassesAwakenedGolemsEffigyGolem",
-            "image": "https://cdn.imgchest.com/files/fc8f53ba89a2.png",
+            "image": "https://cdn.imgchest.com/files/1a13741ef92e.png",
             "prerequisites": "advancedRacialClassesAwakenedGolemsFleshGolem",
             "costOptions": [
               {
@@ -5133,7 +5133,7 @@
             "conflictsWith": [
               "advancedRacialClassesAwakenedGolemsFleshGolem"
             ],
-            "image": "https://cdn.imgchest.com/files/e6daf87f38be.jpeg"
+            "image": "https://cdn.imgchest.com/files/05910e868a59.jpeg"
           },
           {
             "label": "Clockwork Golem",
@@ -5150,14 +5150,14 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/72925091e036.png",
+            "image": "https://cdn.imgchest.com/files/56e99f4bff4f.png",
             "prerequisites": "advancedRacialClassesAwakenedGolemsMetalGolem"
           },
           {
             "label": "Mineral Golem ",
             "description": "Choose either Quartz or Stone as base material\n\nCan manifest spells anywhere on body, using 360 degree FoV\n\nCan remotely control objects made of base material within sight, including severed limbs (like telekinesis)\n\nCast spells 50% faster",
             "id": "advancedRacialClassesAwakenedGolemsMineralGolem",
-            "image": "https://cdn.imgchest.com/files/3d6acb554dc4.jpeg",
+            "image": "https://cdn.imgchest.com/files/259ccda16ae9.jpeg",
             "prerequisites": "raceHeteromorphClayGolem",
             "costOptions": [
               {
@@ -5177,7 +5177,7 @@
             "label": "Gem Golem",
             "description": "Precious stone base material gives more Vitality when absorbed\n\nAre Immune to Acid, can convert damage taken from Acid into Vitality or Mana",
             "id": "advancedRacialClassesAwakenedGolemsGemGolem",
-            "image": "https://cdn.imgchest.com/files/26d311b08d4f.jpeg",
+            "image": "https://cdn.imgchest.com/files/61ebdec2bde8.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -5202,7 +5202,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/e193cde42f21.jpeg",
+            "image": "https://cdn.imgchest.com/files/15493953482d.jpeg",
             "prerequisites": "\"Caloric Stone\" 1+ && (raceHeteromorphWoodGolem || raceHeteromorphCopperGolem || raceHeteromorphClayGolem)"
           }
         ],
@@ -5217,7 +5217,7 @@
             "label": "Lich",
             "description": "Have Arcane Spellcasting (CHA)\n\nSpecialized in the Necromancy Spell School, and can cast Necromancy Spells at halved Mana cost\n\nCan emit an Aura to inflict Fear, Panic, or Despair on nearby Targets",
             "id": "advancedRacialClassesUndeadLich",
-            "image": "https://cdn.imgchest.com/files/857acd58cd6a.jpeg",
+            "image": "https://cdn.imgchest.com/files/c9969c15a2b8.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -5243,7 +5243,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/78d222fc39bc.jpeg"
+            "image": "https://cdn.imgchest.com/files/551959f17104.jpeg"
           },
           {
             "label": "Overlord",
@@ -5346,13 +5346,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/7028eeb93a65.jpeg"
+            "image": "https://cdn.imgchest.com/files/4f5918e46935.jpeg"
           },
           {
             "label": "Daywalker",
             "description": "Reverse Light and Dark Resistances, but you are still damaged by Positive Energy and healed by Negative energy\n\nCan assume an alternate appearance in order to appear as a Living Humanoid",
             "id": "advancedRacialClassesUndeadDaywalker",
-            "image": "https://cdn.imgchest.com/files/3e889b83668f.jpeg",
+            "image": "https://cdn.imgchest.com/files/1a0db2352528.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -5370,7 +5370,7 @@
             "description": "Are Immune to Cold, but -50% weak to Acid\n\nCan devour a recently slain Humanoid NPC to restore Vitality and boost Attributes for a short time: +4/2/1 to three highest Attributes the slain Humanoid possessed, doesn't stack",
             "id": "advancedRacialClassesUndeadWendigo",
             "prerequisites": "advancedRacialClassesUndeadVampire",
-            "image": "https://cdn.imgchest.com/files/378e91f0eeb0.png",
+            "image": "https://cdn.imgchest.com/files/d96a33ba9809.png",
             "costOptions": [
               {
                 "cost": {
@@ -5400,7 +5400,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/4bd5db9e3154.jpeg"
+            "image": "https://cdn.imgchest.com/files/9c5cc302a501.jpeg"
           },
           {
             "label": "Draugr",
@@ -5417,7 +5417,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/ca7ccb636bc5.jpeg"
+            "image": "https://cdn.imgchest.com/files/d30db4379da1.jpeg"
           },
           {
             "label": "Revenant",
@@ -5456,7 +5456,7 @@
             "label": "Ghost",
             "description": "Base appearance is now Ethereal\n* Cannot be harmed by Physical damage, and can walk through most walls and obstacles, but are still affected by magic effects and magic damage, including magic weapons\n\nCan turn Invisible once every 8 hours\n\nPossess Natural telekinesis",
             "id": "advancedRacialClassesUndeadGhost",
-            "image": "https://cdn.imgchest.com/files/d9795a7a52c1.jpeg",
+            "image": "https://cdn.imgchest.com/files/831d8f6f25ef.jpeg",
             "conflictsWith": [
               "advancedRacialClassesUndeadLich",
               "advancedRacialClassesUndeadVampire",
@@ -5477,7 +5477,7 @@
             "label": "Wraith",
             "description": "Can assume an alternate Physical form\n\nCan Perform an Action to absorb Vitality from a Target",
             "id": "advancedRacialClassesUndeadWraith",
-            "image": "https://cdn.imgchest.com/files/c3bf0a340fc6.jpeg",
+            "image": "https://cdn.imgchest.com/files/d52b54920bce.jpeg",
             "prerequisites": "advancedRacialClassesUndeadGhost",
             "costOptions": [
               {
@@ -5510,7 +5510,7 @@
             "label": "Banshee",
             "description": "Can scream to deal Sonic Elemental damage in an AoE around yourself, once every 4 hours\n\nCan scream to inflict a Target with Panic, Fear, or Despair Mental Status Effects",
             "id": "advancedRacialClassesUndeadBanshee",
-            "image": "https://cdn.imgchest.com/files/bfcde0cdc41f.jpeg",
+            "image": "https://cdn.imgchest.com/files/64045e41ab32.jpeg",
             "prerequisites": "advancedRacialClassesUndeadGhost",
             "costOptions": [
               {
@@ -5548,7 +5548,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/dc9d95d82463.png"
+            "image": "https://cdn.imgchest.com/files/9e36af4d866c.png"
           },
           {
             "label": "Apprentice",
@@ -5563,7 +5563,7 @@
               }
             ],
             "prerequisites": "introLevelStarterMode || introLevelSampleMode",
-            "image": "https://cdn.imgchest.com/files/f4cbb0b0435f.jpeg"
+            "image": "https://cdn.imgchest.com/files/f0183ba0b714.jpeg"
           },
           {
             "label": "Boxer",
@@ -5578,13 +5578,13 @@
               }
             ],
             "prerequisites": "Strength >=13 && Constitution >= 13",
-            "image": "https://cdn.imgchest.com/files/e7b2009d6506.jpeg"
+            "image": "https://cdn.imgchest.com/files/b91f572cd124.jpeg"
           },
           {
             "label": "Wrestler",
             "description": "Know how to use Unarmed Strikes lethally\n\nGrappling has a 25% Improved success chance and it is 50% harder for a Grappled Target to escape\n\nDeal increased damage when Grappling Targets\n\nCan Perform an attack Action while Grappling a Target to inflict Blind, Silence, or Sleep",
             "id": "jobClassesBaseJobClassesWrestler",
-            "image": "https://cdn.imgchest.com/files/bca176f9409d.jpeg",
+            "image": "https://cdn.imgchest.com/files/90a4e2d81ad0.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -5623,13 +5623,13 @@
               }
             ],
             "prerequisites": "Strength >=11 && Constitution >= 11",
-            "image": "https://cdn.imgchest.com/files/acfb3655fe59.jpeg"
+            "image": "https://cdn.imgchest.com/files/b926fcb05326.jpeg"
           },
           {
             "label": "Fighter",
             "description": "Know how to used Martial Weaponry (notably Swords and Axes) and Unarmed Strikes\n  \nAre aware of attempts to inflict Mental Status Effects, and are Immune to Mental Status Effects\n  \nStamina costs for Physical Action Commands are halved\n  \nCan Perform an attack Action to Stun or Slow a Target\n",
             "id": "jobClassesBaseJobClassesFighter",
-            "image": "https://cdn.imgchest.com/files/9761a0011d07.jpeg",
+            "image": "https://cdn.imgchest.com/files/0d61bdc6aa87.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -5653,7 +5653,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/8f08ae717917.jpeg"
+            "image": "https://cdn.imgchest.com/files/79d4e131b9f5.jpeg"
           },
           {
             "label": "Gunner ",
@@ -5700,7 +5700,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/7377fe38581c.png"
+            "image": "https://cdn.imgchest.com/files/56c02ab33f29.png"
           },
           {
             "label": "Samurai",
@@ -5715,7 +5715,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/488c9ca1f36d.jpeg"
+            "image": "https://cdn.imgchest.com/files/235591c8b6a3.jpeg"
           },
           {
             "label": "Rogue",
@@ -5746,7 +5746,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/9116ca294c45.jpeg"
+            "image": "https://cdn.imgchest.com/files/6ab46e0fe5a8.jpeg"
           },
           {
             "label": "Weapon-Thrower",
@@ -5761,7 +5761,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/64c26fb9e961.jpeg"
+            "image": "https://cdn.imgchest.com/files/4d1ce4bf1b87.jpeg"
           },
           {
             "label": "Cavalier ",
@@ -5791,7 +5791,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/e78d791bf4c3.jpeg"
+            "image": "https://cdn.imgchest.com/files/ab361fd391bf.jpeg"
           },
           {
             "label": "Defender",
@@ -5805,14 +5805,14 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/f6124862a5dc.jpeg",
+            "image": "https://cdn.imgchest.com/files/67a57ee418ef.jpeg",
             "prerequisites": "Strength 13+ || Dexterity 13+"
           },
           {
             "label": "Shieldbearer",
             "description": "  Know how to use Martial Weaponry (notably Greatshields) and can dual-wield shields\n\n  While defending using a Shield: are 50% harder to Knock Out or Stagger per Shield\n\n  While remaining motionless when defending using a Shield: Gain a bonus to Armor rating that scales with Strength\n\n  While defending using a Shield: Unaffected by any Action or Effect that would bypass their defense",
             "id": "jobClassesBaseJobClassesShieldbearer",
-            "image": "https://cdn.imgchest.com/files/508c201aa09b.jpeg",
+            "image": "https://cdn.imgchest.com/files/50a9e44054a5.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -5868,14 +5868,14 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/7a9532e3ba68.jpeg"
+            "image": "https://cdn.imgchest.com/files/98ca0ddf1fb2.jpeg"
           },
           {
             "label": "Shaman",
             "description": "  Know how to use Unarmed Strikes lethally\n\n  Have Nature Spellcasting (CON)\n\n  Are Immune to Bleed DoTs, as such Physical damage taken is considered non-lethal\n\n  Can Perform an attack Action to inflict Sap DoT or Slow on a Target",
             "id": "jobClassesBaseJobClassesShaman",
             "prerequisites": "Constitution 13+ && Medicine 15+",
-            "image": "https://cdn.imgchest.com/files/e28f0046dc04.jpeg",
+            "image": "https://cdn.imgchest.com/files/9aa8eacfed86.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -5900,7 +5900,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/a1b87b7d6bbb.jpeg"
+            "image": "https://cdn.imgchest.com/files/5b9cae2070c9.jpeg"
           },
           {
             "label": "Bard",
@@ -5916,7 +5916,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/3d40ae5906a1.jpeg"
+            "image": "https://cdn.imgchest.com/files/2fa6881212e7.jpeg"
           },
           {
             "label": "Druid",
@@ -5932,7 +5932,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/94d2ad50b919.jpeg"
+            "image": "https://cdn.imgchest.com/files/1628e501a92e.jpeg"
           },
           {
             "label": "Cleric ",
@@ -5948,7 +5948,7 @@
               }
             ],
             "prerequisites": "Wisdom 13+ && Insight 15+",
-            "image": "https://cdn.imgchest.com/files/a0fade0035e3.jpeg"
+            "image": "https://cdn.imgchest.com/files/f640a6becbc0.jpeg"
           },
           {
             "label": "Priest",
@@ -5994,7 +5994,7 @@
                 "value": 50
               }
             ],
-            "image": "https://cdn.imgchest.com/files/39b9e42410f7.jpeg"
+            "image": "https://cdn.imgchest.com/files/b1c505357fe1.jpeg"
           },
           {
             "label": "Sorcerer",
@@ -6009,13 +6009,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/01d172c09e1f.jpeg"
+            "image": "https://cdn.imgchest.com/files/cd51d6aeabc3.jpeg"
           },
           {
             "label": "Warlock",
             "description": "  Have Arcane Spellcasting (CHA)\n\n  Can cast Evil-Karma Spells at halved Mana cost and gain +75% Dark Resistance\n\n  Can issue simple commands to Evil-Karma NPCs\n\n  Can sign a Blood Contract with a Heteromorphic Patron, gain their race's First listed ability.\n* Contract can be with another Player, in that case it must include terms endearing yourself to them.\n    For example, you might have to Join their Guild, Perform a quest for them, or even be forced to become \n    their servant, among other possibilities\n",
             "id": "jobClassesBaseJobClassesWarlock",
-            "image": "https://cdn.imgchest.com/files/2d1316cc8665.jpeg",
+            "image": "https://cdn.imgchest.com/files/dd980c3832f3.jpeg",
             "prerequisites": "subcategory(\"Race > Humanoid\")  && Charisma 11+",
             "costOptions": [
               {
@@ -6040,7 +6040,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/9ea3422a6618.jpeg"
+            "image": "https://cdn.imgchest.com/files/3113ff2db79a.jpeg"
           }
         ],
         "subcategories": [],
@@ -6071,7 +6071,7 @@
               }
             ],
             "prerequisites": "(jobClassesBaseJobClassesBarbarian || jobClassesDemiHumanoidEvolutionsOgre) && Constitution 15+",
-            "image": "https://cdn.imgchest.com/files/6292b265e5b5.jpeg"
+            "image": "https://cdn.imgchest.com/files/e2f49e679d66.jpeg"
           },
           {
             "label": "Knight",
@@ -6085,7 +6085,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/e4728e615b25.jpeg",
+            "image": "https://cdn.imgchest.com/files/448f60c8cdb3.jpeg",
             "prerequisites": "group(\"martialWeaponry\")"
           },
           {
@@ -6130,7 +6130,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/a7d0b45f2641.jpeg",
+            "image": "https://cdn.imgchest.com/files/c472cbc21b8a.jpeg",
             "prerequisites": "group(\"martialWeaponry\")"
           },
           {
@@ -6145,14 +6145,14 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/b48320b47873.jpeg",
+            "image": "https://cdn.imgchest.com/files/ecbb95f105c9.jpeg",
             "prerequisites": "group(\"martialWeaponry\") || group(\"rangedWeaponry\")"
           },
           {
             "label": "Sword Saint ",
             "description": "  Primary Weapon cannot be stolen, forcefully unequipped and is not lost upon death\n\n  All melee Weaponry equipped are considered magic weapons\n\n  Can create a special ability that can only be performed/used while wielding a specific weapon type\n",
             "id": "jobClassesAdvancedJobClassesSwordSaint",
-            "image": "https://cdn.imgchest.com/files/3b9c9720f362.jpeg",
+            "image": "https://cdn.imgchest.com/files/17cfdcd8cce8.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6182,7 +6182,7 @@
             "label": "Blade Dancer",
             "description": "  Fight with a graceful dance-like fighting style, and as such your evade is enhanced, and your chance to land multiple hits is increased the closer you are to a Target\n\n  Stamina costs for Performing Physical Action Commands are 25% lower\n\n  Can Perform an attack Action to hit multiple times with a single attack\n",
             "id": "jobClassesAdvancedJobClassesBladeDancer",
-            "image": "https://cdn.imgchest.com/files/363d9660939f.jpeg",
+            "image": "https://cdn.imgchest.com/files/e34bcaafe8b4.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6211,7 +6211,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/c20ac7d3830c.jpeg",
+            "image": "https://cdn.imgchest.com/files/10550c99d312.jpeg",
             "prerequisites": "Flight 30+ && (group(\"wings\")  || group(\"supernaturalFlight\"))"
           },
           {
@@ -6226,14 +6226,14 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/060a2b8b6ad7.jpeg",
+            "image": "https://cdn.imgchest.com/files/a95a78836788.jpeg",
             "prerequisites": "Flight 30+ && group(\"wings\")"
           },
           {
             "label": "Modgudr",
             "description": "  Have Wings (can Fly) permanently, and your wings are durable enough to be used defensively (like a Shield)\n\n  Spell Mana Cost is no longer doubled and Mana Pool maximum is increased by 25%\n\n  Stamina costs for Movement and defensive Actions are halved\n",
             "id": "jobClassesAdvancedJobClassesModgudr",
-            "image": "https://cdn.imgchest.com/files/b49e92fdac56.jpeg",
+            "image": "https://cdn.imgchest.com/files/aa3a22cd953c.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6249,7 +6249,7 @@
             "label": "Templar",
             "description": "  Allies can Understand your words regardless of battlefield conditions\n\n  Are Immune to Mental Status Effects\n\n  Can Perform an attack Action to smite a Target, dealing damage that scale with the Target's Karma, once every 4 hours\n",
             "id": "jobClassesAdvancedJobClassesTemplar",
-            "image": "https://cdn.imgchest.com/files/efa3bcbacbf0.jpeg",
+            "image": "https://cdn.imgchest.com/files/17d7a9e1add3.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6274,7 +6274,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/f560584f73b1.jpeg",
+            "image": "https://cdn.imgchest.com/files/444f22180701.jpeg",
             "prerequisites": "jobClassesBaseJobClassesPaladin && (Persuasion 30+ || Intimidation 30+)"
           },
           {
@@ -6290,7 +6290,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/b39ca4cf3428.jpeg",
+            "image": "https://cdn.imgchest.com/files/2c60b6ea04bf.jpeg",
             "prerequisites": "group(\"martialWeaponry\") && (group(\"divineSpellcasting\") || group(\"arcaneSpellcasting\") || group(\"natureSpellcasting\"))"
           },
           {
@@ -6306,7 +6306,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/8baf678aaf57.jpeg",
+            "image": "https://cdn.imgchest.com/files/d673acd215e3.jpeg",
             "prerequisites": "group(\"arcaneSpellcasting\") && (group(\"martialWeaponry\") || group(\"rangedWeaponry\"))"
           },
           {
@@ -6329,7 +6329,7 @@
             "label": "Mystic Fist",
             "description": "  While Unarmed you cast Spell 25% faster\n  Can imbue limbs with a Spell\n  Can Perform an Action that enhances Physical Attributes by +4, once every 4 hours\n",
             "id": "jobClassesAdvancedJobClassesMysticFist",
-            "image": "https://cdn.imgchest.com/files/5c375f96b6e7.jpeg",
+            "image": "https://cdn.imgchest.com/files/a0e4fb7c3953.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6360,7 +6360,7 @@
             "label": "Shen Fist",
             "description": "Can predict what Physical Actions a Target is attempting\n\nCan Perform a set of Physical Actions that mimic the Fighting style of an animal\n* Choose either crane, mantis, monkey, panther, snake, or tiger\n\nCan create a custom Skill related to your chosen Fighting style, usable once every 24 hours\n",
             "id": "jobClassesAdvancedJobClassesShenFist",
-            "image": "https://cdn.imgchest.com/files/9c1637dbb9b2.png",
+            "image": "https://cdn.imgchest.com/files/0f203b8614b0.png",
             "costOptions": [
               {
                 "cost": {
@@ -6391,7 +6391,7 @@
             "label": "Triathlete",
             "description": "\n  Can run on walls and the surface of water.\n \n Moving quickly, jumping, swimming and flying no longer consumes any stamina and maximum movement speed is further increased.\n\n  Can deal damage and Knock Out Targets that get in the way, without stopping\n",
             "id": "jobClassesAdvancedJobClassesTriathlete",
-            "image": "https://cdn.imgchest.com/files/6cdd61041b32.jpeg",
+            "image": "https://cdn.imgchest.com/files/4daf5b82ba47.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6416,7 +6416,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/5cba414d1451.jpeg",
+            "image": "https://cdn.imgchest.com/files/19bf54a0f9a0.jpeg",
             "prerequisites": "Stealth 30+ && Thievery 30+"
           },
           {
@@ -6431,14 +6431,14 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/652b109936f8.jpeg",
+            "image": "https://cdn.imgchest.com/files/faa2b101c94a.jpeg",
             "prerequisites": "Sailor 30+ && (group(\"martialWeaponry\") || group(\"rangedWeaponry\"))"
           },
           {
             "label": "Sniper ",
             "description": "  Can compensate for Ranged damage drop-off, effectively ignoring it\n\n  Can predict enemy movement (but not actions), increasing overall accuracy\n\n  Can Perform an attack Action that guarantees a Critical Hit\n",
             "id": "jobClassesAdvancedJobClassesSniper",
-            "image": "https://cdn.imgchest.com/files/103b82285361.jpeg",
+            "image": "https://cdn.imgchest.com/files/338309edaba8.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6462,7 +6462,7 @@
               }
             ],
             "prerequisites": "group(\"notableAtFirearms\")",
-            "image": "https://cdn.imgchest.com/files/0184a3b7e0bf.jpeg"
+            "image": "https://cdn.imgchest.com/files/faa9d54e8598.jpeg"
           },
           {
             "label": "Grenadier",
@@ -6477,7 +6477,7 @@
               }
             ],
             "prerequisites": "group(\"notableAtThrowingWeapons\")",
-            "image": "https://cdn.imgchest.com/files/844ca9a8cf57.jpeg"
+            "image": "https://cdn.imgchest.com/files/813ec81fc567.jpeg"
           },
           {
             "label": "Assassin",
@@ -6492,7 +6492,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/897c0c5e70fa.jpeg",
+            "image": "https://cdn.imgchest.com/files/92a6d7022dcd.jpeg",
             "prerequisites": "group(\"sneakAttack\") && Stealth 30+"
           },
           {
@@ -6538,7 +6538,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/52b4e152f057.jpeg",
+            "image": "https://cdn.imgchest.com/files/fbefd5802883.jpeg",
             "prerequisites": "jobClassesAdvancedJobClassesJester"
           },
           {
@@ -6553,7 +6553,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/960636871525.jpeg",
+            "image": "https://cdn.imgchest.com/files/5c6ff57c1c18.jpeg",
             "prerequisites": "jobClassesBaseJobClassesBard && Nature 30+"
           },
           {
@@ -6568,7 +6568,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/fd53cac96783.jpeg",
+            "image": "https://cdn.imgchest.com/files/2e2afe899229.jpeg",
             "prerequisites": "jobClassesBaseJobClassesBard && Arcana 30+"
           },
           {
@@ -6598,7 +6598,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/44f8bfe3a30c.jpeg",
+            "image": "https://cdn.imgchest.com/files/30f0dc39ffbe.jpeg",
             "prerequisites": "group(\"divineSpellcasting\")"
           },
           {
@@ -6621,7 +6621,7 @@
             "label": "Contemplative",
             "description": "  Choose a Domain, Cast Spells from that Domain at halved Mana cost\n\n  Create a special ability associated with their Domain. Come up with it yourself!\n\n  Create a custom spell that you can only use once every 24 hours. Must be associated with chosen Domain",
             "id": "jobClassesAdvancedJobClassesContemplative",
-            "image": "https://cdn.imgchest.com/files/6e239e0dd10c.jpeg",
+            "image": "https://cdn.imgchest.com/files/6d4ff3e20d63.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6636,7 +6636,7 @@
             "label": "Polytheist ",
             "description": "  Choose two to twelve Domains\n\n  Can cast Spells from those domains at a reduced Mana cost (two domains = 1/4th reduction, 4 = 1/16th)\n\n  Create a custom spell that you can only use once every 24 hours. Must be associated with two or more chosen Domains\n\n  Gain additional resistances to all Status Effects\n",
             "id": "jobClassesAdvancedJobClassesPolytheist",
-            "image": "https://cdn.imgchest.com/files/a3060e69edea.webp",
+            "image": "https://cdn.imgchest.com/files/cdfc3eb07880.webp",
             "costOptions": [
               {
                 "cost": {
@@ -6676,7 +6676,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/44f479357149.jpeg",
+            "image": "https://cdn.imgchest.com/files/c81830a331ed.jpeg",
             "prerequisites": "(group(\"divineSpellcasting\") || group(\"arcaneSpellcasting\") || group(\"natureSpellcasting\")) && Craft 30+"
           },
           {
@@ -6692,14 +6692,14 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/1c6803547290.jpeg",
+            "image": "https://cdn.imgchest.com/files/033dff18cd1e.jpeg",
             "prerequisites": "jobClassesAdvancedJobClassesCraftsman"
           },
           {
             "label": "Alchemist",
             "description": "  Can create Potions imbued with Spells\n\n  Can create alchemical byproducts, such as Acids, Adhesives, Catalysts, and Oils\n\n  Can channel Mana when using a Potion on yourself to double its effectiveness\n",
             "id": "jobClassesAdvancedJobClassesAlchemist",
-            "image": "https://cdn.imgchest.com/files/e419fddfefe5.jpeg",
+            "image": "https://cdn.imgchest.com/files/d43ae5559135.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6714,7 +6714,7 @@
             "label": "Medicine Man ",
             "description": "  Can craft improved healing items and status healing items, such as Potions and Wands\n\n  Can create a special healing item that greatly boosts Vitality Renegeration for some time, once every 24 hours\n\n  Are aware of attempts to inflict Status Effects and gain additional Resistances to most Status Effects",
             "id": "jobClassesAdvancedJobClassesMedicineMan",
-            "image": "https://cdn.imgchest.com/files/0574db0d8fff.jpeg",
+            "image": "https://cdn.imgchest.com/files/371b3302d003.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6729,7 +6729,7 @@
             "label": "Master Chef ",
             "description": "  Can create a special Food Dish that has a custom effect, once every 24 hours. Create custom effect yourself!\n\n  Any Food you create receives a series of minor bonuses related to the type of food\n\n  Can identify any Spells imbued into a Potion or Food Dish, and gain additional Resistances to most Status Effects\n",
             "id": "jobClassesAdvancedJobClassesMasterChef",
-            "image": "https://cdn.imgchest.com/files/7dbfe9c5b379.webp",
+            "image": "https://cdn.imgchest.com/files/52e4c9c23d52.webp",
             "costOptions": [
               {
                 "cost": {
@@ -6768,13 +6768,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/8595596f42de.jpeg"
+            "image": "https://cdn.imgchest.com/files/3f2bf3b487ef.jpeg"
           },
           {
             "label": "Golemancer (Req. Transmutation Specialization) ",
             "description": "  Can create a Golem Core and use it to create a Golem Construct NPC\n*    These Golems can reach up to 80% of Golemancer's Total Level\n  *  They start at Level 15 and require rarer material to Level\n\n  Can issue simple commands to Construct NPCs\n\n  Can summon a horde of weak Golem Construct NPCs, once every 24 hours\n",
             "id": "jobClassesAdvancedJobClassesGolemancerReqTransmutationSpecialization",
-            "image": "https://cdn.imgchest.com/files/b9c5c226aee6.jpeg",
+            "image": "https://cdn.imgchest.com/files/2afefa1c0320.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6796,7 +6796,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/29af09b9a8ad.jpeg"
+            "image": "https://cdn.imgchest.com/files/ab43b2d470bb.jpeg"
           },
           {
             "label": "Warmage (Req. Evocation Specialization)",
@@ -6810,13 +6810,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/aa4a2027b9eb.jpeg"
+            "image": "https://cdn.imgchest.com/files/0c8ed2d30a72.jpeg"
           },
           {
             "label": "Scryer (Req. Divination Specialization) ",
             "description": "  Can share the results of a Divination Spell with nearby allies\n\n  Can reverse the effects of any Divination sensors you Detect, scrying the scryer\n\n  Can Perform an Action to remotely view a Target for a time, once every 8 hours\n",
             "id": "jobClassesAdvancedJobClassesScryerReqDivinationSpecialization",
-            "image": "https://cdn.imgchest.com/files/fbe594c879f0.jpeg",
+            "image": "https://cdn.imgchest.com/files/c0fb68239814.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6830,7 +6830,7 @@
             "label": "Oracle (Req. Scryer) [CL +10/V +6]",
             "description": "  Divination Spells always provide 100% accurate and detailed information\n\n  Divination Spells are almost impossible to Misdirect or Reverse\n\n  Can Perform a lengthy cast time to inflict a Target with Doom\n",
             "id": "jobClassesAdvancedJobClassesOracleReqScryerCl10V6",
-            "image": "https://cdn.imgchest.com/files/83ddaa930984.jpeg",
+            "image": "https://cdn.imgchest.com/files/f0c72087dd68.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6844,7 +6844,7 @@
             "label": "Death Mage (Req. Evocation or Necromancy Specialization)",
             "description": "  Can Perform a lengthy cast time to inflict instant Death on a Target to no Mana cost, once every 24 hours\n\n  Spells that inflict instant Death have a small chance of bypassing normal Resistances\n\n  Can emit an Aura that deals damage to nearby enemies, once every 4 hours",
             "id": "jobClassesAdvancedJobClassesDeathMageReqEvocationOrNecromancySpecialization",
-            "image": "https://cdn.imgchest.com/files/2cbba6c8f495.jpeg",
+            "image": "https://cdn.imgchest.com/files/c5c780e0b459.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6858,7 +6858,7 @@
             "label": "Chronomancer (Req. Transmutation Specialization)",
             "description": "  Can Perform an Action to increase or decrease a Targets action speed, once every hour\n\n  Can Cast an AoE Stop for a few seconds, once every 24 hours\n\n  Are Immune to Stop and Doom",
             "id": "jobClassesAdvancedJobClassesChronomancerReqTransmutationSpecialization",
-            "image": "https://cdn.imgchest.com/files/c7b38f0c3161.jpeg",
+            "image": "https://cdn.imgchest.com/files/bd41be5b7727.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6880,13 +6880,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/08ab6d422eaa.jpeg"
+            "image": "https://cdn.imgchest.com/files/0bbd5e16f531.jpeg"
           },
           {
             "label": "Shapeshifter (Req. Transmutation Specialization)",
             "description": "  Can assume an alternate form. You gain an additional form for every 20 character levels\n\n  Gain any Natural abilities of the form, such as Natural Weapons or Fly\n\n  Can partially transform into their alternate forms to use that form's abilities in their base form",
             "id": "jobClassesAdvancedJobClassesShapeshifterReqTransmutationSpecialization",
-            "image": "https://cdn.imgchest.com/files/ad084a7bf405.jpeg",
+            "image": "https://cdn.imgchest.com/files/35089fa4f6e1.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6908,7 +6908,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/e330708b8846.jpeg"
+            "image": "https://cdn.imgchest.com/files/0f3f194b705e.jpeg"
           },
           {
             "label": "Barrier Mage (Req. Abjuration Specialization)",
@@ -6928,7 +6928,7 @@
             "label": "Somamancer (Req. Enchantment Specialization) ",
             "description": "  Can Perform an Action to put a Target to Sleep, once every 2 hours\n\n  Can absorb Mana from Sleeping Targets and are Immune to Sleep\n\n  Can briefly edit the combat setting of Sleeping NPCs\n",
             "id": "jobClassesAdvancedJobClassesSomamancerReqEnchantmentSpecialization",
-            "image": "https://cdn.imgchest.com/files/ae75a61a9b27.jpeg",
+            "image": "https://cdn.imgchest.com/files/18c8a497a192.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -6950,13 +6950,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/fcb89c9f2031.jpeg"
+            "image": "https://cdn.imgchest.com/files/051442132bff.jpeg"
           },
           {
             "label": "Planeswalker (Req. Conjuration Specialization or a Teleportation ability) [CL +10/V +8]",
             "description": "  Can passively stall and redirect teleportation directed at your surroundings\n\n  Can Banish a summoned NPC, once every 8 hours\n\n  Can Perform an Action to forcefully teleport a Target, once every 12 hours",
             "id": "jobClassesAdvancedJobClassesPlaneswalkerReqConjurationSpecializationOrATeleportationAbilityCl10V8",
-            "image": "https://cdn.imgchest.com/files/40ca894968ff.jpeg"
+            "image": "https://cdn.imgchest.com/files/ee6bbd4f3ef6.jpeg"
           },
           {
             "label": "Summoner (Req. Conjuration Specialization or any issue commands ability (w/ any Spellcasting))",
@@ -6970,7 +6970,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/c551c344e7d7.jpeg"
+            "image": "https://cdn.imgchest.com/files/bf51ddd47bab.jpeg"
           },
           {
             "label": "Beast Tamer (Req. Nature Spellcasting and Survival 30+)",
@@ -6991,7 +6991,7 @@
             "label": "High Caster (Req. any Specialization) ",
             "description": "  Gain an additional Magic Spell for every Character Level (+100 at Level 100)\n\n  Cast spells from specialization(s) at a reduced casting time\n\n  Mana Regenerates 25% faster, and are Immune to Silence\n",
             "id": "jobClassesAdvancedJobClassesHighCasterReqAnySpecialization",
-            "image": "https://cdn.imgchest.com/files/1608db390fca.jpeg",
+            "image": "https://cdn.imgchest.com/files/096679ce4184.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7005,7 +7005,7 @@
             "label": "Incantator (Req. any Spellcasting) ",
             "description": "  Can initiate a cooperative spell cast, splitting the Mana cost among all participants\n\n  Can Specialize in a spell School, casting Spell from that School at halved Mana cost\n\n  Can Perform a lengthy chant to cast Spells at halved Mana cost\n",
             "id": "jobClassesAdvancedJobClassesIncantatorReqAnySpellcasting",
-            "image": "https://cdn.imgchest.com/files/b236e0858fb6.jpeg",
+            "image": "https://cdn.imgchest.com/files/5e0f5b6637eb.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7019,7 +7019,7 @@
             "label": "Ritualist (Req. any Specialization) ",
             "description": "  Can purchase extra spells from known Spellcasting Tradition(s) for 4 Ygg per Spell\n\n  Can create a custom spell that is from chosen Spell School. Can only be used once every 24 hours\n\n  Can Perform a lengthy ritual to cast a Spell at halved Mana cost",
             "id": "jobClassesAdvancedJobClassesRitualistReqAnySpecialization",
-            "image": "https://cdn.imgchest.com/files/801d611f3ca5.jpeg",
+            "image": "https://cdn.imgchest.com/files/5b6f3f9e971f.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7033,7 +7033,7 @@
             "label": "Theurge (Req. two (or more) Spellcasting Traditions using the same Attribute)",
             "description": "  Can use both (all) Spellcasting types that use the same Attribute without dividing Caster Proficiency\n\n  Whenever learning a Spell from one type, also learn one from the other(s)\n\n  Mana Pool maximum is increased by 25% and Mana Regenerates 25% faster",
             "id": "jobClassesAdvancedJobClassesTheurgeReqTwoOrMoreSpellcastingTraditionsUsingTheSameAttribute",
-            "image": "https://cdn.imgchest.com/files/8b076e57e4bb.jpeg",
+            "image": "https://cdn.imgchest.com/files/ad1135640609.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7087,7 +7087,7 @@
               }
             ],
             "prerequisites": "Charisma 15+",
-            "image": "https://cdn.imgchest.com/files/bfbfd154b38d.jpeg"
+            "image": "https://cdn.imgchest.com/files/f329698d32f4.jpeg"
           },
           {
             "label": "Blood Mage (Req. any Spellcasting and CON 11+)",
@@ -7108,7 +7108,7 @@
             "label": "Elemancer (Req. any Spellcasting and any Elemental Resistance) ",
             "description": "  Gain +75% Elemental Resistance to an Element of choice\n\n  Create a custom Spell related to chosen Element, can only use it once every 24 hours\n\n  Spells you cast that deal Elemental damage are twice as likely to cause additional effects",
             "id": "jobClassesAdvancedJobClassesElemancerReqAnySpellcastingAndAnyElementalResistance",
-            "image": "https://cdn.imgchest.com/files/815c71abef41.jpeg",
+            "image": "https://cdn.imgchest.com/files/9f12d31266b4.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7148,7 +7148,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/700096fe57a3.jpeg"
+            "image": "https://cdn.imgchest.com/files/fa8843b510a9.jpeg"
           },
           {
             "label": "Radiant Adept (Req. any Spellcasting and any % of Light Resistance) ",
@@ -7169,7 +7169,7 @@
             "label": "Shadow Adept (Req. any Spellcasting and any % of Dark Resistance) ",
             "description": "  Can Purchase Shadow Spells from the Yggdrasil Cash Shop\n\n  Cast Shadow and Dark Energy spells at halved Mana cost\n\n  Shadow and Dark Energy Spells have a small chance to inflict Silence on a Target\n",
             "id": "jobClassesAdvancedJobClassesShadowAdeptReqAnySpellcastingAndAnyOfDarkResistance",
-            "image": "https://cdn.imgchest.com/files/309550d93a48.jpeg",
+            "image": "https://cdn.imgchest.com/files/1088d67c2f4d.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7192,13 +7192,13 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/798e712f4951.jpeg"
+            "image": "https://cdn.imgchest.com/files/73270d7e48fa.jpeg"
           },
           {
             "label": "Charmer (Req. CHA 15+, Persuasion 30+, Performance 30+) ",
             "description": "  Gain a bonus during all non-combat interactions with NPCs\n\n  Persuasion attempts on all NPCs have improved success chance\n\n  Can Perform an Action to inflict Charm or Fascination on a Target, once every 2 hour",
             "id": "jobClassesAdvancedJobClassesCharmerReqCha15Persuasion30Performance30",
-            "image": "https://cdn.imgchest.com/files/c5700b993a6f.jpeg",
+            "image": "https://cdn.imgchest.com/files/e833b4ce8911.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7268,7 +7268,7 @@
               }
             ],
             "prerequisites": "introLevelStandardMode || raceHumanoidHumanMartial || raceHumanoidHumanCaster",
-            "image": "https://cdn.imgchest.com/files/3c4f30317107.jpeg"
+            "image": "https://cdn.imgchest.com/files/05ce4eda28a9.jpeg"
           },
           {
             "label": "Werewolf",
@@ -7284,7 +7284,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/12d5a0adb825.jpeg"
+            "image": "https://cdn.imgchest.com/files/6bfc7c3a87ff.jpeg"
           },
           {
             "label": "Cambion - Ranged Weaponry",
@@ -7313,7 +7313,7 @@
             "label": "Cambion - Arcane Spellcasting",
             "description": "Have Arcane Spellcasting (CON or WIS)\n\n  Can Perform an Action to inflict nearby Targets with Confusion or Fascination\n",
             "id": "jobClassesHumanoidEvolutionsCambionArcaneSpellcasting",
-            "image": "https://cdn.imgchest.com/files/5786547ae042.png",
+            "image": "https://cdn.imgchest.com/files/adbb640d4bba.png",
             "costOptions": [
               {
                 "cost": {
@@ -7362,7 +7362,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/ddfd370b232e.jpeg"
+            "image": "https://cdn.imgchest.com/files/d507e6b23e7e.jpeg"
           },
           {
             "label": "Lone Mountain",
@@ -7401,13 +7401,13 @@
               }
             ],
             "prerequisites": "jobClassesAdvancedJobClassesShenFist && (raceDemiHumanoidsBeastmanCatLikeDogLike || raceDemiHumanoidsBeastmanHoofed || raceDemiHumanoidsBeastmanAquatic || raceDemiHumanoidsBeastmanBat || raceDemiHumanoidsBeastmanShrew)",
-            "image": "https://cdn.imgchest.com/files/85d84c6c45c5.webp"
+            "image": "https://cdn.imgchest.com/files/bd9e821e6bb8.webp"
           },
           {
             "label": "Tengu (Req. Birdman and Zephyr)",
             "description": "{Tengu are no longer considered Demi-Humanoids, but Heteromorphs}\n\n  Ranged attacks are guided by the wind, granting improved accuracy at range, Wisdom is considered 2x higher\n\n    Wisdom is considered 3x higher now\n\n  Spoken words can be understood by All Creatures, and are Immune to Silence\n",
             "id": "jobClassesDemiHumanoidEvolutionsTenguReqBirdmanAndZephyr",
-            "image": "https://cdn.imgchest.com/files/9b91f28e5f50.jpeg",
+            "image": "https://cdn.imgchest.com/files/f8f0063c453f.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7430,7 +7430,7 @@
             "label": "Sahuagin",
             "description": " {Sahuagin are no longer considered Demi-Humanoids, but Heteromorphs}\n\n  Possess claw-like Natural Weapons that are capable of inflicting Poison DoT\n\n  While Underwater you are difficult to Detect, and gain a bonus to Perception passive Detection",
             "id": "jobClassesDemiHumanoidEvolutionsSahuagin",
-            "image": "https://cdn.imgchest.com/files/5e27a3728020.jpeg",
+            "image": "https://cdn.imgchest.com/files/12a6ffe04ba9.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7506,13 +7506,13 @@
               }
             ],
             "prerequisites": "raceDemiHumanoidsGoblinkin && jobClassesAdvancedJobClassesKnight",
-            "image": "https://cdn.imgchest.com/files/9fe333b3d71f.jpeg"
+            "image": "https://cdn.imgchest.com/files/33dceeb5d113.jpeg"
           },
           {
             "label": "Oni (Req. Giant and Windtalker)",
             "description": "{Oni are no longer considered Demi-Humanoids, but Heteromorphs}\n\nFaefolk NPCs become a Summoner option, and Spirits now provide complex, detailed information\n\nGain Additional Resistances to Mental Status Effects, as if Charisma was 2x higher (only applies to Resistance)",
             "id": "jobClassesDemiHumanoidEvolutionsOniReqGiantAndWindtalker",
-            "image": "https://cdn.imgchest.com/files/8a03e6bc09fe.jpeg",
+            "image": "https://cdn.imgchest.com/files/d1b94c825ddb.jpeg",
             "prerequisites": "raceDemiHumanoidsGiantkin",
             "costOptions": [
               {
@@ -7543,7 +7543,7 @@
             "label": "Dragonheart",
             "description": "  Have Arcane Spellcasting (CHA)\n\n  Can cast Spells of Bloodline's Elemental energy type at halved Mana cost and breath ability duration is halved\n",
             "id": "jobClassesHeteromorphAndGeneralEvolutionsDragonheart",
-            "image": "https://cdn.imgchest.com/files/5cfb31efcac5.jpeg",
+            "image": "https://cdn.imgchest.com/files/a9b9697c5b9d.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7559,7 +7559,7 @@
             "label": "Grand Grappler",
             "description": "  Can Perform other Physical Actions at no penalty while Grappling a Target\n  It is almost Impossible for a Grappled Target to escape once Grappled\n",
             "id": "jobClassesHeteromorphAndGeneralEvolutionsGrandGrappler",
-            "image": "https://cdn.imgchest.com/files/18f98aca266c.jpeg",
+            "image": "https://cdn.imgchest.com/files/7dd8e734309c.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7583,7 +7583,7 @@
               }
             ],
             "prerequisites": "raceHeteromorphAngel",
-            "image": "https://cdn.imgchest.com/files/d924de702b31.jpeg"
+            "image": "https://cdn.imgchest.com/files/573f377fa6c6.jpeg"
           },
           {
             "label": "Seducer (Req. Succubus and Enchantment Specialization)",
@@ -7622,14 +7622,14 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/6ab50d2485c3.jpeg"
+            "image": "https://cdn.imgchest.com/files/9a3feab16431.jpeg"
           },
           {
             "label": "Minimus",
             "description": "  Choose: Dexterity is considered 2x higher OR Intelligence is considered 2x higher\n  Can slip into small openings, but Strength is considered 2x lower",
             "id": "jobClassesHeteromorphAndGeneralEvolutionsMinimus",
             "prerequisites": "introLevelStandardMode && subcategory(\"Race > Demi-Humanoids\") || (subcategory(\"Race > Heteromorph\") && !raceHeteromorphUndead)",
-            "image": "https://cdn.imgchest.com/files/e6dda51ab0de.webp",
+            "image": "https://cdn.imgchest.com/files/11e07f6f3a5f.webp",
             "costOptions": [
               {
                 "cost": {
@@ -7717,7 +7717,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/01a1e4c3d6a0.jpeg"
+            "image": "https://cdn.imgchest.com/files/623d13949b04.jpeg"
           },
           {
             "label": "Oven",
@@ -7730,7 +7730,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/aeb39a74628c.jpeg"
+            "image": "https://cdn.imgchest.com/files/e882697c6bf0.jpeg"
           },
           {
             "label": "Water Heater",
@@ -7743,7 +7743,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/e12440af9161.jpeg"
+            "image": "https://cdn.imgchest.com/files/e25021454284.jpeg"
           },
           {
             "label": "Bag of holding",
@@ -7762,7 +7762,7 @@
             "label": "Instant Messenger",
             "description": "Send a verbal (25-word or less) message to someone you know\n\nThey can respond with a verbal (25 words or less) response",
             "id": "cashShopAndGachaPreMadeAmenitiesInstantMessenger",
-            "image": "https://cdn.imgchest.com/files/186ac153f60b.jpeg",
+            "image": "https://cdn.imgchest.com/files/a8ce4bb40a51.jpeg",
             "costOptions": [
               {
                 "cost": {
@@ -7784,21 +7784,21 @@
             "description": "high damage reduction, low evade",
             "id": "cashShopAndGachaCashShopHeavyArmor",
             "prerequisites": "Strength 15+",
-            "image": "https://cdn.imgchest.com/files/a51beeb773eb.jpeg"
+            "image": "https://cdn.imgchest.com/files/d246b189b24f.jpeg"
           },
           {
             "label": "Medium Armor",
             "description": "medium damage reduction, medium evade",
             "id": "cashShopAndGachaCashShopMediumArmor",
             "prerequisites": "Strength 13+",
-            "image": "https://cdn.imgchest.com/files/92463a634d85.jpeg"
+            "image": "https://cdn.imgchest.com/files/f043dd189eec.jpeg"
           },
           {
             "label": "Light Armor",
             "description": "low damage reduction, high evade",
             "id": "cashShopAndGachaCashShopLightArmor",
             "prerequisites": "Strength 11+",
-            "image": "https://cdn.imgchest.com/files/9623ab225a8d.jpeg"
+            "image": "https://cdn.imgchest.com/files/895332290ead.jpeg"
           },
           {
             "label": "Garment",
@@ -7810,31 +7810,31 @@
             "label": "Greatshield",
             "description": "Martial, high damage reduction when in use, slow",
             "id": "cashShopAndGachaCashShopGreatshield",
-            "image": "https://cdn.imgchest.com/files/a3557fdbd53f.jpeg"
+            "image": "https://cdn.imgchest.com/files/c2d084380c1b.jpeg"
           },
           {
             "label": "Shield",
             "description": "Martial, medium damage reduction when in use",
             "id": "cashShopAndGachaCashShopShield",
-            "image": "https://cdn.imgchest.com/files/f7a3ee6bd9c1.jpeg"
+            "image": "https://cdn.imgchest.com/files/4cfa17a7e9fd.jpeg"
           },
           {
             "label": "One-handed Weapon",
             "description": "Martial, medium damage",
             "id": "cashShopAndGachaCashShopOneHandedWeapon",
-            "image": "https://cdn.imgchest.com/files/e8aca756dfe5.jpeg"
+            "image": "https://cdn.imgchest.com/files/9fc5ea8a62c5.jpeg"
           },
           {
             "label": "Two-handeded Weapon",
             "description": "Martial, high damage, slow",
             "id": "cashShopAndGachaCashShopTwoHandededWeapon",
-            "image": "https://cdn.imgchest.com/files/19b87e88c3ff.jpeg"
+            "image": "https://cdn.imgchest.com/files/298dc4f807d4.jpeg"
           },
           {
             "label": "Dagger",
             "description": "Martial, low damage, fast",
             "id": "cashShopAndGachaCashShopDagger",
-            "image": "https://cdn.imgchest.com/files/864a48d7db34.jpeg"
+            "image": "https://cdn.imgchest.com/files/ee53a13f40e6.jpeg"
           },
           {
             "label": "Unarmed Gear",
@@ -7858,13 +7858,13 @@
             "label": "Throwing Set",
             "description": "Throwing Weapons",
             "id": "cashShopAndGachaCashShopThrowingSet",
-            "image": "https://cdn.imgchest.com/files/64c26fb9e961.jpeg"
+            "image": "https://cdn.imgchest.com/files/4d1ce4bf1b87.jpeg"
           },
           {
             "label": "Gun",
             "description": "Firearm Ranged, Req. Ammo or Mana",
             "id": "cashShopAndGachaCashShopGun",
-            "image": "https://cdn.imgchest.com/files/ae6be604c3c3.jpeg"
+            "image": "https://cdn.imgchest.com/files/f0c7a9801d34.jpeg"
           },
           {
             "label": "Heavy Gun",
@@ -7877,14 +7877,14 @@
             "label": "Casting Focus",
             "description": "Wands, Staves, Tombs, Orbs, etc. Caster Things",
             "id": "cashShopAndGachaCashShopCastingFocus",
-            "image": "https://cdn.imgchest.com/files/41eabc99242b.jpeg"
+            "image": "https://cdn.imgchest.com/files/738632522d9d.jpeg"
           },
           {
             "label": "Accessory",
             "description": "(Can wear 3)",
             "id": "cashShopAndGachaCashShopAccessory",
             "maxSelections": 45,
-            "image": "https://cdn.imgchest.com/files/ccf5c7786a88.jpeg"
+            "image": "https://cdn.imgchest.com/files/2f9c5af3eed4.jpeg"
           }
         ],
         "subcategories": [],

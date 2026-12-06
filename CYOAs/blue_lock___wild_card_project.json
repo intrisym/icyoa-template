@@ -9,7 +9,7 @@
   },
   {
     "type": "headerImage",
-    "url": "https://cdn.imgchest.com/files/f4b9482d22d4.png"
+    "url": "https://cdn.imgchest.com/files/1c0925ff08bb.png"
   },
   {
     "type": "points",
@@ -65,14 +65,14 @@
             "description": "You thrive in chaos - Creating, improvising, disrupting: You play best in broken formations and unplanned moments. Where your instincts rule. ",
             "cost": {},
             "id": "egoTypeFreedom",
-            "image": "https://cdn.imgchest.com/files/7180c18e7f05.jpeg"
+            "image": "https://cdn.imgchest.com/files/1b609f33b111.jpeg"
           },
           {
             "label": "Restriction",
             "description": "You sharpen under pressure. Tight systems, roles, and directives force you to evolve. You take constraints and weaponize them.",
             "cost": {},
             "id": "egoTypeRestriction",
-            "image": "https://cdn.imgchest.com/files/264cc7f08c93.jpeg"
+            "image": "https://cdn.imgchest.com/files/0b6b5c07ecba.jpeg"
           }
         ],
         "maxSelections": 1,
@@ -88,14 +88,14 @@
             "description": "You factor in every moving piece of the game. You adapt to every single player on the field and bend them to your will. ",
             "cost": {},
             "id": "egoCategoryWholistic",
-            "image": "https://cdn.imgchest.com/files/696442ffc215.jpeg"
+            "image": "https://cdn.imgchest.com/files/f6caa5a508e6.jpeg"
           },
           {
             "label": "Individualistic",
             "description": "You are trained and honed through determination and obsession. You focus on yourself - Your body, your instincts, and your hunger. ",
             "cost": {},
             "id": "egoCategoryIndividualistic",
-            "image": "https://cdn.imgchest.com/files/38002156777f.jpeg"
+            "image": "https://cdn.imgchest.com/files/094666c15713.jpeg"
           }
         ],
         "maxSelections": 1,
@@ -111,7 +111,7 @@
             "description": "You reinvent football every time you touch the ball. You are pure unpredictability. A wild genius. ",
             "cost": {},
             "id": "egoArchetypeMaverick",
-            "image": "https://cdn.imgchest.com/files/09525148f6be.jpeg",
+            "image": "https://cdn.imgchest.com/files/e98568eec65c.jpeg",
             "prerequisites": "egoCategoryIndividualistic && egoTypeFreedom"
           },
           {
@@ -119,7 +119,7 @@
             "description": "Rules and resistance only feed your hunger. You are an unstoppable monster who never stops evolving. ",
             "cost": {},
             "id": "egoArchetypeRebel",
-            "image": "https://cdn.imgchest.com/files/809cd3ff0cb1.jpeg",
+            "image": "https://cdn.imgchest.com/files/8b356eb5df3b.jpeg",
             "prerequisites": "egoCategoryIndividualistic && egoTypeRestriction"
           },
           {
@@ -127,7 +127,7 @@
             "description": "Every move is calculated. Nothing is wasted. You spin the odds to your favor. ",
             "cost": {},
             "id": "egoArchetypeMonarch",
-            "image": "https://cdn.imgchest.com/files/09af7969c81a.jpeg",
+            "image": "https://cdn.imgchest.com/files/b4332ea7ed54.jpeg",
             "prerequisites": "egoCategoryWholistic && egoTypeRestriction"
           },
           {
@@ -135,7 +135,7 @@
             "description": "You roam and venture into unknown territories. You plot and strategize faster than anyone else. ",
             "cost": {},
             "id": "egoArchetypeExplorer",
-            "image": "https://cdn.imgchest.com/files/5c33821f0edc.jpeg",
+            "image": "https://cdn.imgchest.com/files/aa3cd47a08d3.jpeg",
             "prerequisites": "egoCategoryWholistic && egoTypeFreedom"
           }
         ],
@@ -157,21 +157,21 @@
             "description": "",
             "cost": {},
             "id": "physiqueHeightShort",
-            "image": "https://cdn.imgchest.com/files/629865873ca3.jpeg"
+            "image": "https://cdn.imgchest.com/files/736d75e27876.jpeg"
           },
           {
             "label": "Medium",
             "description": "",
             "cost": {},
             "id": "physiqueHeightMedium",
-            "image": "https://cdn.imgchest.com/files/a4ec4a93745e.jpeg"
+            "image": "https://cdn.imgchest.com/files/a40da6826ab6.jpeg"
           },
           {
             "label": "Tall",
             "description": "",
             "cost": {},
             "id": "physiqueHeightTall",
-            "image": "https://cdn.imgchest.com/files/6f996c062d6e.png"
+            "image": "https://cdn.imgchest.com/files/7910a05ee6e9.png"
           }
         ],
         "maxSelections": 1,
@@ -187,21 +187,21 @@
             "description": "",
             "cost": {},
             "id": "physiqueBuildLean",
-            "image": "https://cdn.imgchest.com/files/1a7d3db5975b.jpeg"
+            "image": "https://cdn.imgchest.com/files/99c56aab7a18.jpeg"
           },
           {
             "label": "Balanced",
             "description": "",
             "cost": {},
             "id": "physiqueBuildBalanced",
-            "image": "https://cdn.imgchest.com/files/6cca6287f4d3.jpeg"
+            "image": "https://cdn.imgchest.com/files/63152e1b501f.jpeg"
           },
           {
             "label": "Bulky",
             "description": "",
             "cost": {},
             "id": "physiqueBuildBulky",
-            "image": "https://cdn.imgchest.com/files/b2603dc27348.jpeg"
+            "image": "https://cdn.imgchest.com/files/c64377c6c280.jpeg"
           }
         ],
         "maxSelections": 1,
@@ -217,14 +217,14 @@
             "description": "",
             "cost": {},
             "id": "physiqueStrongFootRight",
-            "image": "https://cdn.imgchest.com/files/94d15f487e43.jpeg"
+            "image": "https://cdn.imgchest.com/files/5a591928c12a.jpeg"
           },
           {
             "label": "Left",
             "description": "",
             "cost": {},
             "id": "physiqueStrongFootLeft",
-            "image": "https://cdn.imgchest.com/files/7cbf1fc8b57d.jpeg"
+            "image": "https://cdn.imgchest.com/files/c2693f44845b.jpeg"
           }
         ],
         "maxSelections": 1,
@@ -247,7 +247,7 @@
               "Weapons": 1
             },
             "id": "weaponsPhysicalAcceleration",
-            "image": "https://cdn.imgchest.com/files/1ae8a99e7cd2.jpeg"
+            "image": "https://cdn.imgchest.com/files/993e6276da06.jpeg"
           },
           {
             "label": "Acrobatics",
@@ -256,7 +256,7 @@
               "Weapons": 1
             },
             "id": "weaponsPhysicalAcrobatics",
-            "image": "https://cdn.imgchest.com/files/2668c46cf4de.jpeg"
+            "image": "https://cdn.imgchest.com/files/8167281d9424.jpeg"
           },
           {
             "label": "Reach",
@@ -265,7 +265,7 @@
               "Weapons": 1
             },
             "id": "weaponsPhysicalReach",
-            "image": "https://cdn.imgchest.com/files/31f93708a101.jpeg"
+            "image": "https://cdn.imgchest.com/files/d9bd306853c3.jpeg"
           },
           {
             "label": "Speed",
@@ -274,7 +274,7 @@
               "Weapons": 1
             },
             "id": "weaponsPhysicalSpeed",
-            "image": "https://cdn.imgchest.com/files/d0ad5118a13e.jpeg"
+            "image": "https://cdn.imgchest.com/files/43fa8773ee4c.jpeg"
           },
           {
             "label": "Stamina",
@@ -283,7 +283,7 @@
               "Weapons": 1
             },
             "id": "weaponsPhysicalStamina",
-            "image": "https://cdn.imgchest.com/files/beef4b533608.jpeg"
+            "image": "https://cdn.imgchest.com/files/76d43c668b69.jpeg"
           },
           {
             "label": "Strength",
@@ -292,7 +292,7 @@
               "Weapons": 1
             },
             "id": "weaponsPhysicalStrength",
-            "image": "https://cdn.imgchest.com/files/50eb129a484d.jpeg"
+            "image": "https://cdn.imgchest.com/files/e4b40015c7cc.jpeg"
           }
         ],
         "subcategories": []
@@ -309,7 +309,7 @@
               "Weapons": 1
             },
             "id": "weaponsTechnicalAmbidexterity",
-            "image": "https://cdn.imgchest.com/files/bff2dc4910b0.jpeg"
+            "image": "https://cdn.imgchest.com/files/435e9d6fc5a6.jpeg"
           },
           {
             "label": "Balance",
@@ -318,7 +318,7 @@
               "Weapons": 1
             },
             "id": "weaponsTechnicalBalance",
-            "image": "https://cdn.imgchest.com/files/bac13fb37a6e.jpeg"
+            "image": "https://cdn.imgchest.com/files/d4484d4acd27.jpeg"
           },
           {
             "label": "Ball Possession",
@@ -327,7 +327,7 @@
               "Weapons": 1
             },
             "id": "weaponsTechnicalBallPossession",
-            "image": "https://cdn.imgchest.com/files/fd1acab97cf9.jpeg"
+            "image": "https://cdn.imgchest.com/files/e2c5ed44a675.jpeg"
           },
           {
             "label": "Dribbling",
@@ -336,7 +336,7 @@
               "Weapons": 1
             },
             "id": "weaponsTechnicalDribbling",
-            "image": "https://cdn.imgchest.com/files/11b401e4d158.png"
+            "image": "https://cdn.imgchest.com/files/0c51d9c3be8c.png"
           },
           {
             "label": "Off the ball movement",
@@ -345,7 +345,7 @@
               "Weapons": 1
             },
             "id": "weaponsTechnicalOffTheBallMovement",
-            "image": "https://cdn.imgchest.com/files/562ff7584c9a.jpeg"
+            "image": "https://cdn.imgchest.com/files/13775262e1a3.jpeg"
           },
           {
             "label": "Trapping",
@@ -354,7 +354,7 @@
               "Weapons": 1
             },
             "id": "weaponsTechnicalTrapping",
-            "image": "https://cdn.imgchest.com/files/f44d8bd6d1e2.jpeg"
+            "image": "https://cdn.imgchest.com/files/535726b1a061.jpeg"
           }
         ],
         "subcategories": []
@@ -371,7 +371,7 @@
               "Weapons": 1
             },
             "id": "weaponsShootingCurlingShot",
-            "image": "https://cdn.imgchest.com/files/f30fc7cc3126.jpeg"
+            "image": "https://cdn.imgchest.com/files/bc30cfb5c3af.jpeg"
           },
           {
             "label": "Direct Shot",
@@ -380,7 +380,7 @@
               "Weapons": 1
             },
             "id": "weaponsShootingDirectShot",
-            "image": "https://cdn.imgchest.com/files/addf7ae494e2.jpeg"
+            "image": "https://cdn.imgchest.com/files/dd6a5311448c.jpeg"
           },
           {
             "label": "Finesse Shot",
@@ -389,7 +389,7 @@
               "Weapons": 1
             },
             "id": "weaponsShootingFinesseShot",
-            "image": "https://cdn.imgchest.com/files/69aff44d6c3b.png"
+            "image": "https://cdn.imgchest.com/files/9ba914bb66a3.png"
           }
         ],
         "subcategories": []
@@ -406,7 +406,7 @@
               "Weapons": 1
             },
             "id": "weaponsMentalFiq",
-            "image": "https://cdn.imgchest.com/files/bc5ddeef9731.jpeg"
+            "image": "https://cdn.imgchest.com/files/ba7479ac98be.jpeg"
           },
           {
             "label": "EIQ",
@@ -415,7 +415,7 @@
               "Weapons": 1
             },
             "id": "weaponsMentalEiq",
-            "image": "https://cdn.imgchest.com/files/ac88eb2b2b38.jpeg"
+            "image": "https://cdn.imgchest.com/files/660f2c1e5e42.jpeg"
           },
           {
             "label": "Spatial Awareness",
@@ -424,7 +424,7 @@
               "Weapons": 1
             },
             "id": "weaponsMentalSpatialAwareness",
-            "image": "https://cdn.imgchest.com/files/f56287a801d0.jpeg"
+            "image": "https://cdn.imgchest.com/files/2792789b424a.jpeg"
           }
         ],
         "subcategories": []
@@ -441,7 +441,7 @@
               "Weapons": 1
             },
             "id": "weaponsSpecialReflex",
-            "image": "https://cdn.imgchest.com/files/fac7dfe763f7.jpeg"
+            "image": "https://cdn.imgchest.com/files/a7523256c7aa.jpeg"
           },
           {
             "label": "Flow",
@@ -450,7 +450,7 @@
               "Weapons": 1
             },
             "id": "weaponsSpecialFlow",
-            "image": "https://cdn.imgchest.com/files/7883ac3e7b22.jpeg"
+            "image": "https://cdn.imgchest.com/files/e51b61a0d978.jpeg"
           },
           {
             "label": "Luck",
@@ -459,7 +459,7 @@
               "Weapons": 1
             },
             "id": "weaponsSpecialLuck",
-            "image": "https://cdn.imgchest.com/files/892a1968555f.jpeg"
+            "image": "https://cdn.imgchest.com/files/411955cf5139.jpeg"
           },
           {
             "label": "Golden Zone",
@@ -468,7 +468,7 @@
               "Weapons": 1
             },
             "id": "weaponsSpecialGoldenZone",
-            "image": "https://cdn.imgchest.com/files/a05725849cd7.jpeg"
+            "image": "https://cdn.imgchest.com/files/ac284ef23118.jpeg"
           },
           {
             "label": "Predator Eye",
@@ -478,7 +478,7 @@
             },
             "id": "weaponsSpecialPredatorEye",
             "prerequisites": "weaponsShootingCurlingShot || weaponsShootingDirectShot || weaponsShootingFinesseShot",
-            "image": "https://cdn.imgchest.com/files/3cd7742fa9b2.jpeg"
+            "image": "https://cdn.imgchest.com/files/231ae881eccf.jpeg"
           },
           {
             "label": "Metavision",
@@ -488,7 +488,7 @@
             },
             "id": "weaponsSpecialMetavision",
             "prerequisites": "weaponsMentalFiq || weaponsMentalEiq || weaponsMentalSpatialAwareness",
-            "image": "https://cdn.imgchest.com/files/936432fc1187.jpeg"
+            "image": "https://cdn.imgchest.com/files/fbac82ecef83.jpeg"
           }
         ],
         "subcategories": []
@@ -510,7 +510,7 @@
               "Weapons": -1
             },
             "id": "drawbacksDrawbacksAnxious",
-            "image": "https://cdn.imgchest.com/files/c337ca316e54.jpeg"
+            "image": "https://cdn.imgchest.com/files/02c59094bc6f.jpeg"
           },
           {
             "label": "Ticking Time Bomb",
@@ -519,7 +519,7 @@
               "Weapons": -1
             },
             "id": "drawbacksDrawbacksTickingTimeBomb",
-            "image": "https://cdn.imgchest.com/files/4372c5a0943d.png"
+            "image": "https://cdn.imgchest.com/files/fe88914b5447.png"
           },
           {
             "label": "Codependent",
@@ -528,7 +528,7 @@
               "Weapons": -1
             },
             "id": "drawbacksDrawbacksCodependent",
-            "image": "https://cdn.imgchest.com/files/e1a7b22935c6.jpeg"
+            "image": "https://cdn.imgchest.com/files/062506f6754c.jpeg"
           },
           {
             "label": "Optic Neuropathy",
@@ -537,7 +537,7 @@
               "Weapons": -1
             },
             "id": "drawbacksDrawbacksOpticNeuropathy",
-            "image": "https://cdn.imgchest.com/files/bd94da0d05c4.png"
+            "image": "https://cdn.imgchest.com/files/ac2ead6d6d77.png"
           }
         ],
         "subcategories": []

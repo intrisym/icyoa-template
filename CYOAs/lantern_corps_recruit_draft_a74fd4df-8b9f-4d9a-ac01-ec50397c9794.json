@@ -143,7 +143,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/9ffed46c91de.png"
+            "image": ""
           },
           {
             "label": "[color=#ff6f78]Red[/color]",
@@ -156,7 +156,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/68b0be6b5571.jpg"
+            "image": ""
           },
           {
             "label": "[color=#ff9b62]Orange[/color]",
@@ -169,7 +169,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/b18fc419b50d.jpg"
+            "image": ""
           },
           {
             "label": "[color=#f4df5d]Yellow[/color]",
@@ -182,7 +182,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/9086dc51eaa1.jpg"
+            "image": ""
           },
           {
             "label": "[color=#66e38d]Green[/color]",
@@ -195,7 +195,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/de734182b1fc.jpg"
+            "image": ""
           },
           {
             "label": "[color=#73b8ff]Blue[/color]",
@@ -208,7 +208,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/1b0ffa39ad8b.jpg"
+            "image": ""
           },
           {
             "label": "[color=#9eabff]Indigo[/color]",
@@ -221,7 +221,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/6d6c9f44db77.jpg"
+            "image": ""
           },
           {
             "label": "[color=#c599ff]Violet[/color]",
@@ -234,7 +234,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/5d748ec35ee4.jpg"
+            "image": ""
           },
           {
             "label": "[color=#e58ad6]Ultraviolet[/color]",
@@ -247,7 +247,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/eec389db8eec.jpg"
+            "image": ""
           },
           {
             "label": "[color=#090b10][outline=#f3f7ff]Black[/outline][/color]",
@@ -261,7 +261,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/7476d3348b59.jpg"
+            "image": ""
           },
           {
             "label": "[color=#f4f7ff]White[/color]",
@@ -275,7 +275,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/f7cabc8a7876.jpg"
+            "image": ""
           },
           {
             "label": "[color=#f4bf65]Gold[/color]",
@@ -288,7 +288,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/27a6fb28f988.jpg"
+            "image": ""
           },
           {
             "label": "[color=#9fc7cb]Fractal Lanterns[/color]",
@@ -301,7 +301,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/db9aaecfb857.jpg"
+            "image": ""
           },
           {
             "label": "[color=#9fc7cb]Colorless Rings[/color]",
@@ -320,7 +320,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/859b7cc8b30f.jpg"
+            "image": ""
           },
           {
             "label": "[color=#9fc7cb]Power Prism[/color]",
@@ -339,7 +339,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/54e231cb09c9.webp"
+            "image": ""
           },
           {
             "label": "[color=#9fc7cb]Black Sun Orb[/color]",
@@ -358,7 +358,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/d25ae21801de.jpg"
+            "image": ""
           }
         ],
         "subcategories": []
@@ -380,7 +380,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/633cc9fde3da.jpg"
+            "image": ""
           },
           {
             "label": "Yellow Belied",
@@ -394,7 +394,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/b34afc9abfc7.jpg"
+            "image": ""
           },
           {
             "label": "Compassionate Soul",
@@ -407,7 +407,8 @@
                   "Points": 1
                 }
               }
-            ]
+            ],
+            "image": ""
           },
           {
             "label": "Close Enough",
@@ -415,7 +416,8 @@
             "cost": {
               "Points": 1
             },
-            "id": "emotionalSpectrumOptionalAdjustmentsCloseEnough"
+            "id": "emotionalSpectrumOptionalAdjustmentsCloseEnough",
+            "image": ""
           }
         ],
         "subcategories": []
@@ -429,31 +431,36 @@
             "label": "[color=#dca560]Ochre[/color]",
             "description": "Powered by [weight=500]Envy[/weight]",
             "cost": {},
-            "id": "emotionalSpectrumFractalLanternsColorCc7722OchreColor"
+            "id": "emotionalSpectrumFractalLanternsColorCc7722OchreColor",
+            "image": ""
           },
           {
             "label": "[color=#d7a0ae]Mauve[/color]",
             "description": "Powered by [weight=500]Jealousy[/weight]",
             "cost": {},
-            "id": "emotionalSpectrumFractalLanternsColorA24857MauveColor"
+            "id": "emotionalSpectrumFractalLanternsColorA24857MauveColor",
+            "image": ""
           },
           {
             "label": "[color=#c6cad4]Gray[/color]",
             "description": "Powered by [weight=500]Sorrow[/weight]",
             "cost": {},
-            "id": "emotionalSpectrumFractalLanternsColorGrayGrayColor"
+            "id": "emotionalSpectrumFractalLanternsColorGrayGrayColor",
+            "image": ""
           },
           {
             "label": "[color=#ed9579]Copper[/color]",
             "description": "Powered by [weight=500]Disgust[/weight]",
             "cost": {},
-            "id": "emotionalSpectrumFractalLanternsColorB87333CopperColor"
+            "id": "emotionalSpectrumFractalLanternsColorB87333CopperColor",
+            "image": ""
           },
           {
             "label": "[color=#ffa6c7]Pink[/color]",
             "description": "Powered by [weight=500]Happiness[/weight]",
             "cost": {},
-            "id": "emotionalSpectrumFractalLanternsColorAa336aPinkColor"
+            "id": "emotionalSpectrumFractalLanternsColorAa336aPinkColor",
+            "image": ""
           }
         ],
         "subcategories": [],
@@ -475,49 +482,57 @@
             "label": "Standard",
             "description": "Like most parallel worlds and timelines, your universe looks unremarkable. Sure, there are differences, but it is not noticeable on the cosmic scale. ",
             "cost": {},
-            "id": "universeDivergencesStandard"
+            "id": "universeDivergencesStandard",
+            "image": ""
           },
           {
             "label": "Mirror Universe",
             "description": "Like Earth-3 or Earth-148, everyone in your universe has reversed morality compared to a [weight=500]Standard[/weight] universe.\n\n[Morals of any individuals mentioned in the CYOA are flipped.]",
             "cost": {},
-            "id": "universeDivergencesMirrorUniverse"
+            "id": "universeDivergencesMirrorUniverse",
+            "image": ""
           },
           {
             "label": "Rule 63",
             "description": "Like Earth-11, everyone in your universe has the opposite sex compared to a [weight=500]Standard[/weight] universe.\n\n[Any people mentioned in the CYOA are the opposite sex.]",
             "cost": {},
-            "id": "universeDivergencesRule63"
+            "id": "universeDivergencesRule63",
+            "image": ""
           },
           {
             "label": "Crossover",
             "description": "Like Earth-7642 or Eatth-1996, your universe formed from the melding of two other universes, leaving it strangely crowded.",
             "cost": {},
-            "id": "universeDivergencesCrossover"
+            "id": "universeDivergencesCrossover",
+            "image": ""
           },
           {
             "label": "Animal Universe",
             "description": "Like Earth-C or Earth-26, planets in your universe are inhabited by a mix of anthropomorphic animals.",
             "cost": {},
-            "id": "universeDivergencesAnimalUniverse"
+            "id": "universeDivergencesAnimalUniverse",
+            "image": ""
           },
           {
             "label": "Dinosaur Universe",
             "description": "Like Earth-27, planets in your universe are inhabited by a mix of prehistoric animals, particularly those from the Mesozoic.",
             "cost": {},
-            "id": "universeDivergencesDinosaurUniverse"
+            "id": "universeDivergencesDinosaurUniverse",
+            "image": ""
           },
           {
             "label": "Lego Dimensions",
             "description": "Like Earth-13122, everything in your universe is strangely rigid but easy to use in construction.",
             "cost": {},
-            "id": "universeDivergencesLegoDimensions"
+            "id": "universeDivergencesLegoDimensions",
+            "image": ""
           },
           {
             "label": "Cowboy Planet",
             "description": "Like Earth-18 or Earth-1890, you come from a wild west world. \n\nIs the whole universe like that? Sure, why not.",
             "cost": {},
-            "id": "universeDivergencesCowboyPlanet"
+            "id": "universeDivergencesCowboyPlanet",
+            "image": ""
           }
         ],
         "subcategories": [],
@@ -542,7 +557,8 @@
               "emotionalSpectrumEmotionalSpectrumColor696969PowerPrismColor",
               "emotionalSpectrumEmotionalSpectrumColor696969BlackSunOrbColor",
               "universeOptionalRoyGBiv"
-            ]
+            ],
+            "image": ""
           },
           {
             "label": "Roy G. Biv",
@@ -562,7 +578,8 @@
               "emotionalSpectrumEmotionalSpectrumColor696969PowerPrismColor",
               "emotionalSpectrumEmotionalSpectrumColor696969BlackSunOrbColor",
               "universeOptionalDuochromeUniverse"
-            ]
+            ],
+            "image": ""
           },
           {
             "label": "Copernican Principle",
@@ -570,7 +587,8 @@
             "cost": {
               "Points": -1
             },
-            "id": "universeOptionalCopernicanPrinciple"
+            "id": "universeOptionalCopernicanPrinciple",
+            "image": ""
           },
           {
             "label": "Infinite Crises on Infinite Earths",
@@ -578,7 +596,8 @@
             "cost": {
               "Points": -25
             },
-            "id": "universeOptionalInfiniteCrisesOnInfiniteEarths"
+            "id": "universeOptionalInfiniteCrisesOnInfiniteEarths",
+            "image": ""
           },
           {
             "label": "Unemotional Source",
@@ -593,7 +612,8 @@
               "emotionalSpectrumEmotionalSpectrumColor696969ColorlessRingsColor",
               "emotionalSpectrumEmotionalSpectrumColor696969PowerPrismColor",
               "emotionalSpectrumEmotionalSpectrumColor696969BlackSunOrbColor"
-            ]
+            ],
+            "image": ""
           },
           {
             "label": "Shared Emotions",
@@ -638,7 +658,8 @@
                 },
                 "priority": 4
               }
-            ]
+            ],
+            "image": ""
           },
           {
             "label": "Limited Emotions",
@@ -646,7 +667,8 @@
             "cost": {
               "Points": -5
             },
-            "id": "universeOptionalLimitedEmotions"
+            "id": "universeOptionalLimitedEmotions",
+            "image": ""
           },
           {
             "label": "Choose Doom",
@@ -787,7 +809,8 @@
                 },
                 "priority": 14
               }
-            ]
+            ],
+            "image": ""
           },
           {
             "label": "Relict Population",
@@ -796,7 +819,8 @@
               "Points": -3
             },
             "id": "universeOptionalRelictPopulation",
-            "maxSelections": 3
+            "maxSelections": 3,
+            "image": ""
           },
           {
             "label": "Grounded Species",
@@ -807,7 +831,8 @@
             "id": "universeOptionalGroundedSpecies",
             "conflictsWith": [
               "universeOptionalOverpoweredSpecies"
-            ]
+            ],
+            "image": ""
           },
           {
             "label": "Overpowered Species",
@@ -818,7 +843,8 @@
             "id": "universeOptionalOverpoweredSpecies",
             "conflictsWith": [
               "universeOptionalGroundedSpecies"
-            ]
+            ],
+            "image": ""
           },
           {
             "label": "Light into the Darkness",
@@ -833,7 +859,8 @@
               "emotionalSpectrumEmotionalSpectrumColor696969FractalLanternsColor",
               "emotionalSpectrumEmotionalSpectrumColor696969ColorlessRingsColor",
               "emotionalSpectrumEmotionalSpectrumColor696969PowerPrismColor"
-            ]
+            ],
+            "image": ""
           }
         ],
         "subcategories": []
@@ -864,7 +891,8 @@
                 },
                 "priority": 1
               }
-            ]
+            ],
+            "image": ""
           },
           {
             "label": "Almeracian",
@@ -872,7 +900,8 @@
             "cost": {
               "Points": 17
             },
-            "id": "speciesSpeciesAlmeracian"
+            "id": "speciesSpeciesAlmeracian",
+            "image": ""
           },
           {
             "label": "Amazon",
@@ -880,7 +909,8 @@
             "cost": {
               "Points": 2
             },
-            "id": "speciesSpeciesAmazon"
+            "id": "speciesSpeciesAmazon",
+            "image": ""
           },
           {
             "label": "Atlantean",
@@ -888,7 +918,8 @@
             "cost": {
               "Points": 2
             },
-            "id": "speciesSpeciesAtlantean"
+            "id": "speciesSpeciesAtlantean",
+            "image": ""
           },
           {
             "label": "Bismollian",
@@ -896,7 +927,8 @@
             "cost": {
               "Points": 1
             },
-            "id": "speciesSpeciesBismollian"
+            "id": "speciesSpeciesBismollian",
+            "image": ""
           },
           {
             "label": "Bug",
@@ -904,7 +936,8 @@
             "cost": {
               "Points": 2
             },
-            "id": "speciesSpeciesBug"
+            "id": "speciesSpeciesBug",
+            "image": ""
           },
           {
             "label": "Coluan",
@@ -912,7 +945,8 @@
             "cost": {
               "Points": 1
             },
-            "id": "speciesSpeciesColuan"
+            "id": "speciesSpeciesColuan",
+            "image": ""
           },
           {
             "label": "Czarnian",
@@ -920,7 +954,8 @@
             "cost": {
               "Points": 18
             },
-            "id": "speciesSpeciesCzarnian"
+            "id": "speciesSpeciesCzarnian",
+            "image": ""
           },
           {
             "label": "Durlan",
@@ -928,7 +963,8 @@
             "cost": {
               "Points": 9
             },
-            "id": "speciesSpeciesDurlan"
+            "id": "speciesSpeciesDurlan",
+            "image": ""
           },
           {
             "label": "Grendan",
@@ -936,7 +972,8 @@
             "cost": {
               "Points": 2
             },
-            "id": "speciesSpeciesGrendan"
+            "id": "speciesSpeciesGrendan",
+            "image": ""
           },
           {
             "label": "H'lvenite",
