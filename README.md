@@ -161,6 +161,16 @@ npm run --silent images:export -- --all --exclude-host imgchest.com --exclude-ho
 
 Add `--apply` after exporting `IMGCHEST_API_TOKEN` locally to upload and update matching image fields. Existing `cdn.imgchest.com` images and repository assets are always skipped. `--exclude-host` includes subdomains and can be repeated. Keep `reports/image-export-report.json` to resume; inconclusive replacement checks retain uploads without duplicating them. Large migrations wait automatically for API quota; rerunning remains supported after interruptions. Some source hosts may still require manually saved image files. Neither Pinterest nor ImgChest guarantees permanent availability; replacement images must still pass the browser checks.
 
+### Manual image updates dashboard
+
+In the local visual editor, open **Manual Image Updates**. The dashboard uses the default export report and the most recent local or pre-push image-check report. It shows outstanding export entries and failed ImgChest links that are still referenced by a CYOA. Choose a CYOA from the sidebar to see its own unresolved and resolved queues, search its images, and open its pinned destination album. **Refresh** picks up newly generated reports.
+
+To show destination album links, set the dashboard's optional `IMGCHEST_POST_IDS` map in your local `.env`, for example `IMGCHEST_POST_IDS='{"naruto.json":"YOUR_ALBUM_ID"}'`. Use the series key shown beneath the CYOA title.
+
+Use **Copy URL** to copy the current image link and **Open album** to find the configured destination. Paste the direct ImgChest image URL into **Replacement ImgChest URL** and choose **Verify and save**. The server checks that the replacement loads from both player origins, then updates matching image fields across versions of that series and records the result under **Resolved**. The dashboard stores its local history in `reports/manual-image-replacements.json`.
+
+Choose **Compare images** before saving to see both previews and check for an exact file match. A byte-for-byte match confirms identical files. Re-encoding and metadata changes can produce different bytes for the same artwork, so review the previews if the files differ. The dashboard reports when either file could not be downloaded for comparison.
+
 Generated image reports and the resumable upload cache default to the Git-ignored `reports/` directory. Existing root-level image reports are migrated there by the exporter; passing a bare report filename still finds its migrated copy. CYOA data and shared configuration JSON remain tracked. Explicit `--output` paths are still supported.
 
 Automatic GitHub-hosted image rehosting and repair-PR creation have been removed because source hosts block runner downloads. CI still checks image availability and publishes diagnostic reports. Use the local exporter below for uploads and URL updates.

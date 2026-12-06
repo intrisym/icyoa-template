@@ -7268,6 +7268,28 @@
             applyEditorTheme(next);
         });
 
+        const imageDashboardLink = document.getElementById("imageDashboardLink");
+        imageDashboardLink?.addEventListener("click", async event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            if (versionBusy || imageDashboardLink.getAttribute("aria-busy") === "true") return;
+            imageDashboardLink.setAttribute("aria-busy", "true");
+            try {
+                if (tempSyncState.enabled && previewDataDirty) queueTempSave(cloneData(state.data));
+                while (tempSyncState.saving) await new Promise(resolve => setTimeout(resolve, 20));
+                if (tempSyncState.warningShown) return;
+                const destination = new URL(imageDashboardLink.href);
+                if (state.selectedFile) destination.searchParams.set("cyoa", state.selectedFile);
+                location.assign(destination.href);
+            } finally {
+                imageDashboardLink.removeAttribute("aria-busy");
+            }
+        });
+        const dashboardUpdate = sessionStorage.getItem("cyoa-image-dashboard-update");
+        window.addEventListener("pageshow", event => {
+            if (event.persisted && sessionStorage.getItem("cyoa-image-dashboard-update") !== dashboardUpdate) location.reload();
+        });
+
         openPreviewTabBtn?.addEventListener("click", () => {
             const opened = window.open(getPreviewUrl(), "_blank");
             if (!opened) {
