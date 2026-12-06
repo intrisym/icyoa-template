@@ -1384,6 +1384,13 @@ input.image-url-caution {
     display: none;
 }
 
+.image-dashboard-link {
+    align-self: flex-start;
+    color: var(--accent);
+    font-size: 14px;
+    text-underline-offset: .2em;
+}
+
 dialog::backdrop {
     background: rgba(0, 0, 0, 0.55);
 }

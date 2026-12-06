@@ -140,25 +140,25 @@
             "label": "Random Portal",
             "description": "You just got dumped through a portal into a different world. This can either be an established setting or a new one. You appear with no identity, but you will be able to locate help in getting yourself settled fairly easily. ",
             "id": "worldHowDidThisHappenRandomPortal",
-            "image": "https://cdn.imgchest.com/files/96729fdb6ad8.jpeg"
+            "image": "https://cdn.imgchest.com/files/f9fd38971515.jpeg"
           },
           {
             "label": "Cosmic Event",
             "description": "Sometime in the last month, an event happened, and superpowers are now a thing. It could have been just a second ago if you want. Whatever the case, you are one of the first with powers, though not necessarily the most powerful. ",
             "id": "worldHowDidThisHappenCosmicEvent",
-            "image": "https://cdn.imgchest.com/files/6242fb6e8e9d.webp"
+            "image": "https://cdn.imgchest.com/files/26883e68c0e7.webp"
           },
           {
             "label": "Crossover!",
             "description": "A combination of Random Portal and Cosmic Event. Your world, and a world from a supernatural setting are now colliding. This can take the form of random portals connecting the two worlds, or maybe your two planets actually being combined in one big mosaic. ",
             "id": "worldHowDidThisHappenCrossover",
-            "image": "https://cdn.imgchest.com/files/bb9e57bbc17a.jpeg"
+            "image": "https://cdn.imgchest.com/files/e2f8f9b69d58.jpeg"
           },
           {
             "label": "Living under a rock",
             "description": "So... it turns out that superpowers have always been a thing, you have just been really, really oblivious about it up until now.. Surprise? ",
             "id": "worldHowDidThisHappenLivingUnderARock",
-            "image": "https://cdn.imgchest.com/files/d8d5b75eba46.png"
+            "image": "https://cdn.imgchest.com/files/ce0fdb255ef8.png"
           }
         ],
         "subcategories": [],
@@ -176,7 +176,7 @@
             "label": "Everyone",
             "description": "Every person on the planet has at least some superpower, even if it is a somewhat weak one. People who are basically ordinary humans are extremely rare. ",
             "id": "worldHowCommonAreSuperpowersEveryone",
-            "image": "https://cdn.imgchest.com/files/a665c7d482b9.jpeg"
+            "image": "https://cdn.imgchest.com/files/510271074ad4.jpeg"
           },
           {
             "label": "Numerous",
@@ -188,19 +188,19 @@
             "label": "Fairly Common",
             "description": "Between one in ten to one hundred people has a power, and artificial powers can be created successfully more often than not. ",
             "id": "worldHowCommonAreSuperpowersFairlyCommon",
-            "image": "https://cdn.imgchest.com/files/aeab71aea9fe.jpeg"
+            "image": "https://cdn.imgchest.com/files/aa3225ef50f1.jpeg"
           },
           {
             "label": "Scattered",
             "description": "Only around one person in ten thousand will have a superpower, though they will likely be strong if they do. ",
             "id": "worldHowCommonAreSuperpowersScattered",
-            "image": "https://cdn.imgchest.com/files/24dde9c1b994.jpeg"
+            "image": "https://cdn.imgchest.com/files/6866909e820a.jpeg"
           },
           {
             "label": "Rare",
             "description": "Superpowers are one in a million, or possibly even a bit less, and will be considered to be a very valuable commodity. ",
             "id": "worldHowCommonAreSuperpowersRare",
-            "image": "https://cdn.imgchest.com/files/996bc2584b3b.jpeg"
+            "image": "https://cdn.imgchest.com/files/ef9c41c0912e.jpeg"
           },
           {
             "label": "Unique",
@@ -245,25 +245,25 @@
               }
             ],
             "id": "worldWhatIsTheBalanceOfTheWorldEvilRules",
-            "image": "https://cdn.imgchest.com/files/21c6d7ee25dc.jpeg"
+            "image": "https://cdn.imgchest.com/files/ef6b4606ba35.jpeg"
           },
           {
             "label": "Many Evil, Few Good",
             "description": "Villains outnumber the heroes, but all hope is not lost. The heroes are still putting up a fight and the balance could possibly shift more in their favor if you decided to help them.",
             "id": "worldWhatIsTheBalanceOfTheWorldManyEvilFewGood",
-            "image": "https://cdn.imgchest.com/files/370974b996a1.jpeg"
+            "image": "https://cdn.imgchest.com/files/5b7b0376aa92.jpeg"
           },
           {
             "label": "Even Fight",
             "description": "Things are more or less even. The heroes and villains both win and lose fairly regularly and things have settled into a semi-comfortable status quo.",
             "id": "worldWhatIsTheBalanceOfTheWorldEvenFight",
-            "image": "https://cdn.imgchest.com/files/75980255b0f5.jpeg"
+            "image": "https://cdn.imgchest.com/files/6e1d72de742c.jpeg"
           },
           {
             "label": "Many Good, Few Evil",
             "description": "The side of angels is definitely winning this fight, with any villains out there having to keep their heads down for the most part. They may get in a few good hits, but the heroes will come down on them more often than not. ",
             "id": "worldWhatIsTheBalanceOfTheWorldManyGoodFewEvil",
-            "image": "https://cdn.imgchest.com/files/034611325073.jpeg"
+            "image": "https://cdn.imgchest.com/files/cd7e5e242911.jpeg"
           },
           {
             "label": "Good Rules",
@@ -281,7 +281,7 @@
               }
             ],
             "id": "worldWhatIsTheBalanceOfTheWorldGoodRules",
-            "image": "https://cdn.imgchest.com/files/700461649f02.jpeg"
+            "image": "https://cdn.imgchest.com/files/ec10181462b1.jpeg"
           }
         ],
         "subcategories": [],
@@ -299,7 +299,7 @@
             "label": "Other",
             "description": "Maybe you dislike the whole good/evil dichotomy? Then you can define some other balance between two forces, such as science and mysticism or comedy and tragedy, but the rules about Rules still apply. \n\nIf the side you favor completely dominates, it will count as a [color=gold]Boon[/color] for you, while if the side you oppose dominates, it will be a [color=red]Bane[/color].",
             "id": "worldBalanceOfTheWorldMiscOther",
-            "image": "https://cdn.imgchest.com/files/37bf7404e75c.jpeg"
+            "image": "https://cdn.imgchest.com/files/ae453b0d562c.jpeg"
           }
         ],
         "subcategories": [],
@@ -320,19 +320,19 @@
             "label": "Genetics",
             "description": "The origin of your powers lie within your DNA. Some quirk or mutation has caused your boy to alter itself, granting your many and varied abilities. This has the benefit of making your powers harder to take away from you, but it also means that they are more closely tied to your health and physical condition, and will likely strain your body to use.",
             "id": "originStoryOriginStoryGenetics",
-            "image": "https://cdn.imgchest.com/files/2f8400ac71a2.jpeg"
+            "image": "https://cdn.imgchest.com/files/88dadc230aad.jpeg"
           },
           {
             "label": "Psionics",
             "description": "Your powers are a function of your mind, reaching out to alter the world around you with your mere thoughts. Your powers will generally be easier for you to control, but will be dependent on your mental state and focus, and backlash from them could end up harming your mind. ",
             "id": "originStoryOriginStoryPsionics",
-            "image": "https://cdn.imgchest.com/files/8ff58a04f459.jpeg"
+            "image": "https://cdn.imgchest.com/files/2d98f2dc4210.jpeg"
           },
           {
             "label": "Magic",
             "description": "Your powers come from a mystic source. Whether it is spells you have discovered in an ancient tomb, sorcery tied to your bloodline, or perhaps a gift with alchemy, your powers come from magic, and are tied to your creativity. This means that they could grow in unexpected ways, but also that they may have symbolic weaknesses or other disadvantages that other practitioners could exploit. ",
             "id": "originStoryOriginStoryMagic",
-            "image": "https://cdn.imgchest.com/files/835c020bae88.jpeg"
+            "image": "https://cdn.imgchest.com/files/b5d5fcbc2805.jpeg"
           },
           {
             "label": "Tech",
@@ -352,7 +352,7 @@
             ],
             "id": "originStoryOriginStoryCosmic",
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/225af31a9244.jpeg"
+            "image": "https://cdn.imgchest.com/files/310cbc9d09af.jpeg"
           },
           {
             "label": "Training",
@@ -372,7 +372,7 @@
             "label": "None",
             "description": "Your powers do not have any identifiable origin, they just are. This means that, while they are not exactly outstanding in any given area, they will not have any particular weaknesses either. ",
             "id": "originStoryOriginStoryNone",
-            "image": "https://cdn.imgchest.com/files/1fb58d27a3d5.webp"
+            "image": "https://cdn.imgchest.com/files/ee39dda4c710.webp"
           }
         ],
         "subcategories": [],
@@ -390,13 +390,13 @@
             "label": "Accident",
             "description": "Your powers were bestowed on you by accident, and you are not entirely sure how to replicate the accident. Whether some chemicals spilling in a lab, or being caught up in some ritual, you probably should have died, but you got powers instead. ",
             "id": "originStoryOriginModifiersAccident",
-            "image": "https://cdn.imgchest.com/files/7b83cdfd62d7.jpeg"
+            "image": "https://cdn.imgchest.com/files/67981664af88.jpeg"
           },
           {
             "label": "Symbiotic",
             "description": "Your powers do not actually exist in you, but actually come from someone or something that is bound to you, such as an alien parasite, possessing spirit, AI in your cybernetics, or something else. ",
             "id": "originStoryOriginModifiersSymbiotic",
-            "image": "https://cdn.imgchest.com/files/0e60885c8163.jpeg"
+            "image": "https://cdn.imgchest.com/files/f98a9a8108aa.jpeg"
           },
           {
             "label": "Temporary",
@@ -410,7 +410,7 @@
             ],
             "id": "originStoryOriginModifiersTemporary",
             "borderColor": "red",
-            "image": "https://cdn.imgchest.com/files/c3f34b15df54.png"
+            "image": "https://cdn.imgchest.com/files/59ea93b48aa7.png"
           }
         ],
         "subcategories": [],
@@ -442,7 +442,7 @@
               }
             ],
             "borderColor": "red",
-            "image": "https://cdn.imgchest.com/files/f35e4b430760.jpeg"
+            "image": "https://cdn.imgchest.com/files/965c675877eb.jpeg"
           },
           {
             "label": "Fighting Family",
@@ -462,7 +462,7 @@
                 "Equipment"
               ]
             },
-            "image": "https://cdn.imgchest.com/files/de3a1efdd9ad.jpeg"
+            "image": "https://cdn.imgchest.com/files/7183d7b34699.jpeg"
           },
           {
             "label": "Local Team",
@@ -482,7 +482,7 @@
                 "Equipment"
               ]
             },
-            "image": "https://cdn.imgchest.com/files/f7d7f9fea57c.jpeg"
+            "image": "https://cdn.imgchest.com/files/7f56ab30a837.jpeg"
           },
           {
             "label": "National Franchise",
@@ -502,7 +502,7 @@
                 "Equipment"
               ]
             },
-            "image": "https://cdn.imgchest.com/files/745d6a6efccf.jpeg"
+            "image": "https://cdn.imgchest.com/files/3bfa81a51254.jpeg"
           },
           {
             "label": "World-Wide Organization",
@@ -555,7 +555,7 @@
               }
             ],
             "borderColor": "red",
-            "image": "https://cdn.imgchest.com/files/f42951524b0d.jpeg"
+            "image": "https://cdn.imgchest.com/files/def13ae6c99e.jpeg"
           },
           {
             "label": "Average Joe",
@@ -568,7 +568,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/b8c3176fecac.jpeg"
+            "image": "https://cdn.imgchest.com/files/77b4a2b51d0c.jpeg"
           },
           {
             "label": "Icon",
@@ -583,7 +583,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/3bb9e4d29b45.jpeg"
+            "image": "https://cdn.imgchest.com/files/3752c4bd6b63.jpeg"
           }
         ],
         "subcategories": [],
@@ -612,7 +612,7 @@
             ],
             "id": "powersPowersEnhancedStrength",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/84ebcc458d39.jpeg"
+            "image": "https://cdn.imgchest.com/files/de3a28664f67.jpeg"
           },
           {
             "label": "Enhanced Durability",
@@ -631,7 +631,7 @@
             ],
             "id": "powersPowersEnhancedDurability",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/bf787f8891a8.jpeg"
+            "image": "https://cdn.imgchest.com/files/d4e5bea054e5.jpeg"
           },
           {
             "label": "Enhanced Agility",
@@ -669,7 +669,7 @@
             ],
             "id": "powersPowersRegeneration",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/79b5f38db663.jpeg"
+            "image": "https://cdn.imgchest.com/files/d7f614759fb7.jpeg"
           },
           {
             "label": "Healing",
@@ -688,7 +688,7 @@
             ],
             "id": "powersPowersHealing",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/e24f73732dac.jpeg"
+            "image": "https://cdn.imgchest.com/files/d9e5e0518ca2.jpeg"
           },
           {
             "label": "Shapeshift",
@@ -707,7 +707,7 @@
             ],
             "id": "powersPowersShapeshift",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/6ff00529c9c1.jpeg"
+            "image": "https://cdn.imgchest.com/files/977cb8df52d6.jpeg"
           },
           {
             "label": "Hyper Running",
@@ -731,7 +731,7 @@
             ],
             "id": "powersPowersHyperRunning",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/75d96917323b.jpeg"
+            "image": "https://cdn.imgchest.com/files/64bd55a2f12f.jpeg"
           },
           {
             "label": "Invisibility",
@@ -755,7 +755,7 @@
             ],
             "id": "powersPowersInvisibility",
             "maxSelections": 4,
-            "image": "https://cdn.imgchest.com/files/07fbd08e927b.jpeg"
+            "image": "https://cdn.imgchest.com/files/2c54c993d991.jpg"
           },
           {
             "label": "Intangibility",
@@ -774,7 +774,7 @@
             ],
             "id": "powersPowersIntangibility",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/a947841b448e.jpeg"
+            "image": "https://cdn.imgchest.com/files/b6e50929ed89.jpeg"
           },
           {
             "label": "Enhanced Sight",
@@ -798,7 +798,7 @@
             ],
             "id": "powersPowersEnhancedSight",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/e3b0e04bfa62.jpeg"
+            "image": "https://cdn.imgchest.com/files/b4e511cc8657.jpeg"
           },
           {
             "label": "Enhanced Hearing",
@@ -822,7 +822,7 @@
             ],
             "id": "powersPowersEnhancedHearing",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/2bd573417ef5.webp"
+            "image": "https://cdn.imgchest.com/files/7a6cdebc838f.webp"
           },
           {
             "label": "Enhanced Nose",
@@ -846,7 +846,7 @@
             ],
             "id": "powersPowersEnhancedNose",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/6941fd0fb5d3.jpeg"
+            "image": "https://cdn.imgchest.com/files/63771b55ee64.jpeg"
           },
           {
             "label": "Thought-Reading",
@@ -870,7 +870,7 @@
             ],
             "id": "powersPowersThoughtReading",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/1b0acadc8465.jpeg"
+            "image": "https://cdn.imgchest.com/files/64b7a4abd290.jpeg"
           },
           {
             "label": "Psychometry",
@@ -961,7 +961,7 @@
             ],
             "id": "powersPowersExtraSense",
             "maxSelections": 15,
-            "image": "https://cdn.imgchest.com/files/a732758dcdd3.png"
+            "image": "https://cdn.imgchest.com/files/a404fa2ace26.png"
           },
           {
             "label": "Precognition",
@@ -985,7 +985,7 @@
             ],
             "id": "powersPowersPrecognition",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/1d88cca9da54.jpeg"
+            "image": "https://cdn.imgchest.com/files/ef70d0b642df.jpeg"
           },
           {
             "label": "Technopathy",
@@ -1004,7 +1004,7 @@
             ],
             "id": "powersPowersTechnopathy",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/2ab39fd7d83a.jpeg"
+            "image": "https://cdn.imgchest.com/files/f5bcd1994600.jpeg"
           },
           {
             "label": "Enhanced Mind",
@@ -1023,7 +1023,7 @@
             ],
             "id": "powersPowersEnhancedMind",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/9ef365975f8a.jpeg"
+            "image": "https://cdn.imgchest.com/files/f34503261500.jpeg"
           },
           {
             "label": "Luck",
@@ -1042,7 +1042,7 @@
             ],
             "id": "powersPowersLuck",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/9a5b5daf5e4b.jpeg"
+            "image": "https://cdn.imgchest.com/files/e55d8886e5b4.jpeg"
           },
           {
             "label": "Telekinetics",
@@ -1066,7 +1066,7 @@
             ],
             "id": "powersPowersTelekinetics",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/f8fafda12caf.webp"
+            "image": "https://cdn.imgchest.com/files/c40622226568.webp"
           },
           {
             "label": "Force Blast",
@@ -1085,7 +1085,7 @@
             ],
             "id": "powersPowersForceBlast",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/de1aa5d7cfcc.webp"
+            "image": "https://cdn.imgchest.com/files/97558f630d51.jpeg"
           },
           {
             "label": "Barriers",
@@ -1109,7 +1109,7 @@
             ],
             "id": "powersPowersBarriers",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/4e7528f4f3d6.jpeg"
+            "image": "https://cdn.imgchest.com/files/44a83fd4a29c.jpeg"
           },
           {
             "label": "Fire Control",
@@ -1128,7 +1128,7 @@
             ],
             "id": "powersPowersFireControl",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/6d08cab001fd.png"
+            "image": "https://cdn.imgchest.com/files/0dd18f2680a4.png"
           },
           {
             "label": "Water Control",
@@ -1147,7 +1147,7 @@
             ],
             "id": "powersPowersWaterControl",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/e5f0e1343a77.jpeg"
+            "image": "https://cdn.imgchest.com/files/a7bc98990fb9.jpeg"
           },
           {
             "label": "Earth Control",
@@ -1166,7 +1166,7 @@
             ],
             "id": "powersPowersEarthControl",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/b83700f71ceb.jpeg"
+            "image": "https://cdn.imgchest.com/files/a51f0f3b22b2.jpeg"
           },
           {
             "label": "Air Control",
@@ -1185,7 +1185,7 @@
             ],
             "id": "powersPowersAirControl",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/c77cde9371d5.jpeg"
+            "image": "https://cdn.imgchest.com/files/cc64e8caffb3.jpeg"
           },
           {
             "label": "Lightning Control",
@@ -1204,7 +1204,7 @@
             ],
             "id": "powersPowersLightningControl",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/21844fef6320.jpeg"
+            "image": "https://cdn.imgchest.com/files/38f6ccaa5498.jpeg"
           },
           {
             "label": "Ice Control",
@@ -1223,7 +1223,7 @@
             ],
             "id": "powersPowersIceControl",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/044adedea7e8.jpeg"
+            "image": "https://cdn.imgchest.com/files/cd8851f10881.jpeg"
           },
           {
             "label": "Plants Control",
@@ -1242,7 +1242,7 @@
             ],
             "id": "powersPowersPlantsControl",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/c2afdfaf9e74.jpeg"
+            "image": "https://cdn.imgchest.com/files/c7f07dad2398.jpeg"
           },
           {
             "label": "Light Control",
@@ -1261,7 +1261,7 @@
             ],
             "id": "powersPowersLightControl",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/7bd5650b6202.webp"
+            "image": "https://cdn.imgchest.com/files/981aa25dbc7a.webp"
           },
           {
             "label": "Shadow Control",
@@ -1280,7 +1280,7 @@
             ],
             "id": "powersPowersShadowControl",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/251730c0036c.jpeg"
+            "image": "https://cdn.imgchest.com/files/7d90f56526f2.jpeg"
           },
           {
             "label": "Doppelganger",
@@ -1323,7 +1323,7 @@
             ],
             "id": "powersPowersSummons",
             "maxSelections": 8,
-            "image": "https://cdn.imgchest.com/files/a756b731d7ac.jpeg"
+            "image": "https://cdn.imgchest.com/files/d99665dae775.jpeg"
           },
           {
             "label": "Animation",
@@ -1342,7 +1342,7 @@
             ],
             "id": "powersPowersAnimation",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/821aac1e5e21.webp"
+            "image": "https://cdn.imgchest.com/files/e5b18a9efa0c.png"
           },
           {
             "label": "Flight",
@@ -1390,7 +1390,7 @@
             ],
             "id": "powersPowersTeleportation",
             "maxSelections": 4,
-            "image": "https://cdn.imgchest.com/files/4b3e66edf210.jpeg"
+            "image": "https://cdn.imgchest.com/files/6215cb59e716.jpeg"
           },
           {
             "label": "Portals",
@@ -1409,7 +1409,7 @@
             ],
             "id": "powersPowersPortals",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/5d0adc29ea7d.jpeg"
+            "image": "https://cdn.imgchest.com/files/49f0e100b3af.jpeg"
           },
           {
             "label": "Wall Walking",
@@ -1433,7 +1433,7 @@
             ],
             "id": "powersPowersWallWalking",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/526f9a53bc59.jpeg"
+            "image": "https://cdn.imgchest.com/files/6f732a74267c.jpeg"
           },
           {
             "label": "Conjuration",
@@ -1476,7 +1476,7 @@
             ],
             "id": "powersPowersDomain",
             "maxSelections": 4,
-            "image": "https://cdn.imgchest.com/files/3d81c3f3edee.jpeg"
+            "image": "https://cdn.imgchest.com/files/45e2e29e9ce1.jpeg"
           },
           {
             "label": "Copy",
@@ -1500,7 +1500,7 @@
             ],
             "id": "powersPowersCopy",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/bf02f0d408c4.jpeg"
+            "image": "https://cdn.imgchest.com/files/13b82e3dd1b5.jpeg"
           },
           {
             "label": "Null",
@@ -1524,7 +1524,7 @@
             ],
             "id": "powersPowersNull",
             "maxSelections": 3,
-            "image": "https://cdn.imgchest.com/files/5252cddef0dd.jpeg"
+            "image": "https://cdn.imgchest.com/files/954a11071039.jpeg"
           },
           {
             "label": "Gift",
@@ -1543,7 +1543,7 @@
             ],
             "id": "powersPowersGift",
             "maxSelections": 2,
-            "image": "https://cdn.imgchest.com/files/963fccd9d389.jpeg"
+            "image": "https://cdn.imgchest.com/files/9883caa1b581.jpeg"
           }
         ],
         "subcategories": [],
@@ -1582,7 +1582,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/c6e5c5f54215.jpeg"
+            "image": "https://cdn.imgchest.com/files/32ee9673feb6.jpeg"
           },
           {
             "label": "Martial Arts",
@@ -1642,7 +1642,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/fd16a0067650.jpeg"
+            "image": "https://cdn.imgchest.com/files/5c3d9d060cab.jpeg"
           },
           {
             "label": "Stealth",
@@ -1662,7 +1662,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/3f547a293fb5.jpeg"
+            "image": "https://cdn.imgchest.com/files/f36d4abb0b21.jpeg"
           },
           {
             "label": "Diguise",
@@ -1682,7 +1682,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/4beff42b2b58.jpeg"
+            "image": "https://cdn.imgchest.com/files/c06e37147839.jpeg"
           },
           {
             "label": "Firearms",
@@ -1702,7 +1702,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/18018f4ec1e1.jpeg"
+            "image": "https://cdn.imgchest.com/files/15a38d392f2b.jpeg"
           },
           {
             "label": "Tactics",
@@ -1722,7 +1722,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/316392be0581.jpeg"
+            "image": "https://cdn.imgchest.com/files/94721e9b4693.jpeg"
           },
           {
             "label": "Hacker",
@@ -1742,7 +1742,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/ab55f9800a45.jpeg"
+            "image": "https://cdn.imgchest.com/files/7d649275ddf8.jpeg"
           },
           {
             "label": "First Aid",
@@ -1762,7 +1762,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/a0487a76fe94.jpeg"
+            "image": "https://cdn.imgchest.com/files/5d4c668c03ef.jpeg"
           },
           {
             "label": "Arcana",
@@ -1782,7 +1782,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/39faa360d976.jpeg"
+            "image": "https://cdn.imgchest.com/files/30622e84d196.jpeg"
           },
           {
             "label": "Willpower",
@@ -1802,7 +1802,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/1b5547f4c7bc.jpeg"
+            "image": "https://cdn.imgchest.com/files/6cfe15ddd760.jpeg"
           },
           {
             "label": "Glibness",
@@ -1822,7 +1822,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/13b9696a0fab.jpeg"
+            "image": "https://cdn.imgchest.com/files/179bdcbe3bc1.jpeg"
           },
           {
             "label": "Business",
@@ -1857,7 +1857,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/236d3ee38bb1.jpeg"
+            "image": "https://cdn.imgchest.com/files/fc7c454a943b.jpeg"
           }
         ],
         "subcategories": [],
@@ -1881,43 +1881,43 @@
             "label": "Costume",
             "description": "A personally designed costume that offers a decent level of protection, equivalent to bullet-proof decent levels of protection in the areas it covers. Comes with several copies, including more formal versions or other variants, if desired. ",
             "id": "skillsAndEquipmentEquipmentCostume",
-            "image": "https://cdn.imgchest.com/files/ed672138ba8d.jpeg"
+            "image": "https://cdn.imgchest.com/files/5e094383fd4c.jpeg"
           },
           {
             "label": "Glider Cape",
             "description": "A large cape that is designed to flow out of your way, preventing you from getting tangled or tripped up in it. Can extend out to a set of gliding wings to allow for limited aerial movement. ",
             "id": "skillsAndEquipmentEquipmentGliderCape",
-            "image": "https://cdn.imgchest.com/files/bc122e0b4c0e.jpeg"
+            "image": "https://cdn.imgchest.com/files/6f4d31f77b00.jpeg"
           },
           {
             "label": "Grappling Hook",
             "description": "A hand-held device that can fire a 'hook' that can latch onto most surfaces without damaging them, and that has a special winch that can lift the weight of a couple of humans easily if needed. Comes with several dozen feet of reusable cable. ",
             "id": "skillsAndEquipmentEquipmentGrapplingHook",
-            "image": "https://cdn.imgchest.com/files/4b98a389b3b7.jpeg"
+            "image": "https://cdn.imgchest.com/files/5fc8a46cb5ae.jpeg"
           },
           {
             "label": "Collapsible Weapon",
             "description": "A basic, but indestructible melee weapon, such a a blade or staff which can be collapsed down for easy transport. Has a heating, an electrifying, a vibration, and a gas dispensing attachment. Can hold one of these attachments at a time. ",
             "id": "skillsAndEquipmentEquipmentCollapsibleWeapon",
-            "image": "https://cdn.imgchest.com/files/c63778147afb.jpeg"
+            "image": "https://cdn.imgchest.com/files/4336ab393331.jpeg"
           },
           {
             "label": "Ranged Weapon",
             "description": "A ranged weapon, such as a wireless taser, handgun, or crossbow. Comes with a large supply of ammunition if needed, and a cheap source for getting more. ",
             "id": "skillsAndEquipmentEquipmentRangedWeapon",
-            "image": "https://cdn.imgchest.com/files/53ff4ac6a511.jpeg"
+            "image": "https://cdn.imgchest.com/files/029838fca27f.jpeg"
           },
           {
             "label": "Throwing Item",
             "description": "A very large supply of small boomerangs, throwing knives, or other thrown objects. Comes with a cheap source for getting more. Can come in explosive. taser sticky web, or flashing varieties. ",
             "id": "skillsAndEquipmentEquipmentThrowingItem",
-            "image": "https://cdn.imgchest.com/files/1602723c13c8.jpeg"
+            "image": "https://cdn.imgchest.com/files/52faff029173.jpeg"
           },
           {
             "label": "Smoke Bombs",
             "description": "A large supply of small spheres that can release a large amount of harmless smoke to obscure vision. Comes with a special visor that can see through the smoke, and a cheap source for getting more bombs. Can come in tear gas, sleeping gas, or stink bombs varieties. ",
             "id": "skillsAndEquipmentEquipmentSmokeBombs",
-            "image": "https://cdn.imgchest.com/files/af8f6670cb1c.jpeg"
+            "image": "https://cdn.imgchest.com/files/8f6694f75354.jpeg"
           },
           {
             "label": "Scanning Goggles",
@@ -1969,7 +1969,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/6048632425b9.jpeg"
+            "image": "https://cdn.imgchest.com/files/e9ffedfbf869.jpeg"
           },
           {
             "label": "Holo-Cloak",
@@ -1984,13 +1984,13 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/6f9dcf8b531d.jpeg"
+            "image": "https://cdn.imgchest.com/files/02107f9a17ba.jpeg"
           },
           {
             "label": "Hideout",
             "description": "A small storage hideout with a couple of concealed entrances. Contains very basic utilities, but functions more as a storage location than a place to stay. ",
             "id": "skillsAndEquipmentEquipmentHideout",
-            "image": "https://cdn.imgchest.com/files/716f40f490e9.jpeg"
+            "image": "https://cdn.imgchest.com/files/a39ee8b2eb7e.jpeg"
           },
           {
             "label": "Lair",
@@ -2005,7 +2005,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/f300d861bfb1.jpeg"
+            "image": "https://cdn.imgchest.com/files/e4b03267684f.jpeg"
           }
         ],
         "subcategories": [],
@@ -2049,7 +2049,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/8638738e4970.jpeg"
+            "image": "https://cdn.imgchest.com/files/ea2a017bab13.jpeg"
           },
           {
             "label": "D-Feats",
@@ -2068,7 +2068,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/9fb68341586c.jpeg"
+            "image": "https://cdn.imgchest.com/files/8d5be41018f0.jpeg"
           },
           {
             "label": "Verminites",
@@ -2087,7 +2087,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/f93094f7d09f.jpeg"
+            "image": "https://cdn.imgchest.com/files/32f6a4c240de.jpeg"
           },
           {
             "label": "H.A.M",
@@ -2106,7 +2106,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/18ba1a548bba.png"
+            "image": "https://cdn.imgchest.com/files/e4cb6952fb56.png"
           },
           {
             "label": "The Clique",
@@ -2143,7 +2143,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/10759f9d5a77.webp"
+            "image": "https://cdn.imgchest.com/files/a5c7dfeda58d.webp"
           }
         ],
         "subcategories": [],
@@ -2180,7 +2180,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/94826e11f876.jpeg"
+            "image": "https://cdn.imgchest.com/files/a20d3f1314f7.jpeg"
           },
           {
             "label": "Gravistar",
@@ -2199,7 +2199,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/035eafe6041b.webp"
+            "image": "https://cdn.imgchest.com/files/ea2fe51c09e7.webp"
           },
           {
             "label": "Treasure",
@@ -2218,7 +2218,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/357a208eb168.jpeg"
+            "image": "https://cdn.imgchest.com/files/26c6e93df090.jpeg"
           },
           {
             "label": "BladeFall",
@@ -2275,7 +2275,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/e7921df4d0cc.jpeg"
+            "image": "https://cdn.imgchest.com/files/2e005c81db77.jpeg"
           },
           {
             "label": "Cogwheel",
@@ -2294,7 +2294,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/6a7851f4f733.jpeg"
+            "image": "https://cdn.imgchest.com/files/e1b23bccc350.jpeg"
           },
           {
             "label": "Endgame",
@@ -2331,7 +2331,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/d825f06f1b8f.jpeg"
+            "image": "https://cdn.imgchest.com/files/daa9a14bded9.jpeg"
           },
           {
             "label": "Roundstep",
@@ -2350,7 +2350,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/9d1f348cb49c.webp"
+            "image": "https://cdn.imgchest.com/files/94a5730800be.webp"
           },
           {
             "label": "Old Man Gnome",
@@ -2369,7 +2369,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/47d585f6d2b1.jpeg"
+            "image": "https://cdn.imgchest.com/files/ea9b1aa1293d.jpeg"
           },
           {
             "label": "Waymotion",
@@ -2388,7 +2388,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/ff35f2337e1f.jpeg"
+            "image": "https://cdn.imgchest.com/files/aa55b3f44cec.jpeg"
           },
           {
             "label": "Goblinforge",
@@ -2407,7 +2407,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/ebe1aad662bb.jpeg"
+            "image": "https://cdn.imgchest.com/files/17ed03d545fe.jpeg"
           },
           {
             "label": "Liger",
@@ -2444,7 +2444,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/9851635ce63f.jpeg"
+            "image": "https://cdn.imgchest.com/files/fc44c96c7835.jpeg"
           }
         ],
         "subcategories": [],
@@ -2483,7 +2483,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/46c1b2d12b78.jpeg"
+            "image": "https://cdn.imgchest.com/files/8b4c17d224b8.jpeg"
           },
           {
             "label": "Blankman",
@@ -2504,7 +2504,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/d38d04acd1d3.jpeg"
+            "image": "https://cdn.imgchest.com/files/4637b2af23eb.jpeg"
           },
           {
             "label": "Excelius",
@@ -2545,7 +2545,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/e6cceac714c4.jpeg"
+            "image": "https://cdn.imgchest.com/files/662c4ec79ba4.jpeg"
           },
           {
             "label": "Evergreen",
@@ -2566,7 +2566,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/c57acb1a8f22.jpeg"
+            "image": "https://cdn.imgchest.com/files/2348aa1e2667.jpeg"
           },
           {
             "label": "Boilerplate",
@@ -2587,7 +2587,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/7aeb38228ebe.jpeg"
+            "image": "https://cdn.imgchest.com/files/abf5b1271e63.jpeg"
           }
         ],
         "subcategories": [],
@@ -2627,7 +2627,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/18f2374dbe54.jpeg"
+            "image": "https://cdn.imgchest.com/files/8e13d3269703.jpeg"
           },
           {
             "label": "Loco",
@@ -2648,7 +2648,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/a7cc78817d71.jpeg"
+            "image": "https://cdn.imgchest.com/files/417747f7d6ef.jpeg"
           },
           {
             "label": "Nimrod",
@@ -2669,7 +2669,7 @@
                 }
               }
             ],
-            "image": "https://cdn.imgchest.com/files/27f2d2189518.jpeg"
+            "image": "https://cdn.imgchest.com/files/2f18e2912b69.jpeg"
           }
         ],
         "subcategories": [],
@@ -2695,21 +2695,21 @@
             "description": "Do you like one of the listed choices, but want to alter a few details, such as gender or personality. You can do so, with the only limitation being that you cannot make them more dangerous or competent than they currently are, and you cannot make them fall in love with you unless you took **Perfect Match**\n\nIt is up to you whether the unchosen choices will exist in your new world or not. ",
             "id": "alliesOtherAlternate",
             "prerequisites": "!originStoryYourTeamLoneWolf",
-            "image": "https://cdn.imgchest.com/files/091cddd874d6.jpeg"
+            "image": "https://cdn.imgchest.com/files/8e52664fa596.jpeg"
           },
           {
             "label": "Canon",
             "description": "If you want, and you are merged with / part of an existing franchise, you can gain a canonical character as an ally. This can take the form of a team of young sidekicks / D-list level characters as a single selection, along the lines of the sidekick teams listed above. \n\nIf your character is very well-known throughout the setting (Iron Man or Batman), they would count as an icon and thus a [color=gold]Boon[/color] for you. \n\nIf the character is extraordinarily powerful and can shake the very setting with their actions (such as Silver Surfer or Darkseid), they count as a Supericon and thus require [color=gold]Two Boons[/color] to pay for them.",
             "id": "alliesOtherCanon",
             "prerequisites": "!originStoryYourTeamLoneWolf",
-            "image": "https://cdn.imgchest.com/files/9c4af5ae3366.jpeg"
+            "image": "https://cdn.imgchest.com/files/131717829e53.jpg"
           },
           {
             "label": "Custom",
             "description": "You can custom-build a character and their powers, but it costs a flat [color=gold]Boon[/color] to do so. You can choose to make three Sidekick-level characters as a team if you want. You will make selections for Power Level, Origin Story, Origin Modifiers, and Powers, paying for any [color=gold]Boons[/color] that you take, and ignoring any [color=red]Banes[/color] that you select \n\nIn other words, you have to pay for your ally's [color=gold]Boons[/color] with your own [color=red]Banes[/color]",
             "id": "alliesOtherCustom",
             "prerequisites": "!originStoryYourTeamLoneWolf",
-            "image": "https://cdn.imgchest.com/files/68dc3ede5c7d.jpeg"
+            "image": "https://cdn.imgchest.com/files/84cd8fab2865.jpeg"
           }
         ],
         "subcategories": [],
@@ -2735,28 +2735,28 @@
             "description": "You have several non-powered contacts, whether in the police, local criminals, politics, or research groups. They can help you out with various logistics or research, but won't be much help if it comes to a fight. ",
             "id": "boonsAndBanesBoonsContacts",
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/911c3507f9af.webp"
+            "image": "https://cdn.imgchest.com/files/c6c37c29e75f.webp"
           },
           {
             "label": "Fan Club",
             "description": "For whatever reason, your superpowered persona will prove toe be fairly popular, and thus, licensed merchandise of you will be fairly profitable. \n\nYou will be able to make quite a bit of money from licensing your image. ",
             "id": "boonsAndBanesBoonsFanClub",
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/48ada325420f.jpeg"
+            "image": "https://cdn.imgchest.com/files/b7644c2ca74d.jpeg"
           },
           {
             "label": "Identities",
             "description": "You have been set up with a couple of cover identities that should stand up to all but the tightest scrutiny. This will not protect you from slipping on your own, but as long as you make the effort, you should be able to keep them separate. ",
             "id": "boonsAndBanesBoonsIdentities",
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/2ee2b8dcfaa7.jpeg"
+            "image": "https://cdn.imgchest.com/files/163e23e201cc.jpeg"
           },
           {
             "label": "Perfect Match",
             "description": "Simply put, you will find your perfect love. Someone who completes you in every way. It can take the form of one of your allies, or someone else that you will meet, but you are guaranteed to come across them and hit it off. It will be up to you to not neglect them and drive them away from there, however.",
             "id": "boonsAndBanesBoonsPerfectMatch",
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/52c5fb573d05.jpeg"
+            "image": "https://cdn.imgchest.com/files/27139132864a.jpeg"
           },
           {
             "label": "Wealthy",
@@ -2771,7 +2771,7 @@
               }
             ],
             "borderColor": "gold",
-            "image": "https://cdn.imgchest.com/files/e03914ec52f2.jpeg"
+            "image": "https://cdn.imgchest.com/files/35fd9e623d4c.jpeg"
           }
         ],
         "subcategories": [],
@@ -2796,35 +2796,35 @@
             "description": "There is some fairly rare substance (like gold or LSD) that, when you come in direct contact with it, blocks your powers and renders you physically weak. If you do not have powers, then it just functions as a really, really bad allergy. You can have this be a semi-common substance (such as lead or gluten) and you will gain a feeling when some of that substance is nearby. ",
             "id": "boonsAndBanesBanesAllergy",
             "borderColor": "red",
-            "image": "https://cdn.imgchest.com/files/4cec6d68700f.jpeg"
+            "image": "https://cdn.imgchest.com/files/600f84fa29b5.jpeg"
           },
           {
             "label": "Bad Rep",
             "description": "People around you simply do not trust you and will be quick to think the worst of you. This primarily affects your personal relationships, meaning that allies that you have will be willing to work with you, but won't like you much on a personal level. Taking this with *Lone Wolf* will lead to a fairly lonely existence. ",
             "id": "boonsAndBanesBanesBadRep",
             "borderColor": "red",
-            "image": "https://cdn.imgchest.com/files/bf9a10f02286.jpeg"
+            "image": "https://cdn.imgchest.com/files/0a647a7795f3.jpeg"
           },
           {
             "label": "Conspiracy",
             "description": "Whether it's a government black-ops group, a shadowy group of business moguls, a demented cult, or some other group, there is some secret society that wants to use you in some way. Whether it is as a bloody sacrifice or a pawn in their schemes, they absolutely do not have your best interests in mind, and will stop at almost nothing in their attempts to control you.",
             "id": "boonsAndBanesBanesConspiracy",
             "borderColor": "red",
-            "image": "https://cdn.imgchest.com/files/23798f811583.jpeg"
+            "image": "https://cdn.imgchest.com/files/c5289a99fbc3.jpeg"
           },
           {
             "label": "Cycle",
             "description": "Your powers and skills operate on a cycle. This cycle can range from a day to a month in length, but your abilities will only be at their peak for a short period during this cycle, before diminishing down to the point of powerlessness for a similar period, and then gaining in strength once again. ",
             "id": "boonsAndBanesBanesCycle",
             "borderColor": "red",
-            "image": "https://cdn.imgchest.com/files/cbd3f5a12808.jpeg"
+            "image": "https://cdn.imgchest.com/files/da99256ec3e5.jpeg"
           },
           {
             "label": "Plot Magnet",
             "description": "Simply put, you will never have a break from the plot. Any attempt to settle down or take a vacation will result in some super-powered shenanigans occurring in your general vicinity which will suck you up in them. These issues will only occasionally actually pose a danger to you, but it will be exhausting to keep bouncing around between them.",
             "id": "boonsAndBanesBanesPlotMagnet",
             "borderColor": "red",
-            "image": "https://cdn.imgchest.com/files/4bd29163fad3.jpeg"
+            "image": "https://cdn.imgchest.com/files/769ce97ddb49.jpeg"
           }
         ],
         "subcategories": [],

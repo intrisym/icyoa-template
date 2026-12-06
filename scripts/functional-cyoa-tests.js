@@ -5103,6 +5103,34 @@ test("visual editor should open loaded CYOAs with all category details collapsed
     );
 });
 
+test("editor redraws preserve open state by panel identity when search hides earlier rows", () => {
+    const category = {};
+    const earlierCategory = {};
+    const subcategory = {};
+    const option = {};
+    const earlierOption = {};
+    const categoryOpenState = new WeakMap([[earlierCategory, false]]);
+    const subcategoryOpenState = new WeakMap();
+    const optionOpenState = new WeakMap([[earlierOption, false]]);
+    const renderedPanels = new Map([
+        [category, { details: { open: false }, openState: categoryOpenState }],
+        [subcategory, { details: { open: false }, openState: subcategoryOpenState }],
+        [option, { details: { open: true }, openState: optionOpenState }]
+    ]);
+    const source = ["snapshotOpenStates", "keepPanelOpen"]
+        .map(name => extractFunctionSource(EDITOR_SCRIPT_SOURCE, name)).join("\n");
+    const redraw = new Function("renderedPanels", "categoryOpenState", "subcategoryOpenState", "category", "subcategory",
+        source + "\nkeepPanelOpen(category, subcategory); snapshotOpenStates();");
+
+    redraw(renderedPanels, categoryOpenState, subcategoryOpenState, category, subcategory);
+    assert.equal(categoryOpenState.get(earlierCategory), false);
+    assert.equal(categoryOpenState.get(category), true);
+    assert.equal(subcategoryOpenState.get(subcategory), true);
+    assert.equal(optionOpenState.get(earlierOption), false);
+    assert.equal(optionOpenState.get(option), true);
+    assert.equal(renderedPanels.size, 0);
+});
+
 test("visual editor collapse all should include global sections and option details", () => {
     const editorSource = fs.readFileSync(path.join(ROOT, "editor.js"), "utf8");
     assert(
@@ -5662,6 +5690,28 @@ test("theme settings should define colors for every option metadata section", ()
     });
 });
 
+test("shared typography reserves equal panel space for dark-only subcategory colors", () => {
+    const applyColors = new Function("sharedTypography", "getEffectiveDarkMode", [
+        extractFunctionSource(PLAYER_SCRIPT_SOURCE, "isSafeTextColor"),
+        extractFunctionSource(PLAYER_SCRIPT_SOURCE, "applySubcategoryColorStyles"),
+        "return applySubcategoryColorStyles;"
+    ].join("\n"));
+    const subcategory = { darkBackgroundColor: "#2c202b", darkAccentColor: "#7b3442" };
+    const render = (shared, dark) => {
+        const element = { style: {}, classList: new Set() };
+        applyColors(shared, () => dark)(element, subcategory);
+        return element;
+    };
+
+    const dark = render(true, true);
+    const light = render(true, false);
+    assert(dark.classList.has("subcategory-content-styled"));
+    assert.deepStrictEqual(light.classList, dark.classList);
+    assert.deepStrictEqual(dark.style, { background: "#2c202b", borderColor: "#7b3442" });
+    assert.deepStrictEqual(light.style, { borderColor: "transparent" });
+    assert.equal(render(false, false).classList.size, 0);
+});
+
 test("theme toggles should preserve selections, points, and paid costs", () => {
     const engine = CyoaEngine.synthetic();
     engine.select("spendTwo");
@@ -5706,6 +5756,16 @@ test("text formatting should support safe Markdown, legacy tags, and plain-label
         getPointAmountMarkup("[color=gold]Gold[/color] **Points**", 5),
         "<span style=\"color: gold;\">Gold</span> <strong>Points</strong> 5"
     );
+
+    const formattingSource = [
+        "escapeHtml", "isSafeTextColor", "isSafeTextSize", "isSafeTextWeight", "buildTextSizeStyle",
+        "isSafeMarkdownUrl", "renderInlineMarkdown", "stripFormattingMarkup"
+    ].map(name => extractFunctionSource(PLAYER_SCRIPT_SOURCE, name)).join("\n");
+    const playerFormatting = new Function(formattingSource + "\nreturn { renderInlineMarkdown, stripFormattingMarkup };")();
+    const outlined = "[color=black][outline=white]Black[/outline][/color]";
+    assert.match(playerFormatting.renderInlineMarkdown(outlined), /color: black;.*-webkit-text-stroke: 0.075em white; paint-order: stroke fill;/);
+    assert.strictEqual(playerFormatting.stripFormattingMarkup(outlined), "Black");
+    assert.doesNotMatch(playerFormatting.renderInlineMarkdown("[outline=white;display:none]Black[/outline]"), /-webkit-text-stroke/);
 });
 
 test("selected options should be removed when later choices invalidate conditional prerequisites", () => {

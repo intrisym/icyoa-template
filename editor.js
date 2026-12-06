@@ -31,6 +31,7 @@
     const sectionOpenState = new Map();
     const optionIdAutoMap = new WeakMap();
     const optionOpenState = new WeakMap();
+    const renderedPanels = new Map();
     const LIGHT_THEME_DEFAULTS = {
         type: "theme",
         "bg-color": "#f9f9f9",
@@ -138,29 +139,11 @@
         subcat.subcategories.forEach(child => ensureSubcategoryDefaults(child));
     }
 
-    function snapshotOpenStates(categorySnapshots) {
-        const existingCategoryEls = categoryListEl?.querySelectorAll?.(".category-card");
-        if (!existingCategoryEls || !existingCategoryEls.length) return;
-        categorySnapshots.forEach(({ entry: category }, idx) => {
-            const catEl = existingCategoryEls[idx];
-            if (!catEl) return;
-            categoryOpenState.set(category, catEl.open);
-            const subEls = Array.from(catEl.querySelectorAll(".subcategory-item"));
-            let subElIndex = 0;
-            walkEditorSubcategories(category.subcategories || [], (subcat) => {
-                const subEl = subEls[subElIndex++];
-                if (!subEl) return;
-                subcategoryOpenState.set(subcat, subEl.open);
-
-                const directOptionList = subEl.querySelector(":scope > .subcategory-body > .option-list");
-                const optEls = directOptionList ? directOptionList.querySelectorAll(":scope > .option-item") : [];
-                (subcat.options || []).forEach((opt, optIdx) => {
-                    const optEl = optEls[optIdx];
-                    if (!optEl) return;
-                    optionOpenState.set(opt, optEl.open);
-                });
-            });
-        });
+    function snapshotOpenStates() {
+        for (const [entry, { details, openState }] of renderedPanels) {
+            openState.set(entry, details.open);
+        }
+        renderedPanels.clear();
     }
 
     const globalSettingsEl = document.getElementById("globalSettings");
@@ -1385,8 +1368,16 @@
     }
 
     function keepPanelOpen(category, subcategory) {
-        if (category) categoryOpenState.set(category, true);
-        if (subcategory) subcategoryOpenState.set(subcategory, true);
+        if (category) {
+            categoryOpenState.set(category, true);
+            const panel = renderedPanels.get(category);
+            if (panel) panel.details.open = true;
+        }
+        if (subcategory) {
+            subcategoryOpenState.set(subcategory, true);
+            const panel = renderedPanels.get(subcategory);
+            if (panel) panel.details.open = true;
+        }
     }
 
     function slugifyKey(str) {
@@ -2158,16 +2149,22 @@
         const themeEntry = ensureEntry("theme", () => ({ ...LIGHT_THEME_DEFAULTS }), {
             mergeDefaults: true
         }).entry;
-        const darkThemeEntry = ensureEntry("darkTheme", () => ({ ...DARK_THEME_DEFAULTS }), {
+        const sharedTypography = settingsEntry.sharedTypography === true;
+        const darkThemeEntry = ensureEntry("darkTheme", () => Object.fromEntries(
+            Object.entries(DARK_THEME_DEFAULTS).filter(([key]) => !sharedTypography || !key.startsWith("font-"))
+        ), {
             mergeDefaults: true
         }).entry;
         if (currentThemeMode === "toggle" || currentThemeMode === "light") {
             fragment.appendChild(renderThemeSection(themeEntry, "Light Theme Settings"));
-            fragment.appendChild(renderTypographySection(themeEntry, "Light Typography Settings"));
+            if (!sharedTypography) fragment.appendChild(renderTypographySection(themeEntry, "Light Typography Settings"));
         }
         if (currentThemeMode === "toggle" || currentThemeMode === "dark") {
             fragment.appendChild(renderThemeSection(darkThemeEntry, "Dark Theme Settings"));
-            fragment.appendChild(renderTypographySection(darkThemeEntry, "Dark Typography Settings"));
+            if (!sharedTypography) fragment.appendChild(renderTypographySection(darkThemeEntry, "Dark Typography Settings"));
+        }
+        if (sharedTypography) {
+            fragment.appendChild(renderTypographySection(themeEntry, "Shared Typography Settings"));
         }
 
         globalSettingsEl.innerHTML = "";
@@ -3156,8 +3153,10 @@
 
         const label = document.createElement("label");
         label.textContent = "Player theme mode";
+        label.htmlFor = "playerThemeMode";
 
         const select = document.createElement("select");
+        select.id = "playerThemeMode";
         select.innerHTML = `
             <option value="toggle">Allow light/dark toggle</option>
             <option value="light">Light mode only</option>
@@ -3183,8 +3182,25 @@
         description.style.color = "var(--text-muted)";
         description.textContent = "Use light-only or dark-only when a CYOA is designed for one specific visual style. Existing CYOAs default to allowing the toggle.";
 
+        const typographyLabel = document.createElement("label");
+        typographyLabel.className = "field-inline";
+        const typographyCheckbox = document.createElement("input");
+        typographyCheckbox.type = "checkbox";
+        typographyCheckbox.checked = settingsEntry.sharedTypography === true;
+        typographyCheckbox.addEventListener("change", () => {
+            settingsEntry.sharedTypography = typographyCheckbox.checked;
+            renderGlobalSettings();
+            schedulePreviewUpdate();
+        });
+        typographyLabel.append(typographyCheckbox, "Use the same fonts and sizes in both themes");
+
+        const typographyDescription = document.createElement("p");
+        typographyDescription.style.fontSize = "12px";
+        typographyDescription.style.color = "var(--text-muted)";
+        typographyDescription.textContent = "Turn this on to use the light theme’s fonts and sizes in both modes. Make future changes in Shared Typography Settings.";
+
         field.append(label, select);
-        body.append(field, description);
+        body.append(field, description, typographyLabel, typographyDescription);
 
         return container;
     }
@@ -3311,7 +3327,7 @@
             "font-base": "Base Text",
             "font-title": "Title",
             "font-description": "Description",
-            "font-tab": "Tab Label",
+            "font-tab": "Category Tab Label",
             "font-accordion": "Category Header",
             "font-subcategory": "Subcategory Header",
             "font-option-title": "Option Title",
@@ -3352,6 +3368,8 @@
 
             const input = document.createElement("input");
             input.type = "number";
+            input.id = `${themeEntry.type}-${key}`;
+            label.htmlFor = input.id;
             input.min = "8";
             input.step = "1";
 
@@ -3381,6 +3399,7 @@
 
             const range = document.createElement("input");
             range.type = "range";
+            range.setAttribute("aria-label", label.textContent);
             range.min = "8";
             range.max = "60";
             range.step = "1";
@@ -3598,7 +3617,7 @@
             .replace(/^\s*>\s?/gm, "")
             .replace(/\*/g, "")
             .replace(/_/g, "")
-            .replace(/\[\/?(color|size|weight)(=[^\]\s]+)?\]/gi, "");
+            .replace(/\[\/?(color|size|weight|outline)(=[^\]\s]+)?\]/gi, "");
     }
 
     function getPointTypeDisplayName(type = "") {
@@ -3788,7 +3807,7 @@
 
     function renderCategories() {
         const categories = getCategorySnapshots();
-        snapshotOpenStates(categories);
+        snapshotOpenStates();
         categoryListEl.innerHTML = "";
         renderEditorNavigation(categories);
 
@@ -3812,9 +3831,7 @@
             if (storedOpen) {
                 details.open = true;
             }
-            details.addEventListener("toggle", () => {
-                categoryOpenState.set(category, details.open);
-            });
+            renderedPanels.set(category, { details, openState: categoryOpenState });
 
             const summary = document.createElement("summary");
             const summaryLabel = document.createElement("span");
@@ -4037,6 +4054,7 @@
                 subDetails.id = buildEditorNodeId("subcategory", [position + 1, ...nextIndexPath]);
                 const storedSubOpen = subcategoryOpenState.has(subcat) ? subcategoryOpenState.get(subcat) : false;
                 if (storedSubOpen) subDetails.open = true;
+                renderedPanels.set(subcat, { details: subDetails, openState: subcategoryOpenState });
 
                 const subSummary = document.createElement("summary");
                 const subSummaryLabel = document.createElement("span");
@@ -4104,10 +4122,6 @@
                 subActions.appendChild(subRemoveBtn);
                 subSummary.appendChild(subActions);
                 subDetails.appendChild(subSummary);
-                subDetails.addEventListener("toggle", () => {
-                    subcategoryOpenState.set(subcat, subDetails.open);
-                });
-
                 const subBody = document.createElement("div");
                 subBody.className = "subcategory-body";
 
@@ -4559,9 +4573,9 @@
             if (storedOpen) {
                 details.open = true;
             }
+            renderedPanels.set(option, { details, openState: optionOpenState });
             details.addEventListener("toggle", () => {
-                optionOpenState.set(option, details.open);
-                if (details.open && !details.querySelector(":scope > .option-body")) {
+                if (details.isConnected && details.open && !details.querySelector(":scope > .option-body")) {
                     scheduleRenderCategories();
                 }
             });
@@ -4754,7 +4768,7 @@
             labelInput.type = "text";
             labelInput.value = option.label || "";
             let previousOptionLabel = labelInput.value;
-            labelInput.placeholder = "Displayed choice text. Supports Markdown emphasis and legacy [color=#d32f2f], [weight=600], and [size=120%] tags.";
+            labelInput.placeholder = "Displayed choice text. Supports Markdown emphasis and [color=#d32f2f], [outline=white], [weight=600], and [size=120%] tags.";
             labelInput.addEventListener("input", () => {
                 option.label = labelInput.value;
                 summaryLabel.innerHTML = "";
@@ -7252,6 +7266,28 @@
             const next = current === "dark" ? "light" : "dark";
             localStorage.setItem(EDITOR_THEME_STORAGE_KEY, next);
             applyEditorTheme(next);
+        });
+
+        const imageDashboardLink = document.getElementById("imageDashboardLink");
+        imageDashboardLink?.addEventListener("click", async event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            if (versionBusy || imageDashboardLink.getAttribute("aria-busy") === "true") return;
+            imageDashboardLink.setAttribute("aria-busy", "true");
+            try {
+                if (tempSyncState.enabled && previewDataDirty) queueTempSave(cloneData(state.data));
+                while (tempSyncState.saving) await new Promise(resolve => setTimeout(resolve, 20));
+                if (tempSyncState.warningShown) return;
+                const destination = new URL(imageDashboardLink.href);
+                if (state.selectedFile) destination.searchParams.set("cyoa", state.selectedFile);
+                location.assign(destination.href);
+            } finally {
+                imageDashboardLink.removeAttribute("aria-busy");
+            }
+        });
+        const dashboardUpdate = sessionStorage.getItem("cyoa-image-dashboard-update");
+        window.addEventListener("pageshow", event => {
+            if (event.persisted && sessionStorage.getItem("cyoa-image-dashboard-update") !== dashboardUpdate) location.reload();
         });
 
         openPreviewTabBtn?.addEventListener("click", () => {

@@ -7,11 +7,13 @@ const { envValue } = require("./localEnv");
 const { createVersionStore } = require("./cyoaVersions");
 const { metadata } = require("./versioning");
 const { createImageMaintenance } = require("./imageMaintenance");
+const { createImageDashboard } = require("./imageDashboard");
 
 const ROOT = __dirname;
 const CYOAS_DIR = path.join(ROOT, "CYOAs");
 const versionStore = createVersionStore(CYOAS_DIR);
 const imageMaintenance = createImageMaintenance();
+const imageDashboard = createImageDashboard();
 const PORT = Number(envValue("PORT", 3000)) || 3000;
 const MAX_BODY_SIZE = 10 * 1024 * 1024; // Increased to 10MB for larger CYOAs
 
@@ -369,6 +371,26 @@ async function serveStaticAsset(res, pathname) {
 const server = http.createServer(async (req, res) => {
     const parsedUrl = url.parse(req.url || "/");
     const pathname = parsedUrl.pathname || "/";
+
+    if ((pathname === "/api/image-dashboard" && (req.method === "GET" || req.method === "POST"))
+        || (pathname === "/api/image-dashboard/compare" && req.method === "POST")) {
+        try {
+            if (req.method === "POST" && (req.headers["sec-fetch-site"] === "cross-site"
+                || req.headers["content-type"]?.split(";")[0].trim() !== "application/json")) {
+                return sendJson(res, 415, { error: "Use the local dashboard to submit a JSON replacement." });
+            }
+            let result;
+            if (req.method === "GET") result = await imageDashboard.inspect();
+            else {
+                const update = JSON.parse(await readRequestBody(req));
+                result = pathname.endsWith("/compare") ? await imageDashboard.compare(update) : await imageDashboard.resolve(update);
+            }
+            sendJson(res, 200, result);
+        } catch (error) {
+            sendJson(res, error.status || 400, { error: error.message });
+        }
+        return;
+    }
 
     if (pathname === "/api/image-maintenance" && (req.method === "GET" || req.method === "POST")) {
         try {

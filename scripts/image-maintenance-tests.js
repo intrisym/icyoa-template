@@ -6,6 +6,7 @@ const path = require("node:path");
 const os = require("node:os");
 const { execFileSync } = require("node:child_process");
 const { createImageMaintenance, slotKey } = require("../imageMaintenance");
+const { createImageDashboard } = require("../imageDashboard");
 const { checkPushedImages, pushedCommits } = require("./check-push-images");
 const { readVerifications, evaluateResults, pageURL } = require("../imageVerification");
 const { createVersionStore } = require("../cyoaVersions");
@@ -37,6 +38,106 @@ async function fixture(context, files, scan) {
     const read = async file => JSON.parse(await fs.readFile(path.join(directory, file), "utf8"));
     return { root, directory, linksFile, maintenance, read };
 }
+
+test("the manual image dashboard groups current export and check issues and saves replacement history", async context => {
+    const outdated = "https://cdn.imgchest.com/files/outdated.png";
+    const replacement = "https://cdn.imgchest.com/files/fixed.png";
+    const otherSeries = "other.json";
+    const f = await fixture(context, {
+        "old.json": data("1", [option("shared", BAD), option("outdated", outdated), option("valid", GOOD)]),
+        "new.json": data("1.1", [option("moved", BAD), option("differentArt", GOOD)]),
+        "other.json": data("1", [option("shared", BAD)], otherSeries)
+    });
+    const reports = path.join(f.root, "reports");
+    await fs.mkdir(reports);
+    await fs.writeFile(path.join(reports, "image-export-report.json"), JSON.stringify({
+        unresolved: [{ seriesId: "story.json", source: BAD, stage: "source-download" }, { seriesId: "story.json", source: "https://images.test/stale.png" }],
+        pending: [{ seriesId: "story.json", source: BAD, stage: "not-attempted" }]
+    }));
+    await fs.writeFile(path.join(reports, "image-check-report.json"), JSON.stringify({
+        failures: [
+            { url: outdated, references: [{ file: "CYOAs/old.json", id: "outdated" }] },
+            { url: GOOD, references: [{ file: "CYOAs/old.json", id: "valid" }] }
+        ]
+    }));
+    await fs.writeFile(path.join(f.root, ".env"), `IMGCHEST_POST_IDS='{"story.json":"storyalbum"}'\n`);
+    const checked = [];
+    const dashboard = createImageDashboard({ root: f.root, verify: async url => {
+        checked.push(url);
+        return { status: url === replacement ? "working" : "inconclusive" };
+    } });
+    const initial = await dashboard.inspect();
+    assert.equal(initial.hasReport, true);
+    assert.deepEqual(initial.series.find(series => series.id === "story.json"), {
+        id: "story.json", title: "story.json",
+        album: "https://imgchest.com/p/storyalbum", files: ["new.json", "old.json"]
+    });
+    assert.deepEqual(initial.unresolved.map(row => row.source), [outdated, BAD]);
+    assert.deepEqual(initial.unresolved[1].references.map(reference => reference.id), ["moved", "shared"]);
+    assert.equal(initial.unresolved[1].album, "https://imgchest.com/p/storyalbum");
+    assert.equal(initial.resolved.length, 0);
+    await assert.rejects(dashboard.resolve({ seriesId: "story.json", source: BAD, replacement: "https://imgchest.com/p/album" }), /direct ImgChest/);
+    await assert.rejects(dashboard.resolve({ seriesId: otherSeries, source: BAD, replacement }), { status: 409 });
+    await assert.rejects(dashboard.resolve({ seriesId: "story.json", source: BAD, replacement: outdated }), /could not be verified/);
+    assert.deepEqual((await dashboard.inspect()).unresolved, initial.unresolved);
+    const resolved = await dashboard.resolve({ seriesId: "story.json", source: BAD, replacement });
+    assert.equal(resolved.replacement, replacement);
+    assert.equal(resolved.references.length, 2);
+    for (const [file, id] of [["old.json", "shared"], ["new.json", "moved"]]) {
+        const saved = await f.read(file);
+        assert.deepEqual(saved[1].subcategories[0].options[0], option(id, replacement));
+        assert.equal(saved.at(-1).releaseNotes, "Keep this release unchanged");
+    }
+    assert.deepEqual((await f.read("other.json"))[1].subcategories[0].options[0], option("shared", BAD));
+    assert.deepEqual((await dashboard.inspect()).unresolved.map(row => row.source), [outdated]);
+    assert.deepEqual((await createImageDashboard({ root: f.root }).inspect()).resolved, [resolved]);
+    assert.deepEqual(checked, [outdated, replacement]);
+});
+
+test("the manual image dashboard rejects a stale replacement after concurrent edits", async context => {
+    const f = await fixture(context, { "old.json": data("1", [option("changed", BAD)]) });
+    const reports = path.join(f.root, "reports");
+    await fs.mkdir(reports);
+    await fs.writeFile(path.join(reports, "image-export-report.json"), JSON.stringify({
+        unresolved: [{ seriesId: "story.json", source: BAD }]
+    }));
+    const dashboard = createImageDashboard({ root: f.root, verify: async () => {
+        const changed = data("1", [option("changed", GOOD)]);
+        await fs.writeFile(path.join(f.directory, "old.json"), JSON.stringify(changed));
+        return { status: "working" };
+    } });
+    await assert.rejects(dashboard.resolve({ seriesId: "story.json", source: BAD,
+        replacement: "https://cdn.imgchest.com/files/replacement.png" }), { status: 409 });
+    assert.equal((await f.read("old.json"))[1].subcategories[0].options[0].image, GOOD);
+    assert.deepEqual((await dashboard.inspect()).resolved, []);
+});
+
+test("the manual dashboard compares bytes and reports unavailable files without changing images", async context => {
+    const f = await fixture(context, { "old.json": data("1", [option("image", BAD)]) });
+    const reports = path.join(f.root, "reports");
+    await fs.mkdir(reports);
+    await fs.writeFile(path.join(reports, "image-export-report.json"), JSON.stringify({
+        unresolved: [{ seriesId: "story.json", source: BAD }]
+    }));
+    const identical = "https://cdn.imgchest.com/files/identical.png";
+    const different = "https://cdn.imgchest.com/files/different.png";
+    const missing = "https://cdn.imgchest.com/files/missing.png";
+    const requests = [];
+    const dashboard = createImageDashboard({ root: f.root, download: async url => {
+        requests.push(url);
+        if (url === missing) throw new Error("HTTP 404");
+        return { bytes: Buffer.from(url === different ? "different bytes" : "same bytes") };
+    } });
+    const update = { seriesId: "story.json", source: BAD };
+    await assert.rejects(dashboard.compare({ ...update, source: GOOD, replacement: identical }), { status: 409 });
+    await assert.rejects(dashboard.compare({ ...update, replacement: GOOD }), /direct ImgChest/);
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await dashboard.compare({ ...update, replacement: identical }), { match: "identical" });
+    assert.deepEqual(await dashboard.compare({ ...update, replacement: different }), { match: "different" });
+    assert.deepEqual(await dashboard.compare({ ...update, replacement: missing }), { match: "unavailable", unavailable: ["replacement"] });
+    assert.equal((await f.read("old.json"))[1].subcategories[0].options[0].image, BAD);
+    assert.equal((await dashboard.inspect()).resolved.length, 0);
+});
 
 test("repairs exclude competing CLI processes and version-store writes, then release the lock", async context => {
     let entered;

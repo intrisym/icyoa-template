@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manual Image Updates | CYOA Editor</title>
+    <link rel="stylesheet" href="editor.css">
+    <link rel="stylesheet" href="image-dashboard.css">
+    <script src="image-dashboard.js" defer></script>
+</head>
+<body class="image-dashboard">
+    <main>
+        <header class="dashboard-header">
+            <a id="backToEditor" href="editor.html">← Visual Editor</a>
+            <h1>Manual Image Updates</h1>
+            <p>Choose a CYOA and use its destination album for the images in its queue.</p>
+        </header>
+        <div class="dashboard-layout">
+            <nav class="dashboard-series" aria-labelledby="seriesMenuTitle">
+                <div class="series-menu-heading">
+                    <h2 id="seriesMenuTitle" tabindex="-1">CYOAs</h2>
+                    <button id="refreshQueue" class="button-subtle" type="button">Refresh</button>
+                </div>
+                <ul id="seriesMenu"></ul>
+            </nav>
+            <div class="dashboard-workspace">
+                <section id="seriesWorkspace" aria-labelledby="activeSeriesTitle" hidden>
+                    <div class="dashboard-context">
+                        <div class="series-destination">
+                            <div>
+                                <h2 id="activeSeriesTitle" tabindex="-1"></h2>
+                                <p id="activeSeriesKey"></p>
+                            </div>
+                            <div class="destination-album">
+                                <span id="albumDescription">Destination ImgChest album</span>
+                                <a id="destinationAlbum" target="_blank" rel="noopener noreferrer" aria-describedby="albumDescription"></a>
+                            </div>
+                            <button id="changeSeries" class="change-series button-subtle" type="button">Change CYOA</button>
+                        </div>
+                        <div class="dashboard-controls">
+                            <div class="dashboard-views" role="group" aria-label="Image status">
+                                <button id="showUnresolved" type="button" aria-pressed="true">Unresolved</button>
+                                <button id="showResolved" type="button" aria-pressed="false">Resolved</button>
+                            </div>
+                            <div class="dashboard-control-field">
+                                <label for="imageSearch">Search this CYOA</label>
+                                <input id="imageSearch" type="search" placeholder="Search by URL, option, or file">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <p id="queueStatus" class="dashboard-status" role="status">Loading the image queue…</p>
+                <section id="imageQueue" aria-label="Images in the selected CYOA"></section>
+            </div>
+        </div>
+    </main>
+
+    <template id="imageUpdateTemplate">
+        <article class="dashboard-card">
+            <h3 class="image-label"></h3>
+            <p class="image-reason"></p>
+            <div class="dashboard-fields">
+                <div>
+                    <label>Current URL</label>
+                    <div class="dashboard-input-row">
+                        <input class="image-source" type="text" readonly>
+                        <button class="copy-source button-subtle" type="button">Copy URL</button>
+                    </div>
+                </div>
+                <form class="image-replace-form">
+                    <label>Replacement ImgChest URL</label>
+                    <div class="dashboard-input-row">
+                        <input class="image-replacement" type="url" placeholder="https://cdn.imgchest.com/files/…" required>
+                        <button class="save-replacement" type="submit">Verify and save</button>
+                    </div>
+                    <button class="compare-images button-subtle" type="button">Compare images</button>
+                </form>
+            </div>
+            <section class="image-comparison" aria-label="Image comparison" hidden>
+                <p class="comparison-status" role="status"></p>
+                <div class="comparison-previews">
+                    <figure>
+                        <figcaption>Original</figcaption>
+                        <img class="preview-original" alt="Original image" referrerpolicy="no-referrer" hidden>
+                        <p class="preview-status"></p>
+                    </figure>
+                    <figure>
+                        <figcaption>Replacement</figcaption>
+                        <img class="preview-replacement" alt="Replacement image" referrerpolicy="no-referrer" hidden>
+                        <p class="preview-status"></p>
+                    </figure>
+                </div>
+            </section>
+            <p class="image-feedback" role="status" hidden></p>
+            <details class="image-references">
+                <summary></summary>
+                <ul></ul>
+            </details>
+        </article>
+    </template>
+</body>
+</html>

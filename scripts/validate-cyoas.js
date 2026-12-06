@@ -619,6 +619,9 @@ function validateThemeSettings(file, settings, errors) {
     if (mode !== undefined && !["toggle", "light", "dark"].includes(mode)) {
         pushIssue(errors, file, `settings.themeMode must be "toggle", "light", or "dark".`);
     }
+    if (settings.sharedTypography !== undefined && typeof settings.sharedTypography !== "boolean") {
+        pushIssue(errors, file, "settings.sharedTypography must be a boolean.");
+    }
     validateAlignmentValue(file, "settings.optionAlignment", settings.optionAlignment, errors);
     validateAlignmentValue(file, "settings.optionTitleAlignment", settings.optionTitleAlignment, errors);
     validateAlignmentValue(file, "settings.optionMetaAlignment", settings.optionMetaAlignment, errors);
