@@ -1651,18 +1651,7 @@
     function ensurePaymentOptionsForEditor(option) {
         if (!option || typeof option !== "object") return;
         if (Array.isArray(option.costOptions) && option.costOptions.length > 0) {
-            option.costOptions = option.costOptions.map(entry => {
-                const normalized = {
-                    cost: entry?.cost && typeof entry.cost === "object" ? entry.cost : {}
-                };
-                if (Array.isArray(entry?.costBySelection)) {
-                    normalized.costBySelection = entry.costBySelection.map(cost =>
-                        cost && typeof cost === "object" && !Array.isArray(cost) ? cost : {}
-                    );
-                }
-                return normalized;
-            });
-            delete option.cost;
+            normalizeCostOptionsForEditor(option);
             return;
         }
 

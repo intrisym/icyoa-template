@@ -1548,8 +1548,9 @@ function isCostModifierTriggerOption(optionId) {
 
 function confirmCostModifierRemoval(triggerOption, removedOptions) {
     if (!removedOptions.length) return true;
-    const triggerLabel = triggerOption?.label || triggerOption?.id || "this option";
-    const labels = [...new Set(removedOptions.map(option => option.label || option.id).filter(Boolean))];
+    const plainLabel = option => stripFormattingMarkup(option?.label || "").trim() || option?.id;
+    const triggerLabel = plainLabel(triggerOption) || "this option";
+    const labels = [...new Set(removedOptions.map(plainLabel).filter(Boolean))];
     const visibleLabels = labels.slice(0, 6).join(", ");
     const remainingCount = Math.max(0, labels.length - 6);
     const suffix = remainingCount ? `, and ${remainingCount} more` : "";
@@ -3137,24 +3138,6 @@ window.loadCyoaData = (data, options = {}) => applyCyoaData(data, options);
 
 
 /**
- * Recursively removes dependent options when a prerequisite is deselected.
- * @param {string} deselectedId - The ID of the option that was deselected.
- */
-function removeDependentOptions(deselectedId) {
-    for (const cat of categories) {
-        forEachCategoryOption(cat, opt => {
-            const selectionRequirements = Array.isArray(opt.prerequisitesBySelection) ? opt.prerequisitesBySelection : [];
-            const referencesDeselected = prereqReferencesId(opt.prerequisites, deselectedId)
-                || selectionRequirements.some(requirement => prereqReferencesId(requirement, deselectedId));
-            if (referencesDeselected && selectedOptions[opt.id]) {
-                removeSelection(opt, { force: true });
-                removeDependentOptions(opt.id); // Recursively remove dependents
-            }
-        });
-    }
-}
-
-/**
  * Removes all selected options from categories that no longer meet their requirements.
  * This handles the case where a conditional category becomes inactive.
  */
@@ -3435,10 +3418,10 @@ function removeSelection(option, options = {}) {
             skipRender: true,
             force: true
         });
-        removeDependentOptions(option.id); // Remove any options that depended on this one
     }
 
     removeOptionsFromInactiveCategoriesAndSubcategories(); // Clear options from categories that no longer meet requirements
+    removeOptionsWithUnmetPrerequisites();
     applyDynamicCosts(); // Re-evaluate formulas to reflect changes
     updatePointsDisplay();
     if (!options.skipRender) {
@@ -3976,22 +3959,30 @@ function optionPrerequisitesMet(option, selectionNumber = null) {
     return true;
 }
 
+let checkingPrerequisites = false;
+
 function removeOptionsWithUnmetPrerequisites() {
-    let removedAny = true;
-    while (removedAny) {
-        removedAny = false;
-        for (const cat of categories) {
-            forEachCategoryOption(cat, opt => {
-                if (!removedAny && selectedOptions[opt.id] && (!optionPrerequisitesMet(opt) || !selectedCostOptionsStillValid(opt))) {
-                    removeSelection(opt, {
-                        force: true,
-                        skipRender: true
-                    });
-                    removedAny = true;
-                }
-            });
-            if (removedAny) break;
-        }
+    if (checkingPrerequisites) return;
+    checkingPrerequisites = true;
+    try {
+        let removedAny;
+        do {
+            removedAny = false;
+            for (const cat of categories) {
+                forEachCategoryOption(cat, opt => {
+                    if (!removedAny && selectedOptions[opt.id] && (!optionPrerequisitesMet(opt) || !selectedCostOptionsStillValid(opt))) {
+                        removedAny = removeSelection(opt, {
+                            force: true,
+                            skipRender: true,
+                            suppressCostModifierWarning: true
+                        }) === true;
+                    }
+                });
+                if (removedAny) break;
+            }
+        } while (removedAny);
+    } finally {
+        checkingPrerequisites = false;
     }
 }
 
@@ -4910,9 +4901,8 @@ function getOptionDisplayRequirements(option, selectionNumber = null) {
     return requirements;
 }
 
-function getModifiedCostDisplayRows(option, subcat) {
+function getModifiedCostDisplayRows(option, subcat, baseCost) {
     const rowsByCondition = new Map();
-    const baseCost = getOptionBaseCost(option);
     const rules = [
         ...getModifiedCostRules(subcat).map((rule, index) => ({ rule, index, scopeOrder: 0 })),
         ...getModifiedCostRules(option).map((rule, index) => ({ rule, index, scopeOrder: 1 }))
@@ -5850,7 +5840,7 @@ function renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDi
         );
     }
 
-    const conditionalCostRows = getModifiedCostDisplayRows(opt, subcat);
+    const conditionalCostRows = getModifiedCostDisplayRows(opt, subcat, originalCost);
     if (conditionalCostRows.length > 0) {
         const rows = conditionalCostRows.map(row => {
             const status = row.active ? "✅" : "❌";
@@ -6355,7 +6345,8 @@ function renderSelectionButton(opt, contentWrapper) {
         incrementBtn.type = "button";
         incrementBtn.className = "stepper-btn";
         incrementBtn.textContent = "+";
-        incrementBtn.disabled = (!canAdd && count === 0) || (count >= max && max !== Infinity);
+        incrementBtn.disabled = (!canAdd && count === 0) || count >= max
+            || !requirementMet(opt.prerequisitesBySelection?.[count]);
         incrementBtn.onclick = (e) => {
             e.stopPropagation();
             ensureSubcategoryLimit(opt);
@@ -6644,37 +6635,6 @@ function renderDynamicCost(opt, contentWrapper) {
         choiceWrapper.appendChild(select);
     }
     contentWrapper.appendChild(choiceWrapper);
-}
-
-// Put this near your other helpers (top-level scope)
-
-// Put this near your other helpers (top-level scope)
-function prereqReferencesId(prereq, id) {
-    if (!prereq) return false;
-
-    // String: could be a single id or a boolean expression referencing ids
-    if (typeof prereq === 'string') {
-        // Match whole-id occurrences: kgA, not substrings like kgAB
-        const re = new RegExp(`\\b${id}\\b`);
-        return re.test(prereq);
-    }
-
-    // Array: interpreted as "must have all" (or however you’re using it)
-    if (Array.isArray(prereq)) {
-        return prereq.includes(id);
-    }
-
-    // Object: support {and:[]}, {or:[]}, {not:...} (any can be omitted)
-    if (typeof prereq === 'object') {
-        const hasAnd = Array.isArray(prereq.and) && prereq.and.some(p => prereqReferencesId(p, id));
-        const hasOr = Array.isArray(prereq.or) && prereq.or.some(p => prereqReferencesId(p, id));
-        const hasNot = prereq.not ? prereqReferencesId(prereq.not, id) : false;
-
-        // If it's referenced positively in AND/OR, or in NOT (still a dependency)
-        return hasAnd || hasOr || hasNot;
-    }
-
-    return false;
 }
 
 function getOptionConflictIds(option) {
