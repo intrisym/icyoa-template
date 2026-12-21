@@ -6157,8 +6157,10 @@ function renderSliderControl(opt, contentWrapper) {
     const attrName = attributeType;
     const effectiveMin = opt.min ?? attributeRanges[attrName]?.min ?? 0;
     const effectiveMax = attributeRanges[attrName]?.max ?? opt.max ?? 40;
+    const defaultValue = !opt.costPerPoint?.[currencyType] && Number.isInteger(opt.defaultValue)
+        ? opt.defaultValue : effectiveMin;
 
-    let currentValue = attributeSliderValues[opt.id] ?? effectiveMin;
+    let currentValue = attributeSliderValues[opt.id] ?? defaultValue;
     if (currentValue > effectiveMax) {
         currentValue = effectiveMax;
         attributeSliderValues[opt.id] = currentValue;
@@ -6207,7 +6209,7 @@ function renderSliderControl(opt, contentWrapper) {
             return;
         }
 
-        const oldVal = attributeSliderValues[opt.id] ?? effectiveMin;
+        const oldVal = attributeSliderValues[opt.id] ?? defaultValue;
         let diff = newVal - oldVal;
 
         let freeBoostAmount = 0;

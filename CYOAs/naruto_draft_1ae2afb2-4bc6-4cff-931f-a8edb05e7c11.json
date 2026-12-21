@@ -107,19 +107,19 @@
       {
         "type": "storyBlock",
         "name": "Background",
-        "text": "The 100 CP perk of your background is free while the rest are discounted by 50%. Your age will be set to 12 upon your arrival but you may freely choose your gender.",
+        "text": "The 100 CP perk of your background is free while the rest are discounted by 50%.",
         "maxSelections": 1,
         "options": [
           {
             "id": "startingOptionsBackgroundDropIn",
             "label": "Drop-In",
-            "description": "You appear in your designated village with no new memories or relationships to help you. You are provided with a Village ID card and all standard documentation that will prevent you from getting a one-way ticket to Torture and Interrogation. You can optionally choose whether to be enlisted in your village as a ninja or if you enter as a civilian.",
+            "description": "You appear in your designated village with no new memories or relationships to help you. You are provided with a Village ID card and all standard documentation that will prevent you from getting a one-way ticket to Torture and Interrogation. You can optionally choose whether you are enlisted in your village as a ninja or if you enter as a civilian.\n",
             "image": "https://cdn.imgchest.com/files/4fc4a501af8d.webp"
           },
           {
             "id": "startingOptionsBackgroundGenius",
             "label": "Genius",
-            "description": "In a world of child soldiers it didn’t take long for your teachers to realize that you were a prodigy. Perhaps you come from a prestigious clan where you received special training, or you were simply born with talents and intellect that set you apart. Either way, your peers know that you’re something special.",
+            "description": "In a world of child soldiers it didn’t take long for your teachers to realize that you were a prodigy. Perhaps you come from a prestigious clan where you received special training or you were simply born with talents and intellect that set you apart. Either way, your peers know that you’re something special.\n",
             "image": "https://cdn.imgchest.com/files/0017eb0b01ab.webp"
           },
           {
@@ -163,6 +163,22 @@
           }
         ],
         "columnsPerRow": 2,
+        "subcategories": []
+      },
+      {
+        "type": "storyBlock",
+        "name": "Age",
+        "options": [
+          {
+            "id": "startingOptionsAgeAge",
+            "label": "Age",
+            "description": "Choose your starting age in years.",
+            "inputType": "slider",
+            "min": 1,
+            "max": 100,
+            "defaultValue": 12
+          }
+        ],
         "subcategories": []
       },
       {
