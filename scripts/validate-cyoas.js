@@ -372,7 +372,7 @@ function validateGroupRequirementRefs(file, context, requirement, groupIds, erro
     });
 }
 
-function validateModifiedCostRules(file, context, rules, optionIds, pointTypes, errors, warnings) {
+function validateModifiedCostRules(file, context, rules, optionIds, pointTypes, errors, warnings, costOptions = []) {
     if (rules === undefined) return;
     if (!Array.isArray(rules)) {
         pushIssue(errors, file, `${context} must be an array.`);
@@ -395,6 +395,10 @@ function validateModifiedCostRules(file, context, rules, optionIds, pointTypes, 
         }
         validateIdRefs(file, `${ruleContext} trigger`, ids, optionIds, errors);
 
+        if (rule.costOptionIndex !== undefined
+            && (!Number.isInteger(rule.costOptionIndex) || !costOptions?.[rule.costOptionIndex])) {
+            pushIssue(errors, file, `${ruleContext}.costOptionIndex must reference a payment option on this card.`);
+        }
         validatePointMap(file, `${ruleContext}.cost`, rule.cost, pointTypes, errors, warnings);
         validatePointMap(file, `${ruleContext}.costDelta`, rule.costDelta, pointTypes, errors, warnings);
         validatePointMap(file, `${ruleContext}.costPercent`, rule.costPercent, pointTypes, errors, warnings);
@@ -509,6 +513,9 @@ function validateCostOptions(file, context, costOptions, pointTypes, errors, war
         }
         if (costOption.label !== undefined && typeof costOption.label !== "string") {
             pushIssue(errors, file, `${optionContext}.label must be a string.`);
+        }
+        if (costOption.displayLabel !== undefined && typeof costOption.displayLabel !== "string") {
+            pushIssue(errors, file, `${optionContext}.displayLabel must be a string.`);
         }
         if (costOption.minSelected !== undefined) {
             const minSelected = Number(costOption.minSelected);
@@ -1118,6 +1125,9 @@ function validateCyoaData(file, data) {
         validateAlignmentValue(file, `${context}.descriptionAlignment`, option.descriptionAlignment, errors);
         validateOptionalColor(file, `${context}.borderColor`, option.borderColor, errors);
         validateOptionalColor(file, `${context}.darkBorderColor`, option.darkBorderColor, errors);
+        if (option.columnsPerRow !== undefined && (!Number.isInteger(option.columnsPerRow) || option.columnsPerRow < 1)) {
+            pushIssue(errors, file, `${context}.columnsPerRow must be a positive integer.`);
+        }
         validateRequirementExpression(file, `${context}.prerequisites`, option.prerequisites, errors);
         validatePointRequirementRefs(file, `${context}.prerequisites`, option.prerequisites, pointTypes, errors);
         validateScopeRequirementRefs(file, `${context}.prerequisites`, option.prerequisites, requirementScopes, errors);
@@ -1131,8 +1141,8 @@ function validateCyoaData(file, data) {
             validateIdRefs(file, `${context}.prerequisitesBySelection[${index}]`, extractRequirementIds(requirement), optionIds, errors);
         });
         validateIdRefs(file, `${context}.conflictsWith`, normalizeIdList(option.conflictsWith), optionIds, errors);
-        validateModifiedCostRules(file, `${context}.modifiedCosts`, option.modifiedCosts, optionIds, pointTypes, errors, warnings);
-        validateModifiedCostRules(file, `${context}.discounts`, option.discounts, optionIds, pointTypes, errors, warnings);
+        validateModifiedCostRules(file, `${context}.modifiedCosts`, option.modifiedCosts, optionIds, pointTypes, errors, warnings, option.costOptions);
+        validateModifiedCostRules(file, `${context}.discounts`, option.discounts, optionIds, pointTypes, errors, warnings, option.costOptions);
         validateAutoGrants(file, `${context}.autoGrants`, option.autoGrants, optionIds, errors);
         validateAutoGrants(file, `${context}.discountGrants`, option.discountGrants, optionIds, errors);
 
@@ -1159,6 +1169,17 @@ function validateCyoaData(file, data) {
         }
         validateCostOptions(file, subcatPath, subcat.costOptions, pointTypes, errors, warnings, optionIds, requirementScopes, optionGroupIds);
         validatePointMap(file, `${subcatPath}.discountAmount`, subcat.discountAmount, pointTypes, errors, warnings);
+        if (subcat.categoryDiscountSource !== undefined && !(subcat.options || []).some(option => option.id === subcat.categoryDiscountSource)) {
+            pushIssue(errors, file, `${subcatPath}.categoryDiscountSource must identify an option in that subcategory.`);
+        }
+        if (subcat.specializations !== undefined) {
+            const { examples, grants } = subcat.specializations || {};
+            if (!subcat.input?.id || !Number.isInteger(subcat.input.maxLength) || subcat.input.maxLength < 80
+                || !Array.isArray(examples) || examples.some(name => typeof name !== "string" || !name.trim())
+                || !Array.isArray(grants) || grants.some(grant => !grant?.name?.trim?.() || !optionIds.has(grant.optionId))) {
+                pushIssue(errors, file, `${subcatPath}.specializations requires a saved input, examples, and valid specialization sources.`);
+            }
+        }
         validateRequirementExpression(file, `${subcatPath}.requiresOption`, subcat.requiresOption, errors);
         validatePointRequirementRefs(file, `${subcatPath}.requiresOption`, subcat.requiresOption, pointTypes, errors);
         validateScopeRequirementRefs(file, `${subcatPath}.requiresOption`, subcat.requiresOption, requirementScopes, errors);
