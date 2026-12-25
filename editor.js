@@ -1,6 +1,6 @@
 (function () {
     const CORE_TYPES_ORDER = ["title", "description", "headerImage", "points", "settings"];
-    const BASE_OPTION_KEYS = new Set(["id", "label", "description", "image", "inputType", "inputLabel", "cost", "costOptions", "pointAllocation", "sliderModifiers", "attributeEffects", "maxSelections", "countsAsOneSelection", "bypassSubcategoryMaxSelections", "lockSelection", "cannotDeselect", "randomTables", "prerequisites", "conflictsWith", "autoGrants", "modifiedCosts", "discounts", "discountGrants", "alignment", "titleAlignment", "metaAlignment", "descriptionAlignment", "borderColor", "darkBorderColor"]);
+    const BASE_OPTION_KEYS = new Set(["id", "label", "description", "image", "inputType", "inputLabel", "cost", "costOptions", "pointAllocation", "sliderModifiers", "attributeEffects", "maxSelections", "countsAsOneSelection", "bypassSubcategoryMaxSelections", "lockSelection", "cannotDeselect", "randomTables", "prerequisites", "conflictsWith", "autoGrants", "modifiedCosts", "discounts", "discountGrants", "alignment", "titleAlignment", "metaAlignment", "descriptionAlignment", "borderColor", "darkBorderColor", "columnsPerRow"]);
 
     const state = {
         data: [],
@@ -502,6 +502,10 @@
         if (Array.isArray(entity.modifiedCosts)) return entity.modifiedCosts;
         if (Array.isArray(entity.discounts)) return entity.discounts;
         return [];
+    }
+
+    function getModifiedCostTriggerIds(rule) {
+        return normalizeIdList(rule?.idsAny || rule?.ids || (rule?.id ? [rule.id] : []));
     }
 
     function ensureModifiedCostRulesForEditor(entity) {
@@ -1015,12 +1019,13 @@
         const rules = getModifiedCostRulesForEditor(option);
         rules.forEach((rule, index) => {
             const ruleNo = index + 1;
-            const ids = normalizeIdList(rule?.idsAny || rule?.ids || (rule?.id ? [rule.id] : []));
+            const ids = getModifiedCostTriggerIds(rule);
             const slotMode = (Number(rule?.slots) || 0) > 0 && (rule?.mode === "free" || rule?.mode === "half");
             if (!ids.length) warnings.push(`Rule ${ruleNo}: add at least one trigger option ID.`);
             ids.forEach(id => {
-                if (id === selfId && selfId) warnings.push(`Rule ${ruleNo}: trigger list includes this option itself.`);
-                if (!allIds.has(id)) warnings.push(`Rule ${ruleNo}: trigger ID "${id}" does not exist.`);
+                const [baseId] = id.split("__");
+                if (baseId === selfId && selfId) warnings.push(`Rule ${ruleNo}: trigger list includes this option itself.`);
+                if (!allIds.has(baseId)) warnings.push(`Rule ${ruleNo}: trigger ID "${id}" does not exist.`);
             });
             if (Array.isArray(rule?.idsAny)) {
                 const min = Math.max(1, Number(rule?.minSelected) || 1);
@@ -1651,18 +1656,7 @@
     function ensurePaymentOptionsForEditor(option) {
         if (!option || typeof option !== "object") return;
         if (Array.isArray(option.costOptions) && option.costOptions.length > 0) {
-            option.costOptions = option.costOptions.map(entry => {
-                const normalized = {
-                    cost: entry?.cost && typeof entry.cost === "object" ? entry.cost : {}
-                };
-                if (Array.isArray(entry?.costBySelection)) {
-                    normalized.costBySelection = entry.costBySelection.map(cost =>
-                        cost && typeof cost === "object" && !Array.isArray(cost) ? cost : {}
-                    );
-                }
-                return normalized;
-            });
-            delete option.cost;
+            normalizeCostOptionsForEditor(option);
             return;
         }
 
@@ -1828,9 +1822,7 @@
             minInput.disabled = modeInput.value !== "any";
 
             modeInput.addEventListener("change", () => {
-                const triggerIds = normalizeIdList(modeInput.value === "any"
-                    ? rule.idsAny
-                    : (Array.isArray(rule.ids) ? rule.ids : (rule.id ? [rule.id] : [])));
+                const triggerIds = getModifiedCostTriggerIds(rule);
                 if (modeInput.value === "any") {
                     rule.idsAny = triggerIds;
                     rule.minSelected = Math.max(1, Number(rule.minSelected) || 1);
@@ -1873,14 +1865,14 @@
                     delete rule.id;
                 }
                 mountIdListEditor(idsContainer, {
-                    ids: modeInput.value === "any" ? rule.idsAny : rule.ids,
+                    ids: getModifiedCostTriggerIds(rule),
                     emptyText: "No trigger IDs added yet.",
                     onChange: setTriggerIds
                 });
                 onChange();
             };
             mountIdListEditor(idsContainer, {
-                ids: modeInput.value === "any" ? rule.idsAny : rule.ids,
+                ids: getModifiedCostTriggerIds(rule),
                 emptyText: "No trigger IDs added yet.",
                 onChange: setTriggerIds
             });
@@ -5382,6 +5374,30 @@
             pricingBody.appendChild(grantsSection);
             refreshOptionWarnings();
 
+            const optionColumnsField = document.createElement("div");
+            optionColumnsField.className = "field";
+            const optionColumnsLabel = document.createElement("label");
+            optionColumnsLabel.textContent = "Columns per row";
+            const optionColumnsInput = document.createElement("input");
+            optionColumnsInput.id = `${details.id}-columns-per-row`;
+            optionColumnsLabel.htmlFor = optionColumnsInput.id;
+            optionColumnsInput.type = "number";
+            optionColumnsInput.min = "1";
+            optionColumnsInput.step = "1";
+            optionColumnsInput.value = option.columnsPerRow ?? "";
+            optionColumnsInput.placeholder = "Use section default";
+            optionColumnsInput.addEventListener("input", () => {
+                if (!optionColumnsInput.validity.valid) return;
+                if (optionColumnsInput.value === "") delete option.columnsPerRow;
+                else option.columnsPerRow = optionColumnsInput.valueAsNumber;
+                schedulePreviewUpdate();
+            });
+            const optionColumnsHint = document.createElement("div");
+            optionColumnsHint.className = "field-help";
+            optionColumnsHint.textContent = "Use 1 for a full-width card. Leave blank to use the section layout.";
+            optionColumnsField.append(optionColumnsLabel, optionColumnsInput, optionColumnsHint);
+            styleBody.appendChild(optionColumnsField);
+
             const alignmentSection = document.createElement("div");
             alignmentSection.className = "field";
             const alignmentLabel = document.createElement("label");
@@ -5627,6 +5643,7 @@
                 const normalized = {
                     cost: entry?.cost && typeof entry.cost === "object" ? entry.cost : {}
                 };
+                if (typeof entry?.displayLabel === "string") normalized.displayLabel = entry.displayLabel;
                 if (Number.isFinite(Number(entry?.minSelected))) {
                     normalized.minSelected = Math.max(0, Math.floor(Number(entry.minSelected)));
                 }

@@ -304,11 +304,8 @@ async function preloadCyoaAssets(rawData, {
 function calculateResponsiveColumnCount(containerWidth, requestedColumns, minCardWidth, columnGap, minColumns = 1) {
     const requested = Math.max(1, requestedColumns);
     const floor = Math.max(1, Math.min(minColumns, requested));
-    for (let cols = requested; cols >= floor; cols--) {
-        const perColumnWidth = (containerWidth - (columnGap * (cols - 1))) / cols;
-        if (perColumnWidth >= minCardWidth) return cols;
-    }
-    return floor;
+    const fittingColumns = Math.floor((containerWidth + columnGap) / (minCardWidth + columnGap));
+    return Math.max(floor, Math.min(requested, fittingColumns));
 }
 
 function updateOptionGridColumns(grid) {
@@ -321,13 +318,12 @@ function updateOptionGridColumns(grid) {
     const styles = window.getComputedStyle(grid);
     const gap = Number.parseFloat(styles.columnGap || styles.gap || "0") || 0;
     const isMobile = window.matchMedia(`(max-width: ${MOBILE_SINGLE_COLUMN_BREAKPOINT}px)`).matches;
-    if (isMobile) {
-        grid.style.setProperty("--columns-per-row-effective", "1");
-        return;
-    }
-    const minColumns = 1;
-    const effectiveColumns = calculateResponsiveColumnCount(width, requestedColumns, OPTION_CARD_MIN_WIDTH, gap, minColumns);
-    grid.style.setProperty("--columns-per-row-effective", String(effectiveColumns));
+    const maxOverrideColumns = Number(grid.dataset.maxOverrideColumns) || requestedColumns;
+    const responsiveLimit = isMobile ? 1 : calculateResponsiveColumnCount(
+        width, Math.max(requestedColumns, maxOverrideColumns), OPTION_CARD_MIN_WIDTH, gap
+    );
+    grid.style.setProperty("--columns-per-row-effective", String(Math.min(requestedColumns, responsiveLimit)));
+    grid.style.setProperty("--option-grid-column-limit", String(responsiveLimit));
 }
 
 function updateAllOptionGridColumns() {
@@ -349,12 +345,12 @@ function queueOptionGridResize() {
     });
 }
 
-function registerOptionGrid(grid, maxColumns) {
+function registerOptionGrid(grid, maxColumns, maxOverrideColumns) {
     const normalizedMax = Number.isFinite(maxColumns) && maxColumns > 0 ? Math.floor(maxColumns) : 2;
     grid.dataset.maxColumns = String(normalizedMax);
     grid.style.setProperty("--columns-per-row", String(normalizedMax));
+    if (maxOverrideColumns > 0) grid.dataset.maxOverrideColumns = String(maxOverrideColumns);
     optionGridLayouts.add(grid);
-    updateOptionGridColumns(grid);
 
     if (!optionGridResizeListenerBound) {
         window.addEventListener("resize", queueOptionGridResize);
@@ -928,6 +924,7 @@ function normalizeOptionCostOptions(option, { selectionNumber = null, includeUna
             return {
                 index,
                 available,
+                label: typeof entry.displayLabel === "string" ? entry.displayLabel.trim() : "",
                 cost
             };
         })
@@ -1019,6 +1016,98 @@ function getAllOptions() {
         });
     });
     return options;
+}
+
+function selectLockedSliders() {
+    for (const option of getAllOptions()) {
+        if (option.inputType === "slider" && isOptionSelectionLocked(option)) {
+            selectedOptions[option.id] = 1;
+        }
+    }
+}
+
+function migrateLegacySelections() {
+    const discountMaps = [subcategoryDiscountSelections, categoryDiscountSelections, optionGrantDiscountSelections]
+        .flatMap(store => Object.values(store));
+    const options = getAllOptions();
+    for (const option of options) {
+        const legacyTiers = option.legacySelectionTiers || {};
+        const legacyPayments = option.legacyCostOptions || {};
+        const legacyAdditions = option.legacyAdditionalSelections || [];
+        const legacyIds = new Set([...Object.keys(legacyTiers), ...Object.keys(legacyPayments), ...legacyAdditions]);
+        for (const id of legacyIds) {
+            for (const map of discountMaps) delete map[id];
+        }
+        const firstLegacyId = Array.from(legacyIds).find(id => selectedOptions[id] > 0);
+        if (!firstLegacyId) continue;
+        const selectedLegacyIds = legacyAdditions.includes(firstLegacyId)
+            ? legacyAdditions.filter(id => selectedOptions[id] > 0)
+            : [firstLegacyId];
+
+        for (const legacyId of selectedLegacyIds) {
+            const existingCount = selectedOptions[option.id] || 0;
+            const addsSelections = legacyAdditions.includes(legacyId);
+            const max = getOptionMaxSelections(option);
+            const tier = addsSelections
+                ? Math.min(max, existingCount + Number(selectedOptions[legacyId]))
+                : legacyTiers[legacyId] ?? 1;
+            const paymentIndex = legacyPayments[legacyId] ?? 0;
+            if (!Number.isInteger(tier) || tier <= existingCount || tier > max) continue;
+
+            const paidCosts = discountedSelections[option.id] || [];
+            const paidIndexes = selectedCostOptionHistory[option.id] || [];
+            const migratedIndexes = Array.from({ length: tier }, (_, i) => i < existingCount ? paidIndexes[i] ?? 0 : paymentIndex);
+            const migratedCosts = migratedIndexes.map((index, i) => paidCosts[i]
+                ?? getCostOptionCostForSelection(option.costOptions?.[index], i + 1));
+            if (migratedCosts.some(cost => !cost)) continue;
+            const legacyPaidCosts = discountedSelections[legacyId];
+            if (addsSelections && legacyPaidCosts?.length) {
+                for (let index = existingCount; index < tier; index += 1) {
+                    const legacyIndex = index - existingCount;
+                    if (!legacyPaidCosts[legacyIndex]) continue;
+                    migratedCosts[index] = index === tier - 1
+                        ? addPointCostMaps(...legacyPaidCosts.slice(legacyIndex))
+                        : legacyPaidCosts[legacyIndex];
+                }
+            } else if (tier - existingCount === 1 && legacyPaidCosts?.length) {
+                migratedCosts[tier - 1] = addPointCostMaps(...legacyPaidCosts);
+            }
+            delete selectedOptions[legacyId];
+            delete discountedSelections[legacyId];
+            delete selectedCostOptionHistory[legacyId];
+            selectedOptions[option.id] = tier;
+            discountedSelections[option.id] = migratedCosts.map(cost => ({ ...cost }));
+            selectedCostOptionHistory[option.id] = migratedIndexes;
+            const previousIndex = selectionHistory.indexOf(legacyId);
+            for (let index = selectionHistory.length - 1; index >= 0; index -= 1) {
+                if (selectionHistory[index] === legacyId) selectionHistory.splice(index, 1);
+            }
+            selectionHistory.splice(previousIndex < 0 ? selectionHistory.length : previousIndex, 0,
+                ...Array(tier - existingCount).fill(option.id));
+        }
+    }
+    for (const option of options) {
+        const transfer = option.legacyCostGrantTransfer;
+        if (!transfer) continue;
+        const { pointType, amount, fromPurchase, toPurchase } = transfer;
+        const payments = discountedSelections[option.id] || [];
+        const destination = payments[toPurchase - 1];
+        if (!destination) continue;
+
+        const previous = payments[fromPurchase - 1];
+        const previousHasGrant = previous?.[pointType] === -amount;
+        const destinationHasGrant = destination[pointType] === -amount;
+        if (previousHasGrant) delete previous[pointType];
+        destination[pointType] = -amount;
+
+        // Preserve a grant already paid, restore a missing grant, or remove a duplicate.
+        const balance = points[pointType] || 0;
+        if (!previousHasGrant && !destinationHasGrant) {
+            points[pointType] = balance + amount;
+        } else if (previousHasGrant && destinationHasGrant) {
+            points[pointType] = balance - amount;
+        }
+    }
 }
 
 function getSliderOptionForAttribute(attribute) {
@@ -1238,7 +1327,10 @@ function getOptionEffectiveCost(option, {
     let bestCost = baseCost;
     let bestTotal = Object.entries(baseCost).reduce((sum, [_, val]) => val > 0 ? sum + val : sum, 0);
 
-    const winningRule = getWinningModifiedCostRule(option, info.subcat);
+    const optionRules = getModifiedCostRules(option);
+    const resolvedCostOptionIndex = costOptionIndex ?? (optionRules.some(rule => rule.costOptionIndex !== undefined)
+        ? normalizeOptionCostOptions(option, { selectionNumber, includeUnavailable })[0]?.index : null);
+    const winningRule = getWinningModifiedCostRule(optionRules, info.subcat, resolvedCostOptionIndex);
     if (winningRule) {
         bestCost = applyModifiedCostRule(baseCost, winningRule.rule);
     }
@@ -1404,39 +1496,27 @@ function getOptionEffectiveCost(option, {
     const catDiscountActive = !discountApplied && allowCatDiscount && info.cat && info.catKey && canUseDiscount(info.cat);
     const catAutoApplyAll = catDiscountActive && shouldAutoApplyDiscount(info.cat);
     if (catDiscountActive) {
+        const categoryDiscountSource = info.subcat?.categoryDiscountSource;
+        const inheritsCategoryDiscount = categoryDiscountSource && categoryDiscountSource !== option.id;
+        const map = getCategoryDiscountMap(info.catKey);
         const {
             value: primaryCost
         } = getDiscountEligibleCost(baseCost, info.cat);
         const eligibleUnder = info.cat.discountEligibleUnder ?? Infinity;
-
-        if (primaryCost !== null && primaryCost > 0 && primaryCost <= eligibleUnder) {
-            if (catAutoApplyAll) {
-                if (catHasDiscountAmount) {
-                    const result = applyDiscountAmount(bestCost, info.cat.discountAmount);
-                    if (result.applied) {
-                        bestCost = result.cost;
-                        discountApplied = true;
-                    }
-                } else {
-                    bestCost = applyDiscountCost(bestCost, info.cat.discountMode, catModeTypes);
+        const assigned = inheritsCategoryDiscount
+            ? selectedOptions[categoryDiscountSource] > 0 && map[categoryDiscountSource] > 0
+            : (map[option.id] || 0) > (selectedOptions[option.id] || 0);
+        const eligible = primaryCost !== null && (primaryCost <= eligibleUnder || (inheritsCategoryDiscount && assigned));
+        if (eligible && (assigned || catAutoApplyAll)) {
+            if (catHasDiscountAmount) {
+                const result = applyDiscountAmount(bestCost, info.cat.discountAmount);
+                if (result.applied) {
+                    bestCost = result.cost;
                     discountApplied = true;
                 }
             } else {
-                const map = getCategoryDiscountMap(info.catKey);
-                const assigned = map[option.id] || 0;
-                const alreadySelected = selectedOptions[option.id] || 0;
-                if (assigned > alreadySelected) {
-                    if (catHasDiscountAmount) {
-                        const result = applyDiscountAmount(bestCost, info.cat.discountAmount);
-                        if (result.applied) {
-                            bestCost = result.cost;
-                            discountApplied = true;
-                        }
-                    } else {
-                        bestCost = applyDiscountCost(bestCost, info.cat.discountMode, catModeTypes);
-                        discountApplied = true;
-                    }
-                }
+                bestCost = applyDiscountCost(bestCost, info.cat.discountMode, catModeTypes);
+                discountApplied = true;
             }
         }
 
@@ -1486,11 +1566,16 @@ function costMapsEqual(a = {}, b = {}) {
 }
 
 function getSelectedOptionCostForSnapshot(option, snapshot, selectionNumber) {
-    return withSelectedOptionsSnapshot(snapshot, () => getOptionEffectiveCost(option, {
-        includeFirstNPreview: false,
-        costOptionIndex: getSelectedCostOptionIndex(option),
-        selectionNumber
-    }));
+    return withSelectedOptionsSnapshot(snapshot, () => {
+        const paidIndex = selectedCostOptionHistory[option.id]?.[selectionNumber - 1];
+        if (!selectedCostOptionStillValid(option, paidIndex)) return null;
+        return getOptionEffectiveCost(option, {
+            includeFirstNPreview: false,
+            costOptionIndex: paidIndex ?? getSelectedCostOptionIndex(option),
+            selectionNumber,
+            includeUnavailable: paidIndex !== undefined
+        });
+    });
 }
 
 function getOptionsAffectedBySelectionCountChange(changingOption, nextCount) {
@@ -1505,44 +1590,51 @@ function getOptionsAffectedBySelectionCountChange(changingOption, nextCount) {
     }
 
     const affected = [];
-    Object.entries(beforeSnapshot).forEach(([optionId, count]) => {
-        if (optionId === changingOption.id) return;
-        if (isCostModifierTriggerOption(optionId)) return;
-        const option = findOptionById(optionId);
-        const selectedCount = Number(count) || 0;
-        if (!option || selectedCount <= 0) return;
+    let newlyAffected;
+    do {
+        newlyAffected = [];
+        for (const [optionId, count] of Object.entries(afterSnapshot)) {
+            if (optionId === changingOption.id || count <= 0) continue;
+            const option = findOptionById(optionId);
+            if (!option) continue;
+            // Keep pricing triggers selected for inherited adjustments unless their own pricing rule changes.
+            const keepForInheritedPriceChange = isCostModifierTriggerOption(optionId) && !getModifiedCostRules(option).some(rule =>
+                withSelectedOptionsSnapshot(beforeSnapshot, () => doesDiscountRuleQualify(rule))
+                !== withSelectedOptionsSnapshot(afterSnapshot, () => doesDiscountRuleQualify(rule))
+            );
 
-        for (let index = 0; index < selectedCount; index += 1) {
-            const selectionNumber = index + 1;
-            const beforeCost = getSelectedOptionCostForSnapshot(option, beforeSnapshot, selectionNumber);
-            const afterCost = getSelectedOptionCostForSnapshot(option, afterSnapshot, selectionNumber);
-            if (!costMapsEqual(beforeCost, afterCost)) {
-                affected.push(option);
-                break;
+            for (let selectionNumber = 1; selectionNumber <= count; selectionNumber += 1) {
+                const beforeCost = getSelectedOptionCostForSnapshot(option, beforeSnapshot, selectionNumber);
+                const afterCost = getSelectedOptionCostForSnapshot(option, afterSnapshot, selectionNumber);
+                const availabilityChanged = (beforeCost === null) !== (afterCost === null);
+                if (availabilityChanged || (!keepForInheritedPriceChange && !costMapsEqual(beforeCost, afterCost))) {
+                    newlyAffected.push(option);
+                    break;
+                }
             }
         }
-    });
+        // Removing a repriced option can also remove a discount it provided.
+        for (const option of newlyAffected) {
+            delete afterSnapshot[option.id];
+            affected.push(option);
+        }
+    } while (newlyAffected.length);
     return affected;
 }
 
 function isCostModifierTriggerOption(optionId) {
-    const baseOptionId = String(optionId || "").split("__")[0];
     let isTrigger = false;
-    const inspectRules = rules => {
-        (rules || []).forEach(rule => {
-            getDiscountRuleTriggerIds(rule).forEach(triggerId => {
-                if (String(triggerId).split("__")[0] === baseOptionId) {
-                    isTrigger = true;
-                }
-            });
-        });
+    const inspectRules = entity => {
+        if (getModifiedCostRules(entity).some(rule =>
+            getDiscountRuleTriggerIds(rule).some(id => String(id).split("__")[0] === optionId)
+        )) isTrigger = true;
     };
-
-    categories.forEach(cat => {
-        inspectRules(getModifiedCostRules(cat));
-        walkSubcategoryTree(cat.subcategories || [], subcat => inspectRules(getModifiedCostRules(subcat)));
-        forEachCategoryOption(cat, option => inspectRules(getModifiedCostRules(option)));
-    });
+    for (const category of categories) {
+        inspectRules(category);
+        walkSubcategoryTree(category.subcategories || [], inspectRules);
+        forEachCategoryOption(category, inspectRules);
+        if (isTrigger) break;
+    }
     return isTrigger;
 }
 
@@ -1599,6 +1691,7 @@ function getOptionEffectiveCostChoices(option, options = {}) {
     }
     return costOptions.map(choice => ({
         index: choice.index,
+        label: choice.label,
         cost: getOptionEffectiveCost(option, {
             ...options,
             costOptionIndex: choice.index,
@@ -1626,7 +1719,7 @@ function canAffordCost(cost = {}) {
     });
 }
 
-function getSliderTypes(costPerPoint = {}) {
+function getSliderTypes(costPerPoint) {
     let currencyType = null;
     let attributeType = null;
 
@@ -2222,6 +2315,7 @@ document.getElementById("resetBtn").onclick = () => {
     attributeRanges = JSON.parse(JSON.stringify(originalAttributeRanges)); // Reset ranges to original
 
     // Re-evaluate formulas to ensure all derived points are correctly reset
+    selectLockedSliders();
     applyDynamicCosts();
     updatePointsDisplay();
     renderAccordion(); // Re-render to show reset state
@@ -2364,6 +2458,9 @@ modalConfirmBtn.onclick = async () => {
         // Reset attribute ranges to original before re-applying dynamic effects
         attributeRanges = JSON.parse(JSON.stringify(originalAttributeRanges));
 
+        migrateLegacySelections();
+        clearInheritedCategoryDiscountAssignments();
+        selectLockedSliders();
         applyDynamicCosts(); // Evaluate formulas after initial points are set and ranges reset
         updatePointsDisplay();
         renderAccordion();
@@ -2596,31 +2693,21 @@ function validateInputJson(data, pointsEntry) {
             const ids = current.prerequisites.match(/\b[a-zA-Z_][a-zA-Z0-9_]*\b/g) || [];
             // Remove JS reserved words and boolean literals
             const reserved = new Set(['true', 'false', 'null', 'undefined', 'if', 'else', 'return', 'let', 'var', 'const', 'function', 'while', 'for', 'do', 'switch', 'case', 'break', 'continue', 'default', 'new', 'this', 'typeof', 'instanceof', 'void', 'delete', 'in', 'of', 'with', 'try', 'catch', 'finally', 'throw', 'class', 'extends', 'super', 'import', 'export', 'from', 'as', 'await', 'async', 'yield']);
-            for (let idRef of ids) {
-                if (!reserved.has(idRef) && !optionMap.has(idRef)) {
+            for (const idRef of ids) {
+                const prerequisiteId = idRef.replace(/__\d+$/, "");
+                if (!reserved.has(idRef) && !optionMap.has(prerequisiteId)) {
                     errors.push(`Missing prerequisite option ID "${idRef}" for option "${id}"`);
                 }
             }
             return; // Do not iterate as array
         }
-        // If prerequisites is an array, validate as before
-        if (Array.isArray(current.prerequisites)) {
-            for (let pre of current.prerequisites) {
-                if (!optionMap.has(pre)) {
-                    errors.push(`Missing prerequisite "${pre}" for option "${id}"`);
-                    continue;
-                }
-                validateOption(pre, new Set(path)); // Pass a new set for each recursive call
-            }
-            return;
-        }
-
-        for (let pre of current.prerequisites) {
-            if (!optionMap.has(pre)) {
+        for (const pre of current.prerequisites) {
+            const prerequisiteId = String(pre).replace(/__\d+$/, "");
+            if (!optionMap.has(prerequisiteId)) {
                 errors.push(`Missing prerequisite "${pre}" for option "${id}"`);
                 continue;
             }
-            validateOption(pre, new Set(path)); // Pass a new set for each recursive call
+            validateOption(prerequisiteId, new Set(path));
         }
     }
 
@@ -2864,7 +2951,10 @@ function applyCyoaData(rawData, {
 
         if (preservedPlayerState) {
             restorePlayerState(preservedPlayerState);
+            migrateLegacySelections();
+            clearInheritedCategoryDiscountAssignments();
         }
+        selectLockedSliders();
         normalizeEnabledPointTypeSelections();
 
         // Handle backpack feature
@@ -3159,17 +3249,6 @@ function removeDependentOptions(deselectedId) {
  * This handles the case where a conditional category becomes inactive.
  */
 function removeOptionsFromInactiveCategoriesAndSubcategories() {
-    const isRequirementMet = (requirement) => {
-        if (typeof requirement === 'string' && /[()!&|\s]/.test(requirement)) {
-            try {
-                return !!evaluateRequirementExpression(requirement);
-            } catch (e) {
-                return false;
-            }
-        }
-        return !!selectedOptions[requirement];
-    };
-
     const removeSelectionsInSubtree = (subcat) => {
         walkSubcategoryTree([subcat], node => {
             (node.options || []).forEach(opt => {
@@ -3183,7 +3262,7 @@ function removeOptionsFromInactiveCategoriesAndSubcategories() {
     const enforceSubcategoryRequirements = (subcat) => {
         const subcatRequires = subcat.requiresOption;
         const subcatRequiredItems = Array.isArray(subcatRequires) ? subcatRequires : subcatRequires ? [subcatRequires] : [];
-        const subcategoryUnlocked = subcatRequiredItems.every(isRequirementMet);
+        const subcategoryUnlocked = evaluateRequirementList(subcatRequiredItems);
         if (!subcategoryUnlocked) {
             removeSelectionsInSubtree(subcat);
             return;
@@ -3195,7 +3274,7 @@ function removeOptionsFromInactiveCategoriesAndSubcategories() {
         // Check if category-level requirements are met
         const requires = cat.requiresOption;
         const requiredItems = Array.isArray(requires) ? requires : requires ? [requires] : [];
-        const categoryUnlocked = requiredItems.every(isRequirementMet);
+        const categoryUnlocked = evaluateRequirementList(requiredItems);
 
         // If category is locked, remove all selected options from it
         if (!categoryUnlocked) {
@@ -4333,6 +4412,20 @@ function getCategoryDiscountMap(key) {
     return getDiscountMap(categoryDiscountSelections, key) || {};
 }
 
+function clearInheritedCategoryDiscountAssignments() {
+    categories.forEach((category, index) => {
+        const map = categoryDiscountSelections[buildCategoryKey(index, category.name)];
+        if (!map) return;
+        walkSubcategoryTree(category.subcategories || [], subcategory => {
+            const source = subcategory.categoryDiscountSource;
+            if (!source) return;
+            (subcategory.options || []).forEach(({ id }) => {
+                if (id !== source) delete map[id];
+            });
+        });
+    });
+}
+
 function getDiscountTotalCount(map) {
     return Object.values(map || {}).reduce((sum, val) => sum + (Number(val) || 0), 0);
 }
@@ -4402,9 +4495,10 @@ function getHighestPriorityModifiedCostRule(rules = []) {
         )[0] || null;
 }
 
-function getWinningModifiedCostRule(option, subcat) {
+function getWinningModifiedCostRule(optionRules, subcat, costOptionIndex) {
     const optionRule = getHighestPriorityModifiedCostRule(
-        getModifiedCostRules(option).map((rule, index) => ({ rule, index }))
+        optionRules.map((rule, index) => ({ rule, index }))
+            .filter(({ rule }) => rule.costOptionIndex === undefined || rule.costOptionIndex === costOptionIndex)
     );
     if (optionRule) return optionRule;
 
@@ -4927,14 +5021,15 @@ function getModifiedCostDisplayRows(option, subcat) {
     rules.forEach(({ rule }) => {
         const condition = formatModifiedCostRuleCondition(rule);
         if (!condition) return;
-        const conditionKey = getModifiedCostRuleConditionKey(rule);
+        const payment = option.costOptions?.[rule.costOptionIndex];
+        const conditionKey = JSON.stringify([rule.costOptionIndex, getModifiedCostRuleConditionKey(rule)]);
         const previous = rowsByCondition.get(conditionKey);
-        const resolvedCost = applyModifiedCostRule(previous?.resolvedCost || baseCost, rule);
+        const resolvedCost = applyModifiedCostRule(previous?.resolvedCost || payment?.cost || baseCost, rule);
         const result = formatConditionalCostResult(resolvedCost);
         if (!result) return;
         rowsByCondition.set(conditionKey, {
             active: doesDiscountRuleQualify(rule),
-            condition,
+            condition: payment?.displayLabel ? `${condition} · ${escapeHtml(payment.displayLabel)}` : condition,
             result,
             resolvedCost
         });
@@ -5252,7 +5347,18 @@ function renderAccordion() {
         activeCategories.forEach(cat => renderCategoryContent(cat, {
             showTitle: activeCategories.length > 1
         }));
+        updateAllOptionGridColumns();
     }
+}
+
+function preserveOptionScroll(optionId, update) {
+    const cardId = `option-card-${optionId}`;
+    const before = document.getElementById(cardId)?.getBoundingClientRect().top;
+    const scrollTop = window.scrollY;
+    update();
+    const after = document.getElementById(cardId)?.getBoundingClientRect().top;
+    const top = before !== undefined && after !== undefined ? window.scrollY + after - before : scrollTop;
+    window.scrollTo({ top, left: window.scrollX, behavior: "instant" });
 }
 
 function evaluateRequirementList(requiredItems = []) {
@@ -5264,7 +5370,7 @@ function evaluateRequirementList(requiredItems = []) {
                 return false;
             }
         }
-        return !!selectedOptions[req];
+        return meetsCountRequirement(req);
     });
 }
 
@@ -5288,9 +5394,10 @@ function buildRequirementsMarkup(requiredItems = []) {
             const satisfied = (() => { try { return !!evaluateRequirementExpression(rawExpr); } catch (_) { return false; } })();
             lines.push(`${satisfied ? '✅' : '❌'} ${human}`);
         } else {
-            const id = req;
+            const [id, count] = String(req).split("__");
             const label = getOptionLabelMarkup(id);
-            lines.push(`${selectedOptions[id] ? "✅" : "❌"} ${label}`);
+            const countLabel = Number(count) > 1 ? ` (x${Number(count)})` : "";
+            lines.push(`${meetsCountRequirement(req) ? "✅" : "❌"} ${label}${countLabel}`);
         }
     });
     return `🔒 Requires:<br>${lines.join("<br>")}`;
@@ -5444,7 +5551,9 @@ function renderSubcategoryTreeNode(subcat, parentContainer, {
         subcatContent.appendChild(discountInfo);
     }
 
-    if (subcat.input) {
+    if (subcat.specializations && subcat.input) {
+        renderSpecializations(subcat, subcatContent);
+    } else if (subcat.input) {
         const inputWrapper = document.createElement("div");
         inputWrapper.className = "story-input-wrapper";
 
@@ -5480,6 +5589,88 @@ function renderSubcategoryTreeNode(subcat, parentContainer, {
         catAutoApplyAll,
         parentPath: path
     });
+}
+
+function renderSpecializations(subcat, container) {
+    const config = subcat.input;
+    const { examples, grants } = subcat.specializations;
+    const wrapper = document.createElement("section");
+    wrapper.className = "story-input-wrapper specialization-picker";
+
+    const heading = document.createElement("strong");
+    heading.textContent = "Your specializations";
+    const list = document.createElement("ul");
+    list.setAttribute("aria-label", "Your specializations");
+    const empty = document.createElement("p");
+    empty.textContent = "Your granted and recorded specializations appear here.";
+    const form = document.createElement("form");
+    const label = document.createElement("label");
+    label.htmlFor = config.id;
+    label.textContent = config.label;
+    const input = document.createElement("input");
+    input.id = config.id;
+    input.type = "text";
+    input.maxLength = 80;
+    input.required = true;
+    input.placeholder = config.placeholder;
+    const add = document.createElement("button");
+    add.type = "submit";
+    add.textContent = "Add specialization";
+    const hint = document.createElement("p");
+    hint.textContent = `Examples for your chosen discipline: ${examples.join(", ")}. Recording a name does not spend or grant SP.`;
+    hint.id = `${config.id}-hint`;
+    input.setAttribute("aria-describedby", hint.id);
+    form.append(label, input, add, hint);
+
+    const granted = grants.filter(grant => meetsCountRequirement(grant.optionId));
+    const names = sanitizeStoryInputValue(storyInputs[config.id], config.maxLength).split("\n").filter(Boolean);
+    function refreshList() {
+        list.replaceChildren();
+        for (const grant of granted) {
+            const item = document.createElement("li");
+            item.textContent = `${grant.name} · Granted by ${getOptionLabelPlainText(grant.optionId)}`;
+            list.appendChild(item);
+        }
+        names.forEach((name, index) => {
+            const item = document.createElement("li");
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "Remove";
+            remove.setAttribute("aria-label", `Remove ${name}`);
+            remove.onclick = () => {
+                names.splice(index, 1);
+                saveNames();
+                input.focus({ preventScroll: true });
+            };
+            item.append(name, remove);
+            list.appendChild(item);
+        });
+        empty.hidden = list.childElementCount > 0;
+    }
+    function saveNames() {
+        if (names.length) storyInputs[config.id] = names.join("\n");
+        else delete storyInputs[config.id];
+        input.setCustomValidity("");
+        refreshList();
+    }
+    input.addEventListener("input", () => input.setCustomValidity(""));
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        const name = input.value.trim();
+        if (!name) return;
+        if ([...names, name].join("\n").length > config.maxLength) {
+            input.setCustomValidity("Remove a recorded specialization before adding another.");
+            input.reportValidity();
+            return;
+        }
+        names.push(name);
+        saveNames();
+        input.value = "";
+        input.focus({ preventScroll: true });
+    });
+    refreshList();
+    wrapper.append(heading, empty, list, form);
+    container.appendChild(wrapper);
 }
 
 function renderSubcategoryLevel(parentEntity, children, container, {
@@ -5659,10 +5850,13 @@ function renderSubcategoryOptions(subcat, subcatContent, subcatKey, cat, catInde
     grid.className = "options-grid";
     const rawColumns = Number.parseInt(subcat.columnsPerRow, 10);
     const columnsPerRow = Number.isFinite(rawColumns) && rawColumns > 0 ? rawColumns : 2;
-    registerOptionGrid(grid, columnsPerRow);
+    const options = subcat.options || [];
+    const maxOverrideColumns = options.reduce((max, option) =>
+        Number.isInteger(option.columnsPerRow) ? Math.max(max, option.columnsPerRow) : max, 0);
+    registerOptionGrid(grid, columnsPerRow, maxOverrideColumns);
     subcatContent.appendChild(grid);
 
-    (subcat.options || []).forEach((opt, optionIndex) => {
+    options.forEach(opt => {
         renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDiscountUnlocked, catAutoApplyAll, isDiscountableSubcat);
     });
 }
@@ -5725,15 +5919,20 @@ function getSliderModifierDisplayRows(option) {
 function renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDiscountUnlocked, catAutoApplyAll, isDiscountableSubcat) {
     const wrapper = document.createElement("div");
     wrapper.className = "option-wrapper";
+    wrapper.id = `option-card-${opt.id}`;
+    if (Number.isInteger(opt.columnsPerRow) && opt.columnsPerRow > 0) {
+        wrapper.style.setProperty("--option-columns-per-row", String(opt.columnsPerRow));
+    }
 
     const selectedCount = selectedOptions[opt.id] || 0;
     const maxSelections = getOptionMaxSelections(opt);
     const hasTextInput = opt.inputType === "text";
     const hasMultipleCostOptions = normalizeOptionCostOptions(opt).length > 1;
-    const isSingleChoice = maxSelections === 1;
     const lockedSelection = isOptionSelectionLocked(opt);
+    const canToggleCard = maxSelections === 1 && !hasTextInput && !hasMultipleCostOptions
+        && !(opt.inputType === "slider" && lockedSelection);
 
-    if (isSingleChoice && !hasTextInput && !hasMultipleCostOptions) {
+    if (canToggleCard) {
         wrapper.classList.add("is-clickable");
     }
     if (selectedCount > 0) {
@@ -5746,20 +5945,22 @@ function renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDi
         wrapper.style.borderColor = optionBorderColor;
     }
 
-    if (isSingleChoice && !hasTextInput && !hasMultipleCostOptions) {
+    if (canToggleCard) {
         wrapper.onclick = (e) => {
             // Check if we clicked an interactive element like a discount button
             if (e.target.closest('button') || e.target.closest('select') || e.target.closest('input')) {
                 return;
             }
-            if (selectedCount > 0) {
-                if (!lockedSelection) removeSelection(opt);
-            } else {
-                ensureSubcategoryLimit(opt);
-                if (canSelect(opt)) {
-                    addSelection(opt);
+            preserveOptionScroll(opt.id, () => {
+                if (selectedCount > 0) {
+                    if (!lockedSelection) removeSelection(opt);
+                } else {
+                    ensureSubcategoryLimit(opt);
+                    if (canSelect(opt)) {
+                        addSelection(opt);
+                    }
                 }
-            }
+            });
         };
     }
 
@@ -5844,7 +6045,8 @@ function renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDi
             "Cost Options",
             costChoices.map(choice => {
                 const status = choice.index === selectedCostOptionIndex ? "●" : "○";
-                return `${status} ${formatCostMapDisplay(choice.cost) || "Free"}`;
+                const label = choice.label ? `${escapeHtml(choice.label)} · ` : "";
+                return `${status} ${label}${formatCostMapDisplay(choice.cost) || "Free"}`;
             }),
             "option-meta-points"
         );
@@ -5949,7 +6151,9 @@ function renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDi
             mode: subcat.discountMode || 'half'
         });
     }
-    if (catDiscountUnlocked && opt.disableCategoryDiscount !== true && !catAutoApplyAll) {
+    const categoryDiscountSource = subcat.categoryDiscountSource;
+    if (catDiscountUnlocked && opt.disableCategoryDiscount !== true && !catAutoApplyAll
+        && (!categoryDiscountSource || categoryDiscountSource === opt.id)) {
         discountContexts.push({
             level: 'category',
             entity: cat,
@@ -6152,30 +6356,26 @@ function renderOption(opt, grid, subcat, subcatKey, cat, catIndex, catKey, catDi
     grid.appendChild(wrapper);
 }
 
-function renderSliderControl(opt, contentWrapper) {
-    const { currencyType, attributeType } = getSliderTypes(opt.costPerPoint || {});
-    const attrName = attributeType;
+function getSliderState(opt) {
+    const { currencyType, attributeType: attrName } = getSliderTypes(opt.costPerPoint || {});
     const effectiveMin = opt.min ?? attributeRanges[attrName]?.min ?? 0;
     const effectiveMax = attributeRanges[attrName]?.max ?? opt.max ?? 40;
+    const defaultValue = !opt.costPerPoint?.[currencyType] && Number.isInteger(opt.defaultValue)
+        ? opt.defaultValue : effectiveMin;
+    const storedValue = Number(attributeSliderValues[opt.id] ?? defaultValue);
+    const value = Number.isFinite(storedValue) ? storedValue : defaultValue;
+    const currentValue = Math.max(effectiveMin, Math.min(effectiveMax, value));
+    return { attrName, effectiveMin, effectiveMax, currentValue };
+}
 
-    let currentValue = attributeSliderValues[opt.id] ?? effectiveMin;
-    if (currentValue > effectiveMax) {
-        currentValue = effectiveMax;
-        attributeSliderValues[opt.id] = currentValue;
-        if (attrName) attributeSliderValues[attrName] = currentValue;
-    }
-    if (currentValue < effectiveMin) {
-        currentValue = effectiveMin;
-        attributeSliderValues[opt.id] = currentValue;
-        if (attrName) attributeSliderValues[attrName] = currentValue;
-    }
+function renderSliderControl(opt, contentWrapper) {
+    const { attrName, effectiveMin, effectiveMax, currentValue } = getSliderState(opt);
 
-    if (attributeSliderValues[opt.id] === undefined) {
-        attributeSliderValues[opt.id] = currentValue;
-    }
-    if (attrName && attributeSliderValues[attrName] === undefined) {
+    if (attrName && (attributeSliderValues[attrName] === undefined
+        || (attributeSliderValues[opt.id] !== undefined && attributeSliderValues[opt.id] !== currentValue))) {
         attributeSliderValues[attrName] = currentValue;
     }
+    attributeSliderValues[opt.id] = currentValue;
 
     const sliderWrapper = document.createElement("div");
     sliderWrapper.className = "slider-wrapper";
@@ -6207,7 +6407,7 @@ function renderSliderControl(opt, contentWrapper) {
             return;
         }
 
-        const oldVal = attributeSliderValues[opt.id] ?? effectiveMin;
+        const oldVal = attributeSliderValues[opt.id] ?? currentValue;
         let diff = newVal - oldVal;
 
         let freeBoostAmount = 0;
@@ -6336,13 +6536,16 @@ function renderSelectionButton(opt, contentWrapper) {
             });
             option.value = String(choice.index);
             option.textContent = formatCostMapPlainText(effectiveCost) || "Free";
+            if (choice.label) option.textContent = `${stripFormattingMarkup(choice.label)} · ${option.textContent}`;
             option.disabled = choice.available === false || !canAffordCost(effectiveCost);
             select.appendChild(option);
         });
         select.value = String(selectedCostOptionIndex);
         select.addEventListener("change", () => {
-            selectedCostOptionIndexes[opt.id] = Number(select.value);
-            renderAccordion();
+            preserveOptionScroll(opt.id, () => {
+                selectedCostOptionIndexes[opt.id] = Number(select.value);
+                renderAccordion();
+            });
         });
         controls.appendChild(select);
     }
@@ -6358,10 +6561,12 @@ function renderSelectionButton(opt, contentWrapper) {
         incrementBtn.disabled = (!canAdd && count === 0) || (count >= max && max !== Infinity);
         incrementBtn.onclick = (e) => {
             e.stopPropagation();
-            ensureSubcategoryLimit(opt);
-            if (canSelect(opt)) {
-                addSelection(opt, { costOptionIndex: getInitialCostOptionIndex(opt, nextSelectionNumber) });
-            }
+            preserveOptionScroll(opt.id, () => {
+                ensureSubcategoryLimit(opt);
+                if (canSelect(opt)) {
+                    addSelection(opt, { costOptionIndex: getInitialCostOptionIndex(opt, nextSelectionNumber) });
+                }
+            });
         };
 
         const countDisplay = document.createElement("span");
@@ -6384,7 +6589,7 @@ function renderSelectionButton(opt, contentWrapper) {
         }
         decrementBtn.onclick = (e) => {
             e.stopPropagation();
-            removeSelection(opt);
+            preserveOptionScroll(opt.id, () => removeSelection(opt));
         };
 
         stepper.appendChild(decrementBtn);
@@ -6403,14 +6608,16 @@ function renderSelectionButton(opt, contentWrapper) {
             btn.title = "This option is locked after selection.";
         }
         btn.onclick = () => {
-            if (count > 0) {
-                removeSelection(opt);
-            } else {
-                ensureSubcategoryLimit(opt);
-                if (canSelect(opt)) {
-                    addSelection(opt, { costOptionIndex: getInitialCostOptionIndex(opt, nextSelectionNumber) });
+            preserveOptionScroll(opt.id, () => {
+                if (count > 0) {
+                    removeSelection(opt);
+                } else {
+                    ensureSubcategoryLimit(opt);
+                    if (canSelect(opt)) {
+                        addSelection(opt, { costOptionIndex: getInitialCostOptionIndex(opt, nextSelectionNumber) });
+                    }
                 }
-            }
+            });
         };
         controls.appendChild(btn);
     }
@@ -6743,7 +6950,7 @@ function openBackpackModal() {
         const selectedInCat = [];
 
         forEachCategoryOption(cat, (opt) => {
-            if (selectedOptions[opt.id] > 0) {
+            if (opt.inputType === "slider" || selectedOptions[opt.id] > 0) {
                 selectedInCat.push(opt);
             }
         });
@@ -6782,7 +6989,11 @@ function openBackpackModal() {
             const labelDiv = document.createElement("div");
             labelDiv.className = "backpack-item-label";
             const selectedCount = selectedOptions[opt.id] || 0;
-            labelDiv.textContent = selectedCount > 1 ? `${opt.label} x${selectedCount}` : opt.label;
+            if (opt.inputType === "slider") {
+                labelDiv.textContent = `${opt.label}: ${getSliderState(opt).currentValue}`;
+            } else {
+                labelDiv.textContent = selectedCount > 1 ? `${opt.label} x${selectedCount}` : opt.label;
+            }
             itemDiv.appendChild(labelDiv);
 
             gridDiv.appendChild(itemDiv);

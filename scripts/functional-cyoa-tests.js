@@ -152,7 +152,7 @@ function collectElementText(element, output = []) {
     return output;
 }
 
-function renderBackpackWithPlayerScript(data, selectedOptionsState) {
+function renderBackpackWithPlayerScript(data, selectedOptionsState, sliderValues = {}) {
     const elements = {
         backpackModal: makeDomElement("div"),
         backpackContent: makeDomElement("div")
@@ -169,11 +169,15 @@ function renderBackpackWithPlayerScript(data, selectedOptionsState) {
     const source = [
         extractFunctionSource(PLAYER_SCRIPT_SOURCE, "walkSubcategoryTree"),
         extractFunctionSource(PLAYER_SCRIPT_SOURCE, "forEachCategoryOption"),
+        extractFunctionSource(PLAYER_SCRIPT_SOURCE, "getSliderTypes"),
+        extractFunctionSource(PLAYER_SCRIPT_SOURCE, "getSliderState"),
         extractFunctionSource(PLAYER_SCRIPT_SOURCE, "openBackpackModal")
     ].join("\n");
     const categoriesState = data.filter(entry => !entry.type || entry.name);
-    const execute = new Function("document", "categories", "selectedOptions", `${source}; openBackpackModal();`);
-    execute(documentStub, categoriesState, selectedOptionsState);
+    const execute = new Function("document", "categories", "selectedOptions", "attributeSliderValues", "attributeRanges",
+        `${source}; openBackpackModal();`);
+    const sliderRanges = data.find(entry => entry.type === "points")?.attributeRanges || {};
+    execute(documentStub, categoriesState, selectedOptionsState, sliderValues, sliderRanges);
     return collectElementText(elements.backpackContent);
 }
 
@@ -1730,28 +1734,6 @@ class CyoaEngine {
         return [];
     }
 
-    isCostModifierTriggerOption(optionId) {
-        const baseOptionId = String(optionId || "").split("__")[0];
-        let isTrigger = false;
-        const inspectRules = rules => {
-            (rules || []).forEach(rule => {
-                this.ruleTriggerIds(rule).forEach(triggerId => {
-                    if (String(triggerId).split("__")[0] === baseOptionId) isTrigger = true;
-                });
-            });
-        };
-
-        this.categories.forEach(category => {
-            inspectRules(this.getModifiedCostRules(category));
-            walkSubcategories(category.subcategories, subcat => inspectRules(this.getModifiedCostRules(subcat)));
-            (category.options || []).forEach(option => inspectRules(this.getModifiedCostRules(option)));
-            walkSubcategories(category.subcategories, subcat => {
-                (subcat.options || []).forEach(option => inspectRules(this.getModifiedCostRules(option)));
-            });
-        });
-        return isTrigger;
-    }
-
     rulePriority(rule, index) {
         const priority = Number(rule?.priority);
         return Number.isFinite(priority) ? priority : index + 1;
@@ -1882,7 +1864,10 @@ class CyoaEngine {
             this.getBaseCostChoice(option, costOptionIndex, { selectionNumber, includeUnavailable }),
             this.getPointAllocationCost(option)
         );
-        const winningRule = this.winningModifiedCostRule(option, info.subcat);
+        const optionRules = this.getModifiedCostRules(option);
+        const resolvedCostOptionIndex = costOptionIndex ?? (optionRules.some(rule => rule.costOptionIndex !== undefined)
+            ? this.normalizeCostOptions(option, { selectionNumber, includeUnavailable })[0]?.index : null);
+        const winningRule = this.winningModifiedCostRule(optionRules, info.subcat, resolvedCostOptionIndex);
         if (winningRule) {
             cost = this.applyModifiedCostRule(cost, winningRule.rule);
         }
@@ -1969,38 +1954,24 @@ class CyoaEngine {
     }
 
     optionsAffectedBySelectionCountChange(changingOption, nextCount) {
-        const beforeSnapshot = { ...this.selectedOptions };
-        const afterSnapshot = { ...this.selectedOptions };
-        if (nextCount > 0) {
-            afterSnapshot[changingOption.id] = nextCount;
-        } else {
-            delete afterSnapshot[changingOption.id];
-        }
-
-        const affected = [];
-        Object.entries(beforeSnapshot).forEach(([optionId, count]) => {
-            if (optionId === changingOption.id) return;
-            if (this.isCostModifierTriggerOption(optionId)) return;
-            const option = this.optionMap.get(optionId);
-            const selectedCount = Number(count) || 0;
-            if (!option || selectedCount <= 0) return;
-
-            for (let index = 0; index < selectedCount; index += 1) {
-                const selectionNumber = index + 1;
-                const costOptionIndex = this.selectedCostOptionIndex(option);
-                const beforeCost = this.withSelectedOptionsSnapshot(beforeSnapshot, () =>
-                    this.effectiveCost(option, { costOptionIndex, selectionNumber })
-                );
-                const afterCost = this.withSelectedOptionsSnapshot(afterSnapshot, () =>
-                    this.effectiveCost(option, { costOptionIndex, selectionNumber })
-                );
-                if (!this.costMapsEqual(beforeCost, afterCost)) {
-                    affected.push(option);
-                    break;
-                }
-            }
-        });
-        return affected;
+        const source = ["getOptionsAffectedBySelectionCountChange", "isCostModifierTriggerOption", "forEachCategoryOption", "walkSubcategoryTree"]
+            .map(name => extractFunctionSource(PLAYER_SCRIPT_SOURCE, name)).join("\n");
+        const run = new Function("selectedOptions", "findOptionById", "getSelectedOptionCostForSnapshot", "costMapsEqual",
+            "categories", "getModifiedCostRules", "getDiscountRuleTriggerIds", "withSelectedOptionsSnapshot",
+            "doesDiscountRuleQualify", "changingOption", "nextCount",
+            source + "\nreturn getOptionsAffectedBySelectionCountChange(changingOption, nextCount);");
+        return run(this.selectedOptions, id => this.optionMap.get(id),
+            (option, snapshot, selectionNumber) => this.withSelectedOptionsSnapshot(snapshot, () => {
+                const paidIndex = this.selectedCostOptionHistory[option.id]?.[selectionNumber - 1];
+                if (!this.selectedCostOptionStillValid(option, paidIndex)) return null;
+                return this.effectiveCost(option, {
+                    costOptionIndex: paidIndex ?? this.selectedCostOptionIndex(option),
+                    selectionNumber,
+                    includeUnavailable: paidIndex !== undefined
+                });
+            }),
+            this.costMapsEqual, this.categories, this.getModifiedCostRules, this.ruleTriggerIds,
+            this.withSelectedOptionsSnapshot.bind(this), this.ruleQualifies.bind(this), changingOption, nextCount);
     }
 
     removeSelectionsAffectedByCostModifierChange(changingOption, nextCount, { skipCostModifierAffectedRemoval = false } = {}) {
@@ -2059,9 +2030,10 @@ class CyoaEngine {
             )[0] || null;
     }
 
-    winningModifiedCostRule(option, subcat) {
+    winningModifiedCostRule(optionRules, subcat, costOptionIndex) {
         const optionRule = this.highestPriorityModifiedCostRule(
-            this.getModifiedCostRules(option).map((rule, index) => ({ rule, index }))
+            optionRules.map((rule, index) => ({ rule, index }))
+                .filter(({ rule }) => rule.costOptionIndex === undefined || rule.costOptionIndex === costOptionIndex)
         );
         if (optionRule) return optionRule;
 
@@ -3566,7 +3538,7 @@ test("repeatable option second selections should disclose higher cost and prereq
     assert.deepStrictEqual(engine.discountedSelections.repeatableOptionA, [{ Points: 3 }, { Points: 5 }]);
 });
 
-test("payment option labels should not be player-facing because costs describe the choice", () => {
+test("payment options default to generated cost labels and can distinguish equal-priced choices", () => {
     assert(
         !EDITOR_SCRIPT_SOURCE.includes("Player-facing label"),
         "visual editor should not expose redundant labels for payment choices"
@@ -3575,6 +3547,102 @@ test("payment option labels should not be player-facing because costs describe t
         PLAYER_SCRIPT_SOURCE.includes("option.textContent = formatCostMapPlainText(effectiveCost) || \"Free\""),
         "player dropdown should display generated cost/gain text instead of stored payment labels"
     );
+    assert(
+        PLAYER_SCRIPT_SOURCE.includes('label: typeof entry.displayLabel === "string"'),
+        "payment options can explicitly identify choices with the same cost"
+    );
+});
+
+test("Ōtsutsuki tiers discount the corresponding Chakra payment choice", () => {
+    const file = "naruto_v1_2.json";
+    const draft = JSON.parse(fs.readFileSync(path.join(ROOT, "CYOAs", file), "utf8"));
+    const engine = new CyoaEngine(draft);
+    const chakra = "perksAbilitiesGeneralPerksAbilitiesChakraFree";
+    const race = "startingOptionsRaceTsutsuki";
+    const prices = () => [0, 1, 2].map(costOptionIndex => engine.effectiveCost(chakra, { costOptionIndex }).CP);
+    assert.deepStrictEqual(prices(), [0, 100, 200]);
+    assert(engine.select(race));
+    assert.deepStrictEqual(prices(), [0, 0, 200]);
+    assert(engine.select(race));
+    assert.deepStrictEqual(prices(), [0, 0, 0]);
+    assert(engine.remove(race));
+    assert.deepStrictEqual(prices(), [0, 0, 200]);
+});
+
+test("Naruto saves move the Susanoo stipend to the Mangekyō purchase", () => {
+    const file = "naruto_v1_2.json";
+    const draft = JSON.parse(fs.readFileSync(path.join(ROOT, "CYOAs", file), "utf8"));
+    const engine = new CyoaEngine(draft);
+    const base = "kekkeiGenkaiSharinganSharingan";
+    const mangekyo = "kekkeiGenkaiSharinganMangekySharingan";
+    const eternal = "kekkeiGenkaiSharinganEternalMangekySharingan";
+    const selectedOptions = { [base]: 1, [mangekyo]: 1, [eternal]: 1 };
+    const paidCosts = [
+        { BLP: 500, SP: -1, BO: -1 },
+        { BLP: 500, MSP: -2, BO: -1 },
+        { BLP: 500, BO: -1, SCP: -600 }
+    ];
+    const discountedSelections = { [base]: [paidCosts[0]], [mangekyo]: [paidCosts[1]], [eternal]: [paidCosts[2]] };
+    const costOptionHistory = { [base]: [0], [mangekyo]: [0], [eternal]: [0] };
+    const selectionHistory = [base, mangekyo, eternal];
+    const source = ["getCostOptionCostForSelection", "addPointCostMaps", "migrateLegacySelections"]
+        .map(name => extractFunctionSource(PLAYER_SCRIPT_SOURCE, name)).join("\n");
+    const migrate = new Function("getAllOptions", "getOptionMaxSelections", "points", "selectedOptions", "discountedSelections",
+        "selectedCostOptionHistory", "selectionHistory", `
+        const subcategoryDiscountSelections = {}, categoryDiscountSelections = {}, optionGrantDiscountSelections = {};
+        ${source}
+        migrateLegacySelections();
+    `);
+    const points = { SCP: 450 };
+    migrate(() => [engine.option(base)], option => option.maxSelections, points,
+        selectedOptions, discountedSelections, costOptionHistory, selectionHistory);
+    assert.deepStrictEqual(selectedOptions, { [base]: 3 });
+    assert.deepStrictEqual(discountedSelections, { [base]: [
+        paidCosts[0],
+        { BLP: 500, MSP: -2, BO: -1, SCP: -600 },
+        { BLP: 500, BO: -1 }
+    ] });
+    assert.deepStrictEqual(costOptionHistory, { [base]: [0, 1, 2] });
+    assert.deepStrictEqual(selectionHistory, [base, base, base]);
+    assert.equal(points.SCP, 450);
+
+    const priorMangekyo = { [base]: [paidCosts[0], { ...paidCosts[1] }] };
+    const priorBalance = { SCP: 0 };
+    for (let attempt = 0; attempt < 2; attempt++) {
+        migrate(() => [engine.option(base)], option => option.maxSelections, priorBalance,
+            { [base]: 2 }, priorMangekyo, { [base]: [0, 1] }, [base, base]);
+        assert.equal(priorMangekyo[base][1].SCP, -600);
+        assert.equal(priorBalance.SCP, 600);
+    }
+});
+
+test("the player validates counted category prerequisites and relocks them below the required count", () => {
+    const category = {
+        name: "Advanced abilities",
+        requiresOption: "training__3",
+        options: [{ id: "advancedAbility" }]
+    };
+    const data = [{ name: "Training", options: [{ id: "training", maxSelections: 3 }] }, category];
+    const selectedOptions = { training: 3, advancedAbility: 1 };
+    const source = [
+        "walkSubcategoryTree", "forEachCategoryOption", "validateInputJson", "meetsCountRequirement",
+        "evaluateRequirementList", "removeOptionsFromInactiveCategoriesAndSubcategories"
+    ].map(name => extractFunctionSource(PLAYER_SCRIPT_SOURCE, name)).join("\n");
+    const run = new Function("categories", "selectedOptions", "removeSelection", `
+        ${source}
+        return { validateInputJson, evaluateRequirementList, removeOptionsFromInactiveCategoriesAndSubcategories };
+    `);
+    const player = run([category], selectedOptions, option => delete selectedOptions[option.id]);
+
+    player.validateInputJson(data);
+    assert(player.evaluateRequirementList([category.requiresOption]));
+    player.removeOptionsFromInactiveCategoriesAndSubcategories();
+    assert.equal(selectedOptions.advancedAbility, 1);
+
+    selectedOptions.training = 2;
+    assert.equal(player.evaluateRequirementList([category.requiresOption]), false);
+    player.removeOptionsFromInactiveCategoriesAndSubcategories();
+    assert.equal(selectedOptions.advancedAbility, undefined);
 });
 
 test("standalone points display should be hidden when cost options are shown", () => {
@@ -3667,11 +3735,6 @@ test("single-subcategory categories should render the only subcategory open by d
 });
 
 test("backpack labels should include repeated selection counts", () => {
-    assert(
-        PLAYER_SCRIPT_SOURCE.includes("labelDiv.textContent = selectedCount > 1 ? `${opt.label} x${selectedCount}` : opt.label;"),
-        "backpack should append xN to labels when an option has multiple selections"
-    );
-
     const engine = CyoaEngine.synthetic();
     engine.select("multi");
     engine.select("multi");
@@ -3684,6 +3747,22 @@ test("backpack labels should include repeated selection counts", () => {
         emptyLabels.includes("No selections yet. Make some choices to see them here!"),
         "backpack should show the script.js empty-state message when nothing is selected"
     );
+});
+
+test("the backpack shows slider defaults and saved values without requiring selected options", () => {
+    const data = [{
+        name: "Starting Options",
+        subcategories: [{
+            name: "Attributes",
+            options: [
+                { id: "age", label: "Age", inputType: "slider", min: 1, max: 100, defaultValue: 12 },
+                { id: "strength", label: "Strength", inputType: "slider", min: 0, max: 40 }
+            ]
+        }]
+    }];
+    assert.deepEqual(renderBackpackWithPlayerScript(data, {}), ["Starting Options", "Age: 12", "Strength: 0"]);
+    assert.deepEqual(renderBackpackWithPlayerScript(data, { age: 1 }, { age: 25, strength: 18 }),
+        ["Starting Options", "Age: 25", "Strength: 18"]);
 });
 
 test("visual editor should enable backpack by default for new CYOAs", () => {
@@ -5369,6 +5448,38 @@ test("cost modifier changes should unselect stale priced options instead of repr
     assert.strictEqual(engine.selectedOptions.gearGearShieldGenerator2, undefined);
     assert.strictEqual(engine.selectedOptions.powersScienceConstruction, 1);
     assert.strictEqual(engine.points["Dollars (millions)"], 50);
+});
+
+test("crossing a repeatable discount tier checks purchases that grant other discounts", () => {
+    const engine = new CyoaEngine([
+        { type: "points", values: { CP: 1000 } },
+        { name: "Options", options: [
+            { id: "summon", label: "Animal Summon", maxSelections: 3, cost: { CP: 100 } },
+            { id: "sage", label: "Sage Mode", cost: { CP: 400 }, modifiedCosts: [{ id: "summon__3", cost: { CP: 200 } }] },
+            { id: "susanoo", label: "Senjutsu Susanoo", cost: { CP: 200 }, modifiedCosts: [{ id: "sage", cost: { CP: 0 } }] }
+        ] }
+    ]);
+
+    engine.select("summon");
+    engine.select("summon");
+    engine.select("sage");
+    engine.select("susanoo");
+    engine.costModifierChangeConfirmed = false;
+    assert.strictEqual(engine.select("summon"), false);
+    assert.strictEqual(engine.selectedOptions.summon, 2);
+    assert.strictEqual(engine.points.CP, 400);
+
+    engine.costModifierChangeConfirmed = true;
+    assert.strictEqual(engine.select("summon"), true);
+    assert.deepStrictEqual(engine.removedByCostModifier, ["sage", "susanoo"]);
+    assert.strictEqual(engine.points.CP, 700);
+    assert.deepStrictEqual(engine.effectiveCost("sage"), { CP: 200 });
+
+    engine.select("sage");
+    engine.remove("summon");
+    assert.strictEqual(engine.selectedOptions.sage, undefined);
+    assert.strictEqual(engine.points.CP, 800);
+    assert.deepStrictEqual(engine.effectiveCost("sage"), { CP: 400 });
 });
 
 test("percentage cost modifier changes should keep current selections when rejected", () => {
