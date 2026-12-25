@@ -4212,21 +4212,39 @@ function isAutoGrantedLocked(optionId) {
     return !!grant && grant.canDeselect !== true;
 }
 
-function removeAutoGrantsFromSource(sourceId, options = {}) {
-    Object.entries(autoGrantedSelections).forEach(([targetId, grant]) => {
-        if (grant?.sourceId !== sourceId) return;
-        const target = findOptionById(targetId);
-        if (target && selectedOptions[targetId]) {
-            const remainingGrants = getAllOptions()
-                .filter(option => option.id !== sourceId && selectedOptions[option.id] > 0)
-                .flatMap(option => normalizeAutoGrantRules(option)
-                    .filter(rule => rule.id === targetId)
-                    .map(rule => ({ sourceId: option.id, canDeselect: rule.canDeselect })));
-            const replacement = remainingGrants.find(candidate => !candidate.canDeselect) || remainingGrants[0];
-            if (replacement) {
-                autoGrantedSelections[targetId] = replacement;
-                return;
+function removeAutoGrantsFromSource(sourceId, options) {
+    const grantedIds = Object.keys(autoGrantedSelections);
+    if (!grantedIds.length) return;
+    if (!normalizeAutoGrantRules(findOptionById(sourceId)).length
+        && !grantedIds.some(id => autoGrantedSelections[id].sourceId === sourceId)) return;
+
+    const activeOptions = new Map(getAllOptions()
+        .filter(option => option.id !== sourceId && selectedOptions[option.id] > 0)
+        .map(option => [option.id, option]));
+    const reachable = new Set([...activeOptions.keys()].filter(id => !autoGrantedSelections[id]));
+    const remainingGrants = new Map();
+    // Follow grants outward from independently selected options. A cycle has no root of its own.
+    for (const id of reachable) {
+        for (const rule of normalizeAutoGrantRules(activeOptions.get(id))) {
+            if (!activeOptions.has(rule.id)) continue;
+            reachable.add(rule.id);
+            const existing = remainingGrants.get(rule.id);
+            if (!existing || (existing.canDeselect && !rule.canDeselect)) {
+                remainingGrants.set(rule.id, { sourceId: id, canDeselect: rule.canDeselect });
             }
+        }
+    }
+
+    grantedIds.forEach(targetId => {
+        const grant = autoGrantedSelections[targetId];
+        if (!grant) return;
+        const target = activeOptions.get(targetId);
+        const replacement = remainingGrants.get(targetId);
+        if (replacement && selectedOptions[replacement.sourceId] > 0) {
+            if (!reachable.has(grant.sourceId) || !selectedOptions[grant.sourceId] || grant.canDeselect !== replacement.canDeselect) {
+                autoGrantedSelections[targetId] = replacement;
+            }
+        } else if (target && selectedOptions[targetId]) {
             removeSelection(target, {
                 ...options,
                 force: true

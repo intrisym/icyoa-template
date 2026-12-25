@@ -5663,6 +5663,43 @@ test("locked automatic grants should be free and trigger related discounts", () 
     assertDeepEqual(engine.effectiveCost("ringPowersCharacteristicPowersDeathEmpowerment"), { Points: 4 });
 });
 
+test("automatic grant cycles survive only while reachable from an independent selection", () => {
+    const playerFunctions = ["normalizeAutoGrantRules", "removeAutoGrantsFromSource"]
+        .map(name => extractFunctionSource(PLAYER_SCRIPT_SOURCE, name)).join("\n");
+    const makeRemoval = new Function("getAllOptions", "findOptionById", "selectedOptions", "autoGrantedSelections",
+        "removeSelection", playerFunctions + "\nreturn removeAutoGrantsFromSource;");
+
+    for (const alternateTarget of [null, "b", "c"]) {
+        const options = [
+            { id: "a", autoGrants: ["b"] },
+            { id: "b", autoGrants: ["c"] },
+            { id: "c", autoGrants: ["b"] },
+            { id: "d", autoGrants: alternateTarget ? [alternateTarget] : [] }
+        ];
+        const selectedOptions = { b: 1, c: 1 };
+        if (alternateTarget) selectedOptions.d = 1;
+        const autoGrantedSelections = {
+            b: { sourceId: "a", canDeselect: false },
+            c: { sourceId: "b", canDeselect: false }
+        };
+        const removeGrants = makeRemoval(() => options, id => options.find(option => option.id === id),
+            selectedOptions, autoGrantedSelections, target => {
+                delete selectedOptions[target.id];
+                delete autoGrantedSelections[target.id];
+                removeGrants(target.id);
+            });
+
+        removeGrants("a");
+        if (alternateTarget) {
+            assert.deepStrictEqual(selectedOptions, { b: 1, c: 1, d: 1 });
+            delete selectedOptions.d;
+            removeGrants("d");
+        }
+        assert.deepStrictEqual(selectedOptions, {});
+        assert.deepStrictEqual(autoGrantedSelections, {});
+    }
+});
+
 test("automatic grants should add free locked targets and remove them with their source", () => {
     const engine = CyoaEngine.synthetic();
     engine.select("grantSource");
