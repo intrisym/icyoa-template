@@ -2089,7 +2089,9 @@ class CyoaEngine {
     conditionalCostDisplayLines(optionOrId) {
         const option = typeof optionOrId === "string" ? this.option(optionOrId) : optionOrId;
         const info = this.findSubcategoryInfo(option.id);
-        const baseCost = this.getBaseCost(option);
+        const selectedCount = this.selectedOptions[option.id] || 0;
+        const selectionNumber = selectedCount < this.optionMaxSelections(option) ? selectedCount + 1 : Math.max(selectedCount, 1);
+        const baseCost = this.getBaseCostChoice(option, null, { selectionNumber });
         const rowsByCondition = new Map();
         const rules = [
             ...this.getModifiedCostRules(info.subcat).map((rule, index) => ({ rule, index, scopeOrder: 0 })),
@@ -4530,6 +4532,22 @@ test("visual editor should expose repeat payment option availability limits", ()
     );
 });
 
+test("opening an editor option preserves conditional payment rules", () => {
+    const normalizeStart = EDITOR_SCRIPT_SOURCE.indexOf("function normalizeCostOptionsForEditor(");
+    const normalizeEnd = EDITOR_SCRIPT_SOURCE.indexOf("function renderCostOptionsEditor(", normalizeStart);
+    assert(normalizeStart >= 0 && normalizeEnd > normalizeStart);
+    const source = extractFunctionSource(EDITOR_SCRIPT_SOURCE, "ensurePaymentOptionsForEditor")
+        + "\n" + EDITOR_SCRIPT_SOURCE.slice(normalizeStart, normalizeEnd);
+    const openOption = new Function(source + "\nreturn ensurePaymentOptionsForEditor;")();
+    const costOptions = [
+        { cost: { Points: 2 }, prerequisites: "fusedRing || !secondaryRing" },
+        { cost: { Points: 4 }, prerequisites: "secondaryRing && !fusedRing", maxSelections: 1 }
+    ];
+    const option = { costOptions: structuredClone(costOptions) };
+    openOption(option);
+    assert.deepStrictEqual(option.costOptions, costOptions);
+});
+
 test("visual editor should expose subcategory reorder controls in section headers", () => {
     assert(
         EDITOR_SCRIPT_SOURCE.includes('subUpBtn.title = "Move section up"') &&
@@ -5450,6 +5468,23 @@ test("cost modifier changes should unselect stale priced options instead of repr
     assert.strictEqual(engine.points["Dollars (millions)"], 50);
 });
 
+test("cost change confirmation displays plain trigger and affected option labels", () => {
+    const source = ["stripFormattingMarkup", "confirmCostModifierRemoval"]
+        .map(name => extractFunctionSource(PLAYER_SCRIPT_SOURCE, name)).join("\n");
+    let message;
+    const confirmRemoval = new Function("confirm", source + "\nreturn confirmCostModifierRemoval;")(text => {
+        message = text;
+        return false;
+    });
+    const confirmed = confirmRemoval({ label: "[color=#9fc7cb]Colorless Rings[/color]" }, [
+        { label: "**Emotional Instability**" },
+        { label: "[outline=white]Emotional Instability[/outline]" }
+    ]);
+    assert.strictEqual(confirmed, false);
+    assert.strictEqual(message.split("\n")[0],
+        'Changing "Colorless Rings" will remove selected options whose costs would change: Emotional Instability.');
+});
+
 test("crossing a repeatable discount tier checks purchases that grant other discounts", () => {
     const engine = new CyoaEngine([
         { type: "points", values: { CP: 1000 } },
@@ -5576,6 +5611,21 @@ test("conditional cost rows should hide subcategory rules overridden by option r
     assert(!lines.includes("❌ if Overpowered Species, Cost: Points 3"));
 });
 
+test("relative conditional costs use the displayed payment option as the base", () => {
+    const engine = new CyoaEngine([
+        { type: "points", values: { Points: 10 } },
+        { name: "Rings", options: [{ id: "colorless", label: "Colorless Rings" }] },
+        { name: "Powers", subcategories: [{
+            name: "Characteristic Powers",
+            modifiedCosts: [{ id: "colorless", costDelta: { Points: -2 }, minCost: { Points: 0 } }],
+            options: [{ id: "copying", label: "Lantern Power Copying", costOptions: [{ cost: { Points: 6 } }] }]
+        }] }
+    ]);
+    engine.select("colorless");
+    assert.deepStrictEqual(engine.effectiveCost("copying"), { Points: 4 });
+    assert.deepStrictEqual(engine.conditionalCostDisplayLines("copying"), ["✅ if Colorless Rings, Cost: Points 4"]);
+});
+
 test("automatic grant rows should show target labels and selected state", () => {
     const engine = CyoaEngine.synthetic();
     assert.deepStrictEqual(engine.autoGrantDisplayLines("grantSource"), [
@@ -5611,6 +5661,43 @@ test("locked automatic grants should be free and trigger related discounts", () 
     assertDeepEqual(engine.effectiveCost("weaknessesWeaknessesEmotionalInstability"), { Points: 0 });
     assertDeepEqual(engine.effectiveCost("ringPowersCharacteristicPowersEmotionalConstruct"), { Points: 0 });
     assertDeepEqual(engine.effectiveCost("ringPowersCharacteristicPowersDeathEmpowerment"), { Points: 4 });
+});
+
+test("automatic grant cycles survive only while reachable from an independent selection", () => {
+    const playerFunctions = ["normalizeAutoGrantRules", "removeAutoGrantsFromSource"]
+        .map(name => extractFunctionSource(PLAYER_SCRIPT_SOURCE, name)).join("\n");
+    const makeRemoval = new Function("getAllOptions", "findOptionById", "selectedOptions", "autoGrantedSelections",
+        "removeSelection", playerFunctions + "\nreturn removeAutoGrantsFromSource;");
+
+    for (const alternateTarget of [null, "b", "c"]) {
+        const options = [
+            { id: "a", autoGrants: ["b"] },
+            { id: "b", autoGrants: ["c"] },
+            { id: "c", autoGrants: ["b"] },
+            { id: "d", autoGrants: alternateTarget ? [alternateTarget] : [] }
+        ];
+        const selectedOptions = { b: 1, c: 1 };
+        if (alternateTarget) selectedOptions.d = 1;
+        const autoGrantedSelections = {
+            b: { sourceId: "a", canDeselect: false },
+            c: { sourceId: "b", canDeselect: false }
+        };
+        const removeGrants = makeRemoval(() => options, id => options.find(option => option.id === id),
+            selectedOptions, autoGrantedSelections, target => {
+                delete selectedOptions[target.id];
+                delete autoGrantedSelections[target.id];
+                removeGrants(target.id);
+            });
+
+        removeGrants("a");
+        if (alternateTarget) {
+            assert.deepStrictEqual(selectedOptions, { b: 1, c: 1, d: 1 });
+            delete selectedOptions.d;
+            removeGrants("d");
+        }
+        assert.deepStrictEqual(selectedOptions, {});
+        assert.deepStrictEqual(autoGrantedSelections, {});
+    }
 });
 
 test("automatic grants should add free locked targets and remove them with their source", () => {
@@ -5877,6 +5964,32 @@ test("text formatting should support safe Markdown, legacy tags, and plain-label
     assert.match(playerFormatting.renderInlineMarkdown(outlined), /color: black;.*-webkit-text-stroke: 0.075em white; paint-order: stroke fill;/);
     assert.strictEqual(playerFormatting.stripFormattingMarkup(outlined), "Black");
     assert.doesNotMatch(playerFormatting.renderInlineMarkdown("[outline=white;display:none]Black[/outline]"), /-webkit-text-stroke/);
+});
+
+test("the player keeps a selection when another prerequisite alternative still qualifies", () => {
+    const dependencies = [
+        { id: "power", prerequisites: "firstRing || secondRing" },
+        { id: "upgrade", prerequisites: "power" }
+    ];
+    const selected = { firstRing: 1, secondRing: 1, power: 1, upgrade: 1 };
+    const source = extractFunctionSource(PLAYER_SCRIPT_SOURCE, "removeOptionsWithUnmetPrerequisites");
+    const cleanup = new Function("categories", "selectedOptions", "forEachCategoryOption", "optionPrerequisitesMet",
+        "selectedCostOptionsStillValid", "removeSelection", "let checkingPrerequisites = false;\n" + source
+        + "\nreturn removeOptionsWithUnmetPrerequisites;")(
+        [dependencies], selected, (category, callback) => category.forEach(callback),
+        option => evaluatePrereqExpr(option.prerequisites, id => selected[id] || 0), () => true,
+        option => {
+            delete selected[option.id];
+            cleanup();
+            return true;
+        });
+
+    delete selected.secondRing;
+    cleanup();
+    assert.deepStrictEqual(selected, { firstRing: 1, power: 1, upgrade: 1 });
+    delete selected.firstRing;
+    cleanup();
+    assert.deepStrictEqual(selected, {});
 });
 
 test("selected options should be removed when later choices invalidate conditional prerequisites", () => {
