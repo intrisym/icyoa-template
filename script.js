@@ -3499,9 +3499,9 @@ function removeSelection(option, options = {}) {
         });
     }
 
-    removeOptionsFromInactiveCategoriesAndSubcategories(); // Clear options from categories that no longer meet requirements
+    applyDynamicCosts();
+    removeOptionsFromInactiveCategoriesAndSubcategories();
     removeOptionsWithUnmetPrerequisites();
-    applyDynamicCosts(); // Re-evaluate formulas to reflect changes
     updatePointsDisplay();
     if (!options.skipRender) {
         renderAccordion(); // Re-render to update UI elements (sliders, etc.)
@@ -3721,10 +3721,10 @@ function addSelection(option, options = {}) {
         };
     }
 
-    removeOptionsFromInactiveCategoriesAndSubcategories(); // Clear options from categories that no longer meet requirements
     applyAutoGrants(option, options.visited || new Set());
-    removeOptionsWithUnmetPrerequisites();
     applyDynamicCosts();
+    removeOptionsFromInactiveCategoriesAndSubcategories();
+    removeOptionsWithUnmetPrerequisites();
     updatePointsDisplay();
     if (!options.skipRender) {
         renderAccordion();
@@ -4217,6 +4217,16 @@ function removeAutoGrantsFromSource(sourceId, options = {}) {
         if (grant?.sourceId !== sourceId) return;
         const target = findOptionById(targetId);
         if (target && selectedOptions[targetId]) {
+            const remainingGrants = getAllOptions()
+                .filter(option => option.id !== sourceId && selectedOptions[option.id] > 0)
+                .flatMap(option => normalizeAutoGrantRules(option)
+                    .filter(rule => rule.id === targetId)
+                    .map(rule => ({ sourceId: option.id, canDeselect: rule.canDeselect })));
+            const replacement = remainingGrants.find(candidate => !candidate.canDeselect) || remainingGrants[0];
+            if (replacement) {
+                autoGrantedSelections[targetId] = replacement;
+                return;
+            }
             removeSelection(target, {
                 ...options,
                 force: true
@@ -4232,7 +4242,13 @@ function applyAutoGrants(option, visited = new Set()) {
     visited.add(option.id);
 
     normalizeAutoGrantRules(option).forEach(rule => {
-        if (visited.has(rule.id) || selectedOptions[rule.id]) return;
+        if (visited.has(rule.id)) return;
+        if (selectedOptions[rule.id]) {
+            if (autoGrantedSelections[rule.id]?.canDeselect && !rule.canDeselect) {
+                autoGrantedSelections[rule.id] = { sourceId: option.id, canDeselect: false };
+            }
+            return;
+        }
         const grantedOption = findOptionById(rule.id);
         if (!grantedOption) {
             console.warn(`Auto-grant target not found: ${rule.id}`);

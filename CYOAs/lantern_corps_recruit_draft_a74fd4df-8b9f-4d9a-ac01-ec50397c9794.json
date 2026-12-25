@@ -3957,7 +3957,7 @@
             "label": "Dimensional Hiding",
             "description": "When not being used, your Power Battery is hidden out of phase with the rest of the universe, meaning only you can access it. Do not leave it behind if you travel to an alternate universe such as Sector -1",
             "id": "powerRingBatteryModifiersDimensionalHiding",
-            "prerequisites": "(powerRingBatteryPeriodicCharging || powerRingBatterySecondaryBatteryPeriodicCharging || powerRingBatteryIntensityRecharging || powerRingBatterySecondaryBatteryIntensityRecharging) && powerRingBatteryModifiersInvisibleHiding",
+            "prerequisites": "powerRingBatteryModifiersInvisibleHiding",
             "costOptions": [
               {
                 "cost": {
@@ -3972,10 +3972,7 @@
                 "prerequisites": "subcategory(\"Secondary Color\") && !powerRingTraitFusedRing"
               }
             ],
-            "image": "https://cdn.imgchest.com/files/f7e80cef6056.jpg",
-            "conflictsWith": [
-              "powerRingBatteryModifiersInvisibleHiding"
-            ]
+            "image": "https://cdn.imgchest.com/files/f7e80cef6056.jpg"
           },
           {
             "label": "Endless Storage",
