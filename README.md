@@ -4,18 +4,16 @@ A browser-based player and visual editor for building interactive Choose Your Ow
 
 ## Quick start
 
-From the repository root, run these commands with Node.js 22 or newer and npm.
+Play published adventures and import or export builds in the [hosted player](https://intrisym.github.io/icyoa-template/).
+
+The visual editor and manual image dashboard require the local server. From the repository root, run these commands with Node.js 22 or newer and npm.
 
 ```sh
 npm ci
 node server.js
 ```
 
-| Open | Use it to |
-| --- | --- |
-| [Player](http://localhost:3000/) | Play an adventure and import or export a build |
-| [Visual editor](http://localhost:3000/editor.html) | Create a draft, edit choices, preview changes, and publish a release |
-| [Manual image updates](http://localhost:3000/image-dashboard.html) | Review image issues and verify replacement URLs |
+The server prints the links for the visual editor and manual image dashboard.
 
 ## Documentation
 
