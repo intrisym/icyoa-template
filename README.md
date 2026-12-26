@@ -19,7 +19,7 @@ node server.js
 
 ## Documentation
 
-Start with the [project guides](docs/wiki/Home.md) for guides on the editor, gameplay rules, formatting, versioning, deployment, testing, and image maintenance. For container setup, see the [Docker guide](README.Docker.md).
+Start with the [project wiki](https://github.com/intrisym/icyoa-template/wiki) for guides on the editor, gameplay rules, formatting, versioning, deployment, testing, and image maintenance. For container setup, see the [Docker guide](README.Docker.md).
 
 ## Contributing
 

@@ -1,8 +1,0 @@
-- [Wiki home](Home.md)
-- [Getting started](Getting-Started.md)
-- [Choices and gameplay rules](Choices-and-Gameplay-Rules.md)
-- [Appearance and text formatting](Appearance-and-Text-Formatting.md)
-- [Drafts, publishing, and saves](Drafts-Publishing-and-Saves.md)
-- [Testing and contributing](Testing-and-Contributing.md)
-- [Image loading and repairs](Image-Loading-and-Repairs.md)
-- [ImgChest migration and dashboard](ImgChest-Migration-and-Dashboard.md)
