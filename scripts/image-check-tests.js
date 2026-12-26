@@ -343,7 +343,9 @@ test("visual editor flags loaded and typed blocked URLs in header and option fie
     for (const selector of ["#chooseImageIdBtn", "#chooseImageUrlBtn", "#applyImageRepairBtn"]) {
         const button = page.locator(selector);
         await button.hover();
-        const contrast = await button.evaluate(node => {
+        const contrast = await button.evaluate(async node => {
+            // Measure the hovered colors after the theme and hover transitions settle.
+            await Promise.all(node.getAnimations().map(animation => animation.finished));
             const luminance = color => {
                 const [red, green, blue] = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
                     const channel = value / 255;
