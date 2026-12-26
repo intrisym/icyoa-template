@@ -44,6 +44,17 @@
     "releaseNotes": ""
   },
   {
+    "filename": "lantern_corps_recruit_v1_1.json",
+    "title": "Lantern Corps Recruit",
+    "seriesId": "lantern_corps_recruit.json",
+    "status": "published",
+    "version": "1.1",
+    "sourceFile": "lantern_corps_recruit.json",
+    "baseVersion": null,
+    "targetVersion": null,
+    "releaseNotes": ""
+  },
+  {
     "filename": "marvel.json",
     "title": "Marvel",
     "seriesId": "marvel.json",

@@ -6481,9 +6481,10 @@
   {
     "type": "publication",
     "seriesId": "lantern_corps_recruit.json",
-    "status": "draft",
+    "status": "published",
+    "version": "1.1",
     "sourceFile": "lantern_corps_recruit.json",
-    "baseVersion": "1.0",
-    "createdAt": "2026-12-04T05:52:04.365Z"
+    "publishedAt": "2026-12-26T19:02:14.874Z",
+    "releaseNotes": ""
   }
 ]
